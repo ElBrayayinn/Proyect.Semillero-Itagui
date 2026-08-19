@@ -1,0 +1,40 @@
+/* Menú completo desplegado a pantalla entera. */
+
+.megamenu {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 56px;
+  box-shadow: var(--sh-pop);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.megamenu__enlace {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  margin: 0 -14px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: background 180ms ease;
+}
+
+.megamenu__enlace:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .megamenu {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .megamenu {
+    grid-template-columns: 1fr;
+  }
+}

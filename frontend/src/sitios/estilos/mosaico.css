@@ -1,0 +1,156 @@
+/* Mosaico de sitios: rejilla densa de 4 columnas y filas de 230px. */
+
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+
+/* Sin relleno automático: respeta el orden cuando son pocas celdas. */
+.mosaico--corto {
+  grid-auto-flow: row;
+}
+
+.tile {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  display: block;
+  background: var(--fill-4);
+  color: #fff;
+}
+
+.tile:hover {
+  color: #fff;
+}
+
+.tile__foto {
+  position: absolute;
+  inset: 0;
+}
+
+/* Velo inferior para que el título se lea sobre cualquier fotografía. */
+.tile__velo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 24, 28, 0) 45%, rgba(20, 24, 28, 0.72) 100%);
+}
+
+.tile__pie {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tile--grande .tile__pie {
+  left: 28px;
+  right: 28px;
+  bottom: 26px;
+}
+
+.tile--media .tile__pie {
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+}
+
+.tile__nombre {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: #fff;
+  white-space: pre-line;
+}
+
+.tile--media .tile__nombre {
+  font-size: 26px;
+  line-height: 1.05;
+}
+
+.tile--alta .tile__nombre {
+  font-size: 28px;
+  line-height: 1.05;
+}
+
+.tile--grande .tile__nombre {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+/* Comuna, calificación y estado de apertura: lo que el diseño permite en la
+   tarjeta. Todo lo demás se ve al entrar a la ficha. */
+.tile__meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 7px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  flex-wrap: wrap;
+}
+
+.tile__abierto {
+  color: #7ee2a8;
+  font-weight: 600;
+}
+
+.tile__cerrado {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tile__pill {
+  margin-bottom: 10px;
+}
+
+.tile--grande .tile__pill,
+.tile--alta .tile__pill {
+  margin-bottom: 12px;
+}
+
+.tile__ir {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.tile--grande .tile__ir {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 1100px) {
+  .mosaico {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 210px;
+  }
+}
+
+@media (max-width: 620px) {
+  .mosaico {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+  /* En una sola columna los tramos horizontales dejan de tener sentido. */
+  .mosaico > * {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+}

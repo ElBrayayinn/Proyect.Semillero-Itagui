@@ -1,0 +1,216 @@
+/* HeaderPrincipal — 88 px fijos, sticky en todas las vistas. */
+
+.hdr {
+  --hfg: #ffffff;
+  --hsub: rgba(255, 255, 255, 0.86);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  height: var(--header-h);
+}
+
+.hdr--solid {
+  --hfg: var(--ink);
+  --hsub: var(--muted);
+}
+
+/* Capa de fondo independiente: solo cambia la opacidad, el contenido no se
+   desplaza al pasar de estado A a estado B. */
+.hdr__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  box-shadow: var(--sh-header);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.hdr--solid .hdr__bg {
+  opacity: 1;
+}
+
+.hdr__inner {
+  position: relative;
+  height: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* --- Marca --------------------------------------------------------------- */
+
+.hdr__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hfg);
+  flex: 0 0 auto;
+}
+
+.hdr__logo:hover {
+  color: var(--hfg);
+}
+
+.hdr__wordmark {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  color: var(--hfg);
+  white-space: nowrap;
+}
+
+/* --- Navegación ---------------------------------------------------------- */
+
+.hdr__nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hdr__link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--hsub);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 200ms ease;
+}
+
+.hdr__link:hover,
+.hdr__link.active {
+  color: var(--hfg);
+}
+
+/* --- Acciones ------------------------------------------------------------ */
+
+.hdr__acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.hdr__icono {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--hfg);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.hdr__icono:hover {
+  background: rgba(107, 119, 131, 0.12);
+  color: var(--hfg);
+}
+
+.hdr__cta {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+
+.hdr__hamburguesa {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--hfg);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+/* --- Menú móvil ---------------------------------------------------------- */
+
+.hdr__movil {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .hdr__nav {
+    display: none;
+  }
+  .hdr__hamburguesa {
+    display: flex;
+  }
+  .hdr__cta {
+    display: none;
+  }
+
+  /* El menú desplegado necesita fondo sólido aunque el header sea transparente. */
+  .hdr:has(.hdr__movil) {
+    --hfg: var(--ink);
+    --hsub: var(--muted);
+  }
+  .hdr:has(.hdr__movil) .hdr__bg {
+    opacity: 1;
+  }
+
+  .hdr__movil {
+    display: block;
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    padding: 12px var(--gutter) 48px;
+  }
+
+  .hdr__movilGrupo {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hdr__movilTitulo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .hdr__movilEnlace {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .hdr__movilNota {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .hdr__movilEnlace--cta {
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-size: 16px;
+  }
+}

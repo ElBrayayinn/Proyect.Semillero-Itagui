@@ -1,0 +1,290 @@
+/* ── 10 Planea tu visita ────────────────────────────────────────────────── */
+/* Campos, bloques y preferencias están en `styles/compartido.css`. */
+
+.pasosBar {
+  display: flex;
+  gap: 10px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.pasosBar__paso {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 6px 18px rgba(20, 24, 28, 0.04);
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.pasosBar__paso.is-activo {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* «Tus paradas» no se puede abrir antes de generar el plan: no hay nada que
+   enseñar ahí. Se deja a la vista para que el recorrido completo se entienda,
+   pero sin cursor de mano que prometa un clic que no responde. */
+.pasosBar__paso:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pasosBar__n {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pasosBar__paso.is-activo .pasosBar__n {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.pasosBar__paso.is-hecho .pasosBar__n {
+  background: var(--green);
+  color: #fff;
+}
+
+/* --- Formulario + resumen ------------------------------------------------ */
+
+.planea {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .planea {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.planea__form {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 48px;
+  box-shadow: var(--sh-card-lg);
+}
+
+@media (max-width: 700px) {
+  .planea__form {
+    padding: 28px 22px;
+  }
+}
+
+.preferencias {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Opciones con icono («¿Con quién?») --------------------------------- */
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  padding: 18px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.opcion:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.opcion.is-activo {
+  background: var(--blue);
+  color: #fff;
+}
+
+.opcion__label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.opcion.is-activo .opcion__label {
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .opciones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Paradas editables --------------------------------------------------- */
+
+.paradasEdit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paradaEdit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.paradaEdit__n {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.paradaEdit__texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paradaEdit__titulo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.paradaEdit__quitar {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paradaEdit__quitar:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* --- Resumen del plan ---------------------------------------------------- */
+
+.planResumen__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.planLista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.planLista__fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.planLista__n {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.planLista__titulo {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.planTotales + .btn {
+  margin-top: 20px;
+}
+
+/* Lo que el plan no pudo cumplir. Va antes del botón a propósito: se lee
+   camino a la acción, no después de haberla pulsado. */
+.planAvisos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.planAvisos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.planAvisos svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--blue);
+}
+
+.planRec {
+  height: 260px;
+}

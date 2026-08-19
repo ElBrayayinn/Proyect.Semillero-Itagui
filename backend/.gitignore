@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+
+# Archivos subidos por el panel y los formularios ciudadanos.
+almacen/
+
+# Informes y exportaciones generados bajo demanda.
+temporal/
+*.log

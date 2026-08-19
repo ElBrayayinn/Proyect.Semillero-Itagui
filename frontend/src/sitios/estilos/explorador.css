@@ -1,0 +1,10 @@
+/* ── 02 Explorador de sitios ────────────────────────────────────────────── */
+/* La cabecera, la barra de filtros y el estado vacío viven en
+   `styles/compartido.css` porque los reutilizan otras seis vistas.
+   Aquí solo quedan los ajustes propios del explorador. */
+
+.sitios__conteo {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+}

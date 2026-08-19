@@ -1,0 +1,5 @@
+.estrellas {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--yellow);
+}

@@ -1,0 +1,38 @@
+/* Contacto: formulario y columna de canales de atención. */
+
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .contacto {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contacto__form {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 48px;
+  box-shadow: var(--sh-card-lg);
+}
+
+@media (max-width: 700px) {
+  .contacto__form {
+    padding: 28px 22px;
+  }
+}
+
+.canal {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.canal:last-child {
+  border-bottom: 0;
+}

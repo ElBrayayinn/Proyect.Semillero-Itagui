@@ -1,0 +1,191 @@
+/* Buscador del encabezado (§8.2).
+
+   Cerrado es un icono; abierto, un campo de 340 px. La transición es sólo de
+   ancho y sólo de 240 ms, con una curva sin rebote: el diseño lo pide expreso
+   —«sin bounce»— porque un campo que oscila mientras alguien ya está tecleando
+   se siente roto, no vivo. */
+
+.bh {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bh__disparador {
+  transition: opacity 160ms ease;
+}
+
+.bh.is-abierto .bh__disparador {
+  /* Se oculta sin quitarlo del DOM: sigue siendo el destino del foco al cerrar. */
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bh__campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 0;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  opacity: 0;
+  transition:
+    width 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    padding 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 160ms ease;
+}
+
+.bh.is-abierto .bh__campo {
+  width: min(340px, 60vw);
+  padding: 0 16px;
+  opacity: 1;
+}
+
+.bh__campo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.bh__campo input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.bh__lupa {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.bh__atajo {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Carga puntual: un punto que late, no un spinner que gira. El campo sigue
+   usable mientras tanto, así que no debe parecer que algo se bloqueó. */
+.bh__punto {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  animation: bh-latido 1.4s ease-in-out infinite;
+}
+
+@keyframes bh-latido {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --- Panel de sugerencias ------------------------------------------------- */
+
+.bh__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  width: min(420px, 90vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow:
+    0 2px 8px rgba(20, 24, 28, 0.08),
+    0 20px 48px rgba(20, 24, 28, 0.16);
+}
+
+.bh__opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+
+.bh__opcion.is-destacada {
+  background: var(--bg);
+}
+
+.bh__opcionIcono {
+  flex: 0 0 auto;
+  color: var(--blue);
+}
+
+.bh__opcionTexto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bh__opcionTitulo {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bh__opcionNota {
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bh__opcionTipo {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.bh__match {
+  background: transparent;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* En móvil el campo ocupa lo que le dejen y el atajo sobra: no hay teclado. */
+@media (max-width: 720px) {
+  .bh.is-abierto .bh__campo {
+    width: 100%;
+  }
+  .bh__atajo {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh__campo {
+    transition-duration: 1ms;
+  }
+  .bh__punto {
+    animation: none;
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,655 @@
+/* ==========================================================================
+   Primitivas que usan varias vistas a la vez: cabeceras interiores, filtros,
+   formularios, paneles laterales y estados vacíos. Viven aquí y no en la hoja
+   de una página concreta para que ninguna vista dependa del CSS de otra.
+   ========================================================================== */
+
+/* --- Cabecera de vista interior ----------------------------------------- */
+
+/* Titular a la izquierda, bajada a la derecha (vistas 02, 05, 07, 10, 11, 12). */
+.cabecera {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .cabecera {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Dos columnas de introducción (portada y «Conoce Itagüí»). */
+.intro {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* --- Filtros ------------------------------------------------------------- */
+
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  padding: 0 22px;
+  height: 56px;
+  flex: 1 1 340px;
+  max-width: 420px;
+  box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 8px 24px rgba(20, 24, 28, 0.05);
+}
+
+.buscador input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0 20px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 6px 18px rgba(20, 24, 28, 0.04);
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.chip:hover {
+  color: var(--ink);
+}
+
+.chip.is-activo {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Botón que se comporta como enlace: acciones secundarias dentro de un texto
+   («Borrar», «Ver todo») que no merecen el peso visual de un botón. */
+.linkPlano {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Variante plana para paneles laterales y barras compactas. */
+.chip--plano {
+  background: var(--bg);
+  box-shadow: none;
+  height: auto;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* --- Avisos en línea ------------------------------------------------------
+   Franjas que el servidor decide mostrar: una discrepancia de duración, un
+   cierre de vías, una cancelación. No son decoración; si aparecen, es porque
+   hay algo que la persona necesita saber antes de seguir leyendo. */
+
+.avisoDuracion,
+.avisoVias,
+.avisoFuerte {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 16px 22px;
+  border-radius: var(--r-md);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.avisoDuracion svg,
+.avisoVias svg,
+.avisoFuerte svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.avisoDuracion {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.avisoVias {
+  background: rgba(0, 120, 220, 0.08);
+  color: var(--blue-dark, var(--blue));
+}
+
+.avisoFuerte {
+  background: rgba(198, 40, 40, 0.09);
+  color: #b3261e;
+  font-weight: 500;
+}
+
+/* --- Estado vacío -------------------------------------------------------- */
+
+.vacio {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.vacio__titulo {
+  margin: 18px 0 6px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.vacio__acciones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+/* --- Cambio de resultados ------------------------------------------------ */
+/* Al reconsultar, la lista actual se desvanece y la nueva entra: nunca un
+   salto brusco de una lista a otra. Los 150 ms son los del diseño. */
+
+.transicion {
+  transition: opacity 0.15s var(--ease);
+}
+
+.transicion--fuera {
+  opacity: 0;
+  /* La lista vieja ya no es pulsable mientras se va. */
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transicion {
+    transition: none;
+  }
+}
+
+/* --- Paginación ---------------------------------------------------------- */
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.paginacion .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- Detalle a dos columnas con panel pegajoso -------------------------- */
+
+.detalle {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 80px;
+  align-items: start;
+}
+
+.detalle__entrada {
+  margin: 0 0 28px;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.detalle__h2 {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.detalle__h2--sep {
+  margin-top: 72px;
+}
+
+.aside {
+  position: sticky;
+  top: 120px;
+}
+
+@media (max-width: 1080px) {
+  .detalle {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .aside {
+    position: static;
+  }
+}
+
+.asideCard {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(20, 24, 28, 0.05), 0 18px 46px rgba(20, 24, 28, 0.08);
+}
+
+.asideCard__titulo {
+  margin: 0 0 22px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.asideCard__estado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.asideCard__abierto {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.asideCard__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.asideCard__nota {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(20, 24, 28, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.punto {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--r-pill);
+  flex: 0 0 auto;
+}
+
+.punto--verde {
+  background: var(--green);
+}
+
+.punto--amarillo {
+  background: var(--yellow);
+}
+
+.punto--gris {
+  background: var(--muted);
+}
+
+/* Fila «icono + título + texto», usada en fichas y paneles. */
+.filaDato {
+  display: flex;
+  gap: 14px;
+}
+
+.filaDato__icon {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+/* Van en bloque aunque el marcado use `span`: son un rótulo y su explicación,
+   uno encima del otro. Sin esto, cada vez que una vista los mete dentro de un
+   `<span>` contenedor —lo normal en las filas con interruptor— el texto sale
+   pegado al título: «Destacar en portadaAparece en el mosaico…». */
+.filaDato__titulo {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.filaDato__texto {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Las redes se envuelven en varias líneas si la tarjeta es estrecha, en vez de
+   desbordarla: son tres como mucho, pero «@turismoitagui» ya llena una fila. */
+.filaDato__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 2px;
+}
+
+.redEnlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.redEnlace:hover {
+  text-decoration: underline;
+}
+
+/* --- Distintivos de servicio -------------------------------------------- */
+
+.servicios {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 72px;
+}
+
+.servicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  padding: 10px 18px;
+  font-size: 15px;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 6px 18px rgba(20, 24, 28, 0.04);
+}
+
+/* --- Formularios --------------------------------------------------------- */
+
+.bloque {
+  border: 0;
+  padding: 0;
+  margin: 0 0 40px;
+}
+
+.bloque__titulo {
+  padding: 0;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.bloque__sub {
+  margin: 28px 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo__label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 0 18px;
+  height: 54px;
+  font-size: 16px;
+  outline: 0;
+  transition: border-color 180ms ease;
+}
+
+.campo textarea {
+  height: auto;
+  min-height: 140px;
+  padding: 16px 18px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--blue);
+}
+
+/* El servidor marca el campo con `aria-invalid`; el borde lo hace visible sin
+   que la vista tenga que llevar una clase aparte. */
+.campo input[aria-invalid='true'],
+.campo select[aria-invalid='true'],
+.campo textarea[aria-invalid='true'] {
+  border-color: #b3261e;
+}
+
+.campo__nota {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.campo__error {
+  font-size: 13px;
+  font-weight: 500;
+  color: #b3261e;
+}
+
+.pref {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.pref input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  flex: 0 0 auto;
+}
+
+.pref__titulo {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.pref__nota {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Fila de botones al pie de un formulario. */
+.formAcciones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* --- Zona de carga de archivos ------------------------------------------ */
+
+.zonaCarga {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.zonaCarga:hover {
+  border-color: var(--blue);
+  background: rgba(0, 120, 220, 0.03);
+}
+
+.zonaCarga--compacta {
+  padding: 24px;
+}
+
+.zonaCarga__titulo {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* El input cubre la zona para aceptar clic y arrastre. */
+.zonaCarga__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* --- Botón cuadrado de icono -------------------------------------------- */
+
+.iconoBtn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.iconoBtn:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.iconoBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.iconoBtn--peligro:hover {
+  background: rgba(217, 45, 32, 0.1);
+  color: #d92d20;
+}
+
+/* --- Botón de acción principal en tarjeta lateral ----------------------- */
+
+.planTotales {
+  display: flex;
+  gap: 24px;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.utilIcono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(0, 120, 220, 0.1);
+  color: var(--blue);
+  flex: 0 0 auto;
+}
+
+/* --- Fila de datos etiqueta/valor --------------------------------------- */
+/* La usan recorridos, la ficha de sitio y el detalle de evento. */
+
+.datos {
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+}
+
+.dato__label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dato__valor {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dato--lg .dato__valor {
+  font-size: 19px;
+}
+
+/* --- Columna de flechas para reordenar una lista ------------------------- */
+
+.reordenar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

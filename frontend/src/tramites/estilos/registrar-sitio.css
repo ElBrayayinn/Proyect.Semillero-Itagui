@@ -1,0 +1,110 @@
+/* ── 12 Registrar un sitio ──────────────────────────────────────────────── */
+/* Campos y zona de carga están en `styles/compartido.css`. */
+
+.registro {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .registro {
+    grid-template-columns: 1fr;
+  }
+}
+
+.registro__form {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 48px;
+  box-shadow: var(--sh-card-lg);
+}
+
+@media (max-width: 700px) {
+  .registro__form {
+    padding: 28px 22px;
+  }
+}
+
+.registro__pasos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.registro__paso {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.registro__paso.is-activo {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.registro__pasoN {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.registro__paso.is-activo .registro__pasoN {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* --- Pasos del trámite --------------------------------------------------- */
+
+.tramite {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.tramite__fila {
+  display: flex;
+  gap: 14px;
+}
+
+.tramite__n {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.avisoCard {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: rgba(0, 120, 220, 0.07);
+}
+
+/* Resumen de errores al pie del formulario: un error puede venir de un paso
+   que ya no está en pantalla, así que se listan todos con su texto. */
+/* El aviso de error de los formularios ciudadanos vive en `base.css` como
+   `.avisoError`: el registro de sitios y las PQRS fallan igual y tienen que
+   verse igual. */

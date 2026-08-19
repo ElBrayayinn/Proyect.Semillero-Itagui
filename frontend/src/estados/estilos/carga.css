@@ -1,0 +1,39 @@
+/* Pantalla de carga: barra de progreso y esqueletos del mosaico. */
+
+.carga {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.carga__barra {
+  width: min(420px, 80vw);
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.carga__relleno {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+}
+
+.esqueletos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+@media (max-width: 900px) {
+  .esqueletos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

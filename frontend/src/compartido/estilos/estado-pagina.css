@@ -1,0 +1,96 @@
+/* Estado de página a plena altura (404, error, confirmación de trámite).
+   La comparten `estados` y `tramites`. */
+
+.estado {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 120px 0;
+}
+
+.estado__icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--r-pill);
+  margin-bottom: 16px;
+}
+
+.estado__icono--verde {
+  background: rgba(0, 159, 71, 0.12);
+  color: var(--green);
+}
+
+.estado__icono--azul {
+  background: rgba(0, 120, 220, 0.1);
+  color: var(--blue);
+}
+
+.estado__codigo {
+  font-size: clamp(72px, 12vw, 148px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.estado__titulo {
+  margin: 12px 0 8px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.estado__texto {
+  max-width: 52ch;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.estado__acciones {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Fallo de una franja dentro de una página que sí cargó. */
+.estado--compacto {
+  min-height: 0;
+  padding: 24px 20px;
+  gap: 14px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.estado__textoCompacto {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.radicado {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px 24px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--sh-card);
+  font-size: 17px;
+}
+
+.radicado__num {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

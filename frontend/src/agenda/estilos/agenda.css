@@ -1,0 +1,333 @@
+/* ── 07 Agenda ──────────────────────────────────────────────────────────── */
+
+.agenda__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.agenda__mes {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.agenda__flecha {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 6px 18px rgba(20, 24, 28, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agenda__mesTexto {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  min-width: 220px;
+}
+
+/* --- Calendario ---------------------------------------------------------- */
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendario__dow {
+  padding: 0 0 8px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.calendario__celda {
+  min-height: 104px;
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px rgba(20, 24, 28, 0.03), 0 6px 18px rgba(20, 24, 28, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calendario__celda.is-fuera {
+  background: transparent;
+  box-shadow: none;
+}
+
+.calendario__celda.is-fuera .calendario__num {
+  color: rgba(107, 119, 131, 0.45);
+}
+
+.calendario__celda.is-destacado {
+  background: var(--blue);
+  color: #fff;
+}
+
+.calendario__num {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* La marca es el enlace al evento de ese día: la casilla del calendario es el
+   camino más corto para llegar a él. */
+.calendario__marca {
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.calendario__marca:hover {
+  color: var(--ink);
+}
+
+.calendario__celda.is-destacado .calendario__marca {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .calendario {
+    grid-template-columns: repeat(7, minmax(96px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+}
+
+/* --- Fila de evento ------------------------------------------------------ */
+
+.evFila {
+  display: grid;
+  grid-template-columns: 92px 200px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  box-shadow: var(--sh-card);
+  color: var(--ink);
+}
+
+.evFila:hover {
+  color: var(--ink);
+}
+
+.evFila__fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 8px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.evFila__dow {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.evFila__dia {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.evFila__hora {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.evFila__foto {
+  position: relative;
+  height: 116px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--fill-3);
+}
+
+.evFila__titulo {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.evFila__accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .evFila {
+    grid-template-columns: 92px 1fr;
+    gap: 16px;
+  }
+  .evFila__foto {
+    display: none;
+  }
+  .evFila__accion {
+    grid-column: 2;
+    padding-right: 0;
+  }
+}
+
+/* --- Evento del mes ------------------------------------------------------ */
+
+.eventoMes {
+  position: relative;
+  display: block;
+  height: 480px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--fill-4);
+  color: #fff;
+}
+
+.eventoMes:hover {
+  color: #fff;
+}
+
+.eventoMes__foto {
+  position: absolute;
+  inset: 0;
+}
+
+.eventoMes__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 24, 28, 0.25) 0%, rgba(20, 24, 28, 0.78) 100%);
+}
+
+.eventoMes__texto {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 44px;
+  max-width: 720px;
+}
+
+.eventoMes__titulo {
+  margin: 18px 0 12px;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  color: #fff;
+}
+
+.eventoMes__bajada {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+@media (max-width: 700px) {
+  .eventoMes {
+    height: 420px;
+  }
+  .eventoMes__texto {
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+  }
+}
+
+/* --- Boletín ------------------------------------------------------------- */
+
+.boletin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 56px;
+  box-shadow: var(--sh-card-lg);
+}
+
+.boletin__form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.boletin__campo {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+  padding: 0 24px;
+  height: 56px;
+}
+
+.boletin__campo input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  font-size: 16px;
+}
+
+.boletin__nota {
+  flex: 1 0 100%;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.boletin__nota--error {
+  color: var(--red, #c62828);
+}
+
+.boletin__exito {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: var(--r-md);
+  background: rgba(0, 159, 71, 0.1);
+  color: var(--green);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .boletin {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 36px 28px;
+  }
+}

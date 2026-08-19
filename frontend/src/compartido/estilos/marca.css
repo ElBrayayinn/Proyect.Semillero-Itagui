@@ -1,0 +1,14 @@
+/* Marca institucional: el cuadro azul con el escudo. La usan la cabecera,
+   el acceso de administración y la ficha del componente. */
+
+.marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-xs);
+  background: var(--blue);
+  color: #fff;
+  flex: 0 0 auto;
+}

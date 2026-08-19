@@ -1,0 +1,120 @@
+/* ── Ficha de componente: HeaderPrincipal ───────────────────────────────── */
+
+.specTitulo {
+  margin: 0 0 14px;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.specEtiqueta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.specEtiqueta__nombre {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.specLienzo {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  height: 260px;
+  background: var(--fill-4);
+}
+
+.specLienzo__foto {
+  position: absolute;
+  inset: 0;
+}
+
+.specLienzo__velo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 24, 28, 0.42), rgba(20, 24, 28, 0.05) 55%);
+}
+
+.specFondo {
+  border-radius: var(--r-xl);
+  background: var(--surface-sunken);
+  padding: 28px;
+}
+
+/* --- Maqueta de la barra ------------------------------------------------- */
+
+.barraDemo {
+  position: relative;
+  height: 88px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  color: #fff;
+}
+
+.barraDemo--solido {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-header);
+  color: var(--ink);
+}
+
+.barraDemo__wordmark {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+
+.barraDemo__nav {
+  display: flex;
+  gap: 40px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.barraDemo--solido .barraDemo__nav {
+  color: var(--muted);
+}
+
+.barraDemo__navActivo {
+  color: var(--ink);
+}
+
+.barraDemo__icono {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barraDemo__cta {
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 24px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-pill);
+}
+
+@media (max-width: 900px) {
+  .barraDemo {
+    padding: 0 20px;
+    gap: 16px;
+  }
+  .barraDemo__nav {
+    display: none;
+  }
+}

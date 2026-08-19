@@ -1,0 +1,590 @@
+/* ==========================================================================
+   Base + primitivas compartidas
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--blue-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Contenedores ------------------------------------------------------- */
+
+.shell {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* Primera sección de una página interior: despeja el header fijo (88px) */
+.page-head {
+  padding-top: 172px;
+}
+
+.section {
+  padding-top: 140px;
+}
+
+.section--tight {
+  padding-top: 100px;
+}
+
+.section--loose {
+  padding-top: 190px;
+}
+
+.section-foot {
+  padding-bottom: 160px;
+}
+
+@media (max-width: 900px) {
+  .page-head {
+    padding-top: 116px;
+  }
+  .section {
+    padding-top: 80px;
+  }
+  .section--loose {
+    padding-top: 96px;
+  }
+  .section--tight {
+    padding-top: 64px;
+  }
+  .section-foot {
+    padding-bottom: 96px;
+  }
+}
+
+/* --- Escala tipográfica ------------------------------------------------- */
+
+.display {
+  font-size: clamp(44px, 6.2vw, 84px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.t-h1 {
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.t-h2 {
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.t-h2--lg {
+  font-size: clamp(36px, 4.6vw, 62px);
+}
+
+.t-h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.t-h4 {
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.t-lead {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.t-body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.t-sub {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.t-small {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.t-eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.t-kicker {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.t-muted {
+  color: var(--muted);
+}
+
+/* --- Encabezado de sección con enlace a la derecha ---------------------- */
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 760px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.link-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--blue);
+  padding-bottom: 8px;
+  white-space: nowrap;
+}
+
+/* --- Botones ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.btn--green {
+  background: var(--green);
+  color: #fff;
+}
+.btn--green:hover {
+  background: var(--green-dark);
+  color: #fff;
+}
+
+.btn--blue {
+  background: var(--blue);
+  color: #fff;
+}
+.btn--blue:hover {
+  background: var(--blue-dark);
+  color: #fff;
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: #fff;
+}
+.btn--ink:hover {
+  background: #000;
+  color: #fff;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn--ghost:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+/* Aviso de que un envío falló, con el detalle campo a campo debajo. Lo usan
+   los formularios ciudadanos —registro de sitios y PQRS—, que fallan por las
+   mismas razones y deben decirlo de la misma forma. */
+.avisoError {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  background: rgba(198, 40, 40, 0.09);
+  color: #b3261e;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.avisoError svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.avisoError__lista {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* Botón que ocupa su sitio pero no lleva a ninguna parte: una acción que la
+   vista muestra siempre y que en este estado concreto no existe todavía. */
+.btn.is-inerte {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--white {
+  background: #fff;
+  color: var(--ink);
+}
+.btn--white:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.btn--sm {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.btn--lg {
+  height: 58px;
+  padding: 0 34px;
+  font-size: 17px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* --- Píldoras / etiquetas ---------------------------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+.pill--lg {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 7px 14px;
+}
+
+.pill--blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+.pill--green {
+  background: var(--green);
+  color: #fff;
+}
+
+.pill--quiet {
+  background: var(--surface-sunken);
+  color: var(--muted);
+}
+
+.pill--outline {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+}
+
+/* --- Tarjetas ----------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-card-lg);
+}
+
+.card--md {
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-card);
+}
+
+.card-pad {
+  padding: 34px;
+}
+
+/* --- Cifra grande ------------------------------------------------------- */
+
+.stat {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 32px 30px;
+  box-shadow: var(--sh-card);
+}
+
+.stat__num {
+  font-size: clamp(36px, 3.6vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.stat__label {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* --- Rejillas ----------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1100px) {
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .grid--4,
+  .grid--3,
+  .grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Interacciones del diseño original ---------------------------------- */
+
+/* .hc = hover card · .hi = imagen que escala · .ha = acción que aparece */
+.hc .hi {
+  transition: transform 300ms var(--ease);
+}
+.hc:hover .hi {
+  transform: scale(1.02);
+}
+.hc .ha {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 240ms ease, transform 240ms var(--ease);
+}
+.hc:hover .ha {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquesina de aliados */
+.mq {
+  animation: mqs 38s linear infinite;
+}
+@keyframes mqs {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Esqueletos y cargadores */
+.sk {
+  animation: skp 1.4s ease-in-out infinite;
+  background: var(--surface-sunken);
+  border-radius: var(--r-sm);
+}
+@keyframes skp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.spin {
+  animation: spn 0.9s linear infinite;
+}
+@keyframes spn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bar {
+  animation: bra 2s ease-in-out infinite;
+}
+@keyframes bra {
+  0% {
+    width: 12%;
+  }
+  50% {
+    width: 76%;
+  }
+  100% {
+    width: 12%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq,
+  .sk,
+  .spin,
+  .bar {
+    animation: none;
+  }
+  .hc .hi,
+  .hc .ha {
+    transition: none;
+  }
+}
+
+/* --- Utilidades --------------------------------------------------------- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Campo trampa de los formularios públicos. No es `.sr-only`: eso lo dejaría
+   accesible a los lectores de pantalla, que sí son personas y lo llenarían. */
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}

@@ -1,0 +1,139 @@
+/* ── 06 Detalle de recorrido ────────────────────────────────────────────── */
+
+.recCifra {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.asideCard__titulo {
+  margin: 0 0 22px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* --- Itinerario ---------------------------------------------------------- */
+
+.itinerario {
+  display: flex;
+  flex-direction: column;
+}
+
+.parada {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+}
+
+.parada__eje {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.parada__num {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+
+.parada__num.is-final {
+  background: var(--green);
+}
+
+.parada__linea {
+  flex: 1;
+  width: 2px;
+  background: var(--line-strong);
+  margin: 8px 0;
+}
+
+.parada__cuerpo {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 28px;
+}
+
+.parada__cuerpo.has-sep {
+  padding-bottom: 36px;
+}
+
+.parada__titulo {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.parada__foto {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--fill-3);
+  height: 130px;
+}
+
+@media (max-width: 760px) {
+  .parada {
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+  }
+  .parada__cuerpo {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .parada__foto {
+    height: 160px;
+  }
+}
+
+/* --- Trazado ------------------------------------------------------------- */
+
+.trazado__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trazado__punto {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 120, 220, 0.35);
+}
+
+.trazado__punto.is-final {
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+  background: var(--green);
+  box-shadow: 0 6px 16px rgba(0, 159, 71, 0.35);
+}
+
+/* --- Otros recorridos ---------------------------------------------------- */
+
+.otroRec {
+  height: 260px;
+}

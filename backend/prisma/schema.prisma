@@ -1,0 +1,865 @@
+// Esquema de datos del portal turistico de Itagui.
+//
+// Convenciones:
+//   - Los nombres de modelo y campo van en espanol, sin tildes, para que el
+//     codigo de la API y la base de datos hablen el mismo idioma que el dominio.
+//   - Las fechas se guardan en UTC y se sirven en America/Bogota (ver
+//     src/shared/utils/fechas.js).
+//   - Los campos marcados como Json llevan su forma documentada en el modelo.
+
+generator client {
+  provider        = "prisma-client-js"
+  // Indices FULLTEXT de MySQL para el buscador (sitios y eventos).
+  previewFeatures = ["fullTextIndex"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enumeraciones
+// ---------------------------------------------------------------------------
+
+enum EstadoPublicacion {
+  BORRADOR
+  EN_REVISION
+  PUBLICADO
+  ARCHIVADO
+}
+
+enum EstadoEvento {
+  BORRADOR
+  PROGRAMADO
+  PUBLICADO
+  CANCELADO
+}
+
+enum CategoriaEvento {
+  MUSICA
+  DEPORTE
+  INFANTIL
+  FERIA
+  CULTURAL
+  CIUDADANO
+}
+
+enum TipoRecorrido {
+  CULTURAL
+  GASTRONOMICO
+  NATURAL
+  CON_NINOS
+  DEPORTIVO
+  CORTO
+  ACCESIBLE
+}
+
+enum Dificultad {
+  BAJA
+  MEDIA
+  ALTA
+}
+
+enum Compania {
+  SOLO
+  PAREJA
+  FAMILIA
+  GRUPO
+}
+
+enum EstadoSolicitud {
+  BORRADOR
+  NUEVA
+  EN_VERIFICACION
+  APROBADA
+  RECHAZADA
+  CORRECCION_SOLICITADA
+}
+
+enum TipoPqrs {
+  PETICION
+  QUEJA
+  RECLAMO
+  SUGERENCIA
+  FELICITACION
+}
+
+enum SubtipoPqrs {
+  INTERES_GENERAL
+  SOLICITUD_INFORMACION
+  CONSULTA_ESPECIALIZADA
+}
+
+enum EstadoPqrs {
+  RECIBIDA
+  ASIGNADA
+  RESPONDIDA
+  TRASLADADA
+  CERRADA
+}
+
+enum Rol {
+  ADMIN
+  EDITOR
+  VERIFICADOR
+  CONSULTA
+}
+
+enum TipoMedia {
+  FOTOGRAFIA
+  VIDEO
+  DOCUMENTO
+}
+
+enum EstadoModeracion {
+  PENDIENTE
+  APROBADA
+  RECHAZADA
+}
+
+enum EstadoAporte {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+enum Idioma {
+  ES
+  EN
+}
+
+enum TipoEventoAnalitica {
+  VISTA_SITIO
+  VISTA_EVENTO
+  VISTA_RECORRIDO
+  BUSQUEDA
+  BUSQUEDA_SIN_RESULTADO
+  INICIO_RUTA
+  LLEGADA_RUTA
+  RECORRIDO_CREADO
+  DESCARGA_MEDIA
+}
+
+enum Dispositivo {
+  MOVIL
+  ESCRITORIO
+  TABLETA
+}
+
+enum ModoRuta {
+  PIE
+  BICICLETA
+  VEHICULO
+}
+
+// ---------------------------------------------------------------------------
+// Inventario turistico
+// ---------------------------------------------------------------------------
+
+model Categoria {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique @db.VarChar(80)
+  nombre      String   @db.VarChar(120)
+  descripcion String?  @db.Text
+  icono       String?  @db.VarChar(60)
+  color       String?  @db.VarChar(20)
+  orden       Int      @default(0)
+  activa      Boolean  @default(true)
+  /// SITIO | EVENTO — separa las categorias del inventario de las de la agenda.
+  tipo        String   @default("SITIO") @db.VarChar(20)
+
+  sitios      Sitio[]
+  solicitudes SolicitudRegistro[]
+
+  fechaCreacion     DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([activa, orden])
+  @@map("categorias")
+}
+
+model Sitio {
+  id              Int     @id @default(autoincrement())
+  slug            String  @unique @db.VarChar(160)
+  nombre          String  @db.VarChar(200)
+  entradilla      String  @db.VarChar(180)
+  descripcionLarga String? @db.LongText
+
+  categoriaId Int
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+
+  comuna    String? @db.VarChar(120)
+  direccion String? @db.VarChar(255)
+  latitud   Decimal? @db.Decimal(10, 7)
+  longitud  Decimal? @db.Decimal(10, 7)
+
+  duracionSugerida Int?    @db.SmallInt // minutos
+  telefono         String? @db.VarChar(40)
+  correo           String? @db.VarChar(160)
+  sitioWeb         String? @db.VarChar(255)
+
+  /// {instagram, facebook, whatsapp}
+  redes    Json?
+  /// [{dia:0-6, abre:"08:00", cierra:"18:00", cerrado:false}]
+  horarios Json?
+  /// [{concepto, valor, nota}]
+  tarifas  Json?
+  entradaLibre Boolean @default(false)
+  /// Banderas de servicio: {accesibleEnSilla, ciclorruta, banosPublicos, ...}
+  servicios Json?
+  /// Campos propios de la categoria (RNT en alojamiento, tipoCocina en gastronomia).
+  atributos Json?
+
+  imagenPortadaId Int?
+  imagenPortada   Media? @relation("PortadaSitio", fields: [imagenPortadaId], references: [id])
+
+  destacado    Boolean           @default(false)
+  estado       EstadoPublicacion @default(BORRADOR)
+  visibleDesde DateTime?
+  version      Int               @default(1)
+
+  autorId Int?
+  autor   Usuario? @relation("SitiosCreados", fields: [autorId], references: [id])
+
+  calificacionPromedio Decimal @default(0) @db.Decimal(3, 2)
+  totalResenas         Int     @default(0)
+  totalVisitas         Int     @default(0)
+
+  seoTitulo      String? @db.VarChar(70)
+  seoDescripcion String? @db.VarChar(180)
+
+  galeria      SitioMedia[]
+  versiones    SitioVersion[]
+  traducciones SitioTraduccion[]
+  resenas      Resena[]
+  paradas      RecorridoParada[]
+  eventos      Evento[]
+  pqrs         Pqrs[]
+  solicitudOrigen SolicitudRegistro[] @relation("SitioCreadoDesdeSolicitud")
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([estado, destacado])
+  @@index([categoriaId, estado])
+  @@index([comuna])
+  @@fulltext([nombre, entradilla])
+  @@map("sitios")
+}
+
+/// Fotografias de la ficha, con su orden de aparicion.
+model SitioMedia {
+  id      Int   @id @default(autoincrement())
+  sitioId Int
+  sitio   Sitio @relation(fields: [sitioId], references: [id], onDelete: Cascade)
+  mediaId Int
+  media   Media @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  orden   Int   @default(0)
+
+  @@unique([sitioId, mediaId])
+  @@index([sitioId, orden])
+  @@map("sitios_media")
+}
+
+/// Instantanea completa de la ficha en cada guardado, para el historial.
+model SitioVersion {
+  id      Int   @id @default(autoincrement())
+  sitioId Int
+  sitio   Sitio @relation(fields: [sitioId], references: [id], onDelete: Cascade)
+  version Int
+  /// Instantanea del sitio tal como quedo tras el guardado.
+  contenido Json
+
+  autorId Int?
+  autor   Usuario? @relation(fields: [autorId], references: [id])
+  /// Texto corto: "horarios", "4 fotos nuevas", "descripcion".
+  resumenCambio String? @db.VarChar(255)
+
+  fechaCreacion DateTime @default(now())
+
+  @@unique([sitioId, version])
+  @@index([sitioId, version])
+  @@map("sitios_versiones")
+}
+
+model SitioTraduccion {
+  id      Int   @id @default(autoincrement())
+  sitioId Int
+  sitio   Sitio @relation(fields: [sitioId], references: [id], onDelete: Cascade)
+  idioma  Idioma
+
+  nombre           String  @db.VarChar(200)
+  entradilla       String  @db.VarChar(180)
+  descripcionLarga String? @db.LongText
+  estado           EstadoPublicacion @default(BORRADOR)
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@unique([sitioId, idioma])
+  @@map("sitios_traducciones")
+}
+
+// ---------------------------------------------------------------------------
+// Agenda
+// ---------------------------------------------------------------------------
+
+model Evento {
+  id          Int     @id @default(autoincrement())
+  slug        String  @unique @db.VarChar(160)
+  titulo      String  @db.VarChar(200)
+  descripcion String? @db.LongText
+
+  imagenPortadaId Int?
+  imagenPortada   Media? @relation("PortadaEvento", fields: [imagenPortadaId], references: [id])
+
+  fecha           DateTime
+  horaInicio      String?  @db.VarChar(5)
+  duracionMinutos Int?     @db.SmallInt
+  todoElDia       Boolean  @default(false)
+
+  sitioId       Int?
+  sitio         Sitio?  @relation(fields: [sitioId], references: [id])
+  lugarTexto    String? @db.VarChar(200)
+  direccionTexto String? @db.VarChar(255)
+
+  categoriaEvento CategoriaEvento
+  entradaLibre    Boolean @default(true)
+  costo           Decimal? @db.Decimal(12, 2)
+  aforo           Int?
+  requiereInscripcion Boolean @default(false)
+  urlInscripcion  String? @db.VarChar(255)
+
+  publico      String? @db.VarChar(160)
+  organizador  String? @db.VarChar(160)
+  /// [{hora:"18:00", descripcion:"Apertura"}]
+  programacion Json?
+
+  destacadoEnPortada Boolean @default(false)
+  enviarAlBoletin    Boolean @default(false)
+  /// {aplica, tramo, notificadoAMovilidad, fechaNotificacion}
+  cierreDeVias       Json?
+
+  estado     EstadoEvento @default(BORRADOR)
+  publicarEl DateTime?
+
+  seoTitulo      String? @db.VarChar(70)
+  seoDescripcion String? @db.VarChar(180)
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([estado, fecha])
+  @@index([categoriaEvento, fecha])
+  @@index([destacadoEnPortada, fecha])
+  @@fulltext([titulo])
+  @@map("eventos")
+}
+
+// ---------------------------------------------------------------------------
+// Recorridos curados
+// ---------------------------------------------------------------------------
+
+model Recorrido {
+  id          Int     @id @default(autoincrement())
+  slug        String  @unique @db.VarChar(160)
+  nombre      String  @db.VarChar(200)
+  descripcion String? @db.LongText
+
+  imagenPortadaId Int?
+  imagenPortada   Media? @relation("PortadaRecorrido", fields: [imagenPortadaId], references: [id])
+
+  tipo       TipoRecorrido
+  dificultad Dificultad    @default(BAJA)
+
+  duracionDeclaradaMinutos Int?
+  distanciaCalculadaMetros Int?
+  duracionCaminataMinutos  Int?
+  tiempoEnSitiosMinutos    Int?
+  duracionCalculadaMinutos Int?
+
+  ofreceGuia     Boolean @default(false)
+  guiaDias       String? @db.VarChar(120)
+  guiaHora       String? @db.VarChar(5)
+  guiaCupoMaximo Int?    @db.SmallInt
+
+  estado    EstadoPublicacion @default(BORRADOR)
+  destacado Boolean           @default(false)
+
+  seoTitulo      String? @db.VarChar(70)
+  seoDescripcion String? @db.VarChar(180)
+
+  paradas RecorridoParada[]
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([estado, destacado])
+  @@index([tipo, estado])
+  @@map("recorridos")
+}
+
+model RecorridoParada {
+  id          Int       @id @default(autoincrement())
+  recorridoId Int
+  recorrido   Recorrido @relation(fields: [recorridoId], references: [id], onDelete: Cascade)
+  sitioId     Int
+  sitio       Sitio     @relation(fields: [sitioId], references: [id], onDelete: Cascade)
+
+  orden                 Int
+  tiempoEstanciaMinutos Int     @default(30)
+  notas                 String? @db.Text
+
+  @@unique([recorridoId, orden])
+  @@index([recorridoId, orden])
+  @@map("recorridos_paradas")
+}
+
+/// Itinerario que arma el visitante. Sin cuenta: el codigo es la unica llave.
+model MiRecorrido {
+  id     Int    @id @default(autoincrement())
+  codigo String @unique @db.VarChar(12)
+
+  fechaVisita               DateTime?
+  duracionDisponibleMinutos Int?
+  compania                  Compania?
+  /// ["parques", "gastronomia"]
+  intereses                 Json?
+  /// {soloAccesibles, evitarCaminatasLargas, incluirComida}
+  preferencias              Json?
+  /// [{sitioId, orden, horaLlegada, minutosEstancia}]
+  paradas                   Json
+
+  totalMinutos   Int?
+  distanciaMetros Int?
+  costoEstimado  Decimal? @db.Decimal(12, 2)
+  /// [{tipo:"ajuste"|"cierre"|"aviso", mensaje}]
+  avisos         Json?
+
+  fechaCreacion   DateTime @default(now())
+  fechaExpiracion DateTime?
+
+  @@index([fechaExpiracion])
+  @@map("mis_recorridos")
+}
+
+// ---------------------------------------------------------------------------
+// Tramites ciudadanos
+// ---------------------------------------------------------------------------
+
+model SolicitudRegistro {
+  id       Int    @id @default(autoincrement())
+  radicado String @unique @db.VarChar(20)
+
+  nombreSitio String @db.VarChar(200)
+  categoriaId Int
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+  entradilla  String @db.VarChar(600)
+  direccion   String @db.VarChar(255)
+  comuna      String? @db.VarChar(120)
+
+  telefono      String  @db.VarChar(40)
+  correo        String  @db.VarChar(160)
+  horarioTexto  String? @db.VarChar(255)
+  sitioWebORed  String? @db.VarChar(255)
+
+  solicitanteNombre    String  @db.VarChar(160)
+  solicitanteRol       String? @db.VarChar(120)
+  solicitanteDocumento String? @db.VarChar(40)
+
+  rnt String? @db.VarChar(40)
+
+  camaraComercioMediaId      Int?
+  camaraComercioMedia        Media? @relation("CamaraComercio", fields: [camaraComercioMediaId], references: [id])
+  autorizacionImagenesMediaId Int?
+  autorizacionImagenesMedia  Media? @relation("AutorizacionImagenes", fields: [autorizacionImagenesMediaId], references: [id])
+  fotos                      SolicitudMedia[]
+
+  estado              EstadoSolicitud @default(NUEVA)
+  asignadoAId         Int?
+  asignadoA           Usuario?  @relation("SolicitudesAsignadas", fields: [asignadoAId], references: [id])
+  fechaVisitaAgendada DateTime?
+
+  /// {direccionEnMunicipio, camaraComercio, autorizacionImagenes, visitaRealizada, horarioConfirmado}
+  listaVerificacion Json?
+  notaVerificacion  String? @db.Text
+  motivoRechazo     String? @db.Text
+
+  sitioCreadoId Int?
+  sitioCreado   Sitio? @relation("SitioCreadoDesdeSolicitud", fields: [sitioCreadoId], references: [id])
+
+  /// Ley 1581 de 2012. Obligatorio para radicar.
+  aceptaTratamientoDatos Boolean  @default(false)
+  fechaTratamientoDatos  DateTime?
+
+  fechaRadicacion DateTime  @default(now())
+  fechaLimite     DateTime?
+  fechaResolucion DateTime?
+
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([estado, fechaLimite])
+  @@index([asignadoAId, estado])
+  @@map("solicitudes_registro")
+}
+
+model SolicitudMedia {
+  id           Int               @id @default(autoincrement())
+  solicitudId  Int
+  solicitud    SolicitudRegistro @relation(fields: [solicitudId], references: [id], onDelete: Cascade)
+  mediaId      Int
+  media        Media             @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  orden        Int               @default(0)
+
+  @@unique([solicitudId, mediaId])
+  @@map("solicitudes_media")
+}
+
+model Pqrs {
+  id       Int    @id @default(autoincrement())
+  radicado String @unique @db.VarChar(20)
+
+  tipo    TipoPqrs
+  subtipo SubtipoPqrs?
+
+  nombreCompleto String @db.VarChar(160)
+  documento      String? @db.VarChar(40)
+  correo         String @db.VarChar(160)
+  telefono       String? @db.VarChar(40)
+
+  asunto      String @db.VarChar(200)
+  descripcion String @db.Text
+
+  sitioRelacionadoId Int?
+  sitioRelacionado   Sitio? @relation(fields: [sitioRelacionadoId], references: [id])
+  adjuntos           PqrsMedia[]
+
+  estado      EstadoPqrs @default(RECIBIDA)
+  asignadoAId Int?
+  asignadoA   Usuario?   @relation("PqrsAsignadas", fields: [asignadoAId], references: [id])
+
+  respuesta       String?   @db.Text
+  respondidoPorId Int?
+  respondidoPor   Usuario?  @relation("PqrsRespondidas", fields: [respondidoPorId], references: [id])
+  fechaRespuesta  DateTime?
+
+  dependenciaTraslado String? @db.VarChar(160)
+
+  aceptaTratamientoDatos Boolean  @default(false)
+  fechaTratamientoDatos  DateTime?
+
+  fechaRadicacion       DateTime  @default(now())
+  fechaLimite           DateTime?
+  /// Recalculado por el job diario; se sirve tambien al vuelo en las consultas.
+  diasHabilesRestantes  Int?
+
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([estado, fechaLimite])
+  @@index([asignadoAId, estado])
+  @@index([tipo, fechaRadicacion])
+  @@map("pqrs")
+}
+
+model PqrsMedia {
+  id      Int   @id @default(autoincrement())
+  pqrsId  Int
+  pqrs    Pqrs  @relation(fields: [pqrsId], references: [id], onDelete: Cascade)
+  mediaId Int
+  media   Media @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@unique([pqrsId, mediaId])
+  @@map("pqrs_media")
+}
+
+model PlantillaRespuesta {
+  id            Int       @id @default(autoincrement())
+  nombre        String    @db.VarChar(160)
+  cuerpo        String    @db.Text
+  tipoAplicable TipoPqrs?
+  activa        Boolean   @default(true)
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@map("plantillas_respuesta")
+}
+
+// ---------------------------------------------------------------------------
+// Cuentas del panel
+// ---------------------------------------------------------------------------
+
+model Usuario {
+  id             Int    @id @default(autoincrement())
+  nombreCompleto String @db.VarChar(160)
+  /// Solo dominio @itagui.gov.co (validado en el service).
+  correo         String @unique @db.VarChar(160)
+  hashContrasena String? @db.VarChar(120)
+
+  rol         Rol     @default(CONSULTA)
+  dependencia String? @db.VarChar(120)
+  activo      Boolean @default(true)
+  ultimoAcceso DateTime?
+
+  invitacionToken   String?   @unique @db.VarChar(120)
+  invitacionExpira  DateTime?
+  recuperacionToken String?   @unique @db.VarChar(120)
+  recuperacionExpira DateTime?
+
+  creadoPorId Int?
+  creadoPor   Usuario?  @relation("UsuariosCreados", fields: [creadoPorId], references: [id])
+  creados     Usuario[] @relation("UsuariosCreados")
+
+  sitiosCreados        Sitio[]             @relation("SitiosCreados")
+  versionesSitio       SitioVersion[]
+  solicitudesAsignadas SolicitudRegistro[] @relation("SolicitudesAsignadas")
+  pqrsAsignadas        Pqrs[]              @relation("PqrsAsignadas")
+  pqrsRespondidas      Pqrs[]              @relation("PqrsRespondidas")
+  mediaSubida          Media[]             @relation("MediaSubida")
+  resenasModeradas     Resena[]            @relation("ResenasModeradas")
+  auditoria            RegistroAuditoria[]
+  sesiones             SesionRefresco[]
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([rol, activo])
+  @@map("usuarios")
+}
+
+/// Refresh tokens vivos. Permite cerrar sesion del lado del servidor.
+model SesionRefresco {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  hashToken String   @unique @db.VarChar(120)
+  expira    DateTime
+  revocada  Boolean  @default(false)
+  fechaCreacion DateTime @default(now())
+
+  @@index([usuarioId, revocada])
+  @@map("sesiones_refresco")
+}
+
+// ---------------------------------------------------------------------------
+// Multimedia
+// ---------------------------------------------------------------------------
+
+model Coleccion {
+  id             Int     @id @default(autoincrement())
+  nombre         String  @db.VarChar(160)
+  descripcion    String? @db.Text
+  portadaMediaId Int?
+  portadaMedia   Media?  @relation("PortadaColeccion", fields: [portadaMediaId], references: [id])
+
+  archivos Media[] @relation("ArchivosDeColeccion")
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@map("colecciones")
+}
+
+model Media {
+  id           Int     @id @default(autoincrement())
+  url          String  @db.VarChar(500)
+  urlMiniatura String? @db.VarChar(500)
+  nombreArchivo String @db.VarChar(255)
+  mimeType     String  @db.VarChar(120)
+  tamanoBytes  Int
+  ancho        Int?
+  alto         Int?
+
+  tipo TipoMedia @default(FOTOGRAFIA)
+  /// Nulo = marcado como "sin alt" en el panel de multimedia.
+  textoAlternativo String? @db.VarChar(255)
+
+  coleccionId      Int?
+  coleccion        Coleccion? @relation("ArchivosDeColeccion", fields: [coleccionId], references: [id])
+  categoriaGaleria String?    @db.VarChar(80)
+  credito          String?    @db.VarChar(160)
+  anio             Int?       @db.SmallInt
+  esKitPrensa      Boolean    @default(false)
+
+  subidoPorId Int?
+  subidoPor   Usuario? @relation("MediaSubida", fields: [subidoPorId], references: [id])
+
+  portadaDeSitios     Sitio[]     @relation("PortadaSitio")
+  portadaDeEventos    Evento[]    @relation("PortadaEvento")
+  portadaDeRecorridos Recorrido[] @relation("PortadaRecorrido")
+  portadaDeColecciones Coleccion[] @relation("PortadaColeccion")
+  enSitios            SitioMedia[]
+  enSolicitudes       SolicitudMedia[]
+  enPqrs              PqrsMedia[]
+  enAportes           AporteMedia[]
+  camaraComercioDe    SolicitudRegistro[] @relation("CamaraComercio")
+  autorizacionImagenesDe SolicitudRegistro[] @relation("AutorizacionImagenes")
+
+  fechaCreacion      DateTime @default(now())
+  fechaActualizacion DateTime @updatedAt
+
+  @@index([tipo, fechaCreacion])
+  @@index([categoriaGaleria])
+  @@index([esKitPrensa])
+  @@map("media")
+}
+
+model AporteFotografico {
+  id          Int     @id @default(autoincrement())
+  nombreAutor String  @db.VarChar(160)
+  correoAutor String  @db.VarChar(160)
+  mensaje     String? @db.Text
+  archivos    AporteMedia[]
+
+  estado EstadoAporte @default(PENDIENTE)
+
+  aceptaTratamientoDatos Boolean  @default(false)
+  fechaTratamientoDatos  DateTime?
+
+  fechaCreacion DateTime @default(now())
+
+  @@index([estado])
+  @@map("aportes_fotograficos")
+}
+
+model AporteMedia {
+  id       Int               @id @default(autoincrement())
+  aporteId Int
+  aporte   AporteFotografico @relation(fields: [aporteId], references: [id], onDelete: Cascade)
+  mediaId  Int
+  media    Media             @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@unique([aporteId, mediaId])
+  @@map("aportes_media")
+}
+
+// ---------------------------------------------------------------------------
+// Participacion ciudadana
+// ---------------------------------------------------------------------------
+
+model Resena {
+  id      Int   @id @default(autoincrement())
+  sitioId Int
+  sitio   Sitio @relation(fields: [sitioId], references: [id], onDelete: Cascade)
+
+  calificacion   Int     @db.TinyInt
+  comentario     String? @db.Text
+  nombreVisitante String @db.VarChar(120)
+  correoVisitante String? @db.VarChar(160)
+
+  estado        EstadoModeracion @default(PENDIENTE)
+  moderadaPorId Int?
+  moderadaPor   Usuario?         @relation("ResenasModeradas", fields: [moderadaPorId], references: [id])
+
+  fechaCreacion DateTime @default(now())
+
+  @@index([sitioId, estado])
+  @@index([estado, fechaCreacion])
+  @@map("resenas")
+}
+
+model SuscriptorBoletin {
+  id              Int      @id @default(autoincrement())
+  correo          String   @unique @db.VarChar(160)
+  activo          Boolean  @default(true)
+  tokenBaja       String   @unique @db.VarChar(80)
+  fechaSuscripcion DateTime @default(now())
+  fechaBaja       DateTime?
+
+  @@map("suscriptores_boletin")
+}
+
+// ---------------------------------------------------------------------------
+// Contenido editorial y ajustes
+// ---------------------------------------------------------------------------
+
+/// Bloques de "Conoce Itagui": historia, cifras, hitos, comunas, datos utiles.
+model ContenidoPagina {
+  id      Int    @id @default(autoincrement())
+  pagina  String @db.VarChar(60)
+  bloque  String @db.VarChar(60)
+  idioma  Idioma @default(ES)
+  orden   Int    @default(0)
+  /// Forma libre segun el bloque; la valida el service de contenido.
+  datos   Json
+
+  fechaActualizacion DateTime @updatedAt
+
+  @@unique([pagina, bloque, idioma])
+  @@index([pagina, orden])
+  @@map("contenido_paginas")
+}
+
+/// Clave-valor tipado. El valor se guarda envuelto: {valor: ...}.
+model Configuracion {
+  clave       String   @id @db.VarChar(80)
+  valor       Json
+  /// texto | booleano | numero | json
+  tipo        String   @db.VarChar(20)
+  descripcion String?  @db.VarChar(255)
+  /// Si es false, no sale por /api/configuracion/publica.
+  publica     Boolean  @default(false)
+
+  fechaActualizacion DateTime @updatedAt
+
+  @@map("configuracion")
+}
+
+model RegistroAuditoria {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  accion    String  @db.VarChar(60)
+  entidad   String  @db.VarChar(60)
+  entidadId String? @db.VarChar(60)
+  /// {antes:{}, despues:{}} solo con los campos que cambiaron.
+  cambios   Json?
+  ip        String? @db.VarChar(60)
+
+  fecha DateTime @default(now())
+
+  @@index([usuarioId, fecha])
+  @@index([entidad, entidadId])
+  @@index([fecha])
+  @@map("registros_auditoria")
+}
+
+// ---------------------------------------------------------------------------
+// Analitica y cache de rutas
+// ---------------------------------------------------------------------------
+
+model EventoAnalitica {
+  id       Int                 @id @default(autoincrement())
+  tipo     TipoEventoAnalitica
+  entidadId Int?
+  termino  String?             @db.VarChar(160)
+  /// Identificador anonimo de sesion. Sin IP ni datos personales.
+  sesionId String?             @db.VarChar(60)
+  dispositivo Dispositivo?
+  procedencia String?          @db.VarChar(120)
+  duracionSegundos Int?
+
+  fecha DateTime @default(now())
+
+  @@index([tipo, fecha])
+  @@index([entidadId, tipo])
+  @@index([termino])
+  @@map("eventos_analitica")
+}
+
+/// Cache del proxy de ArcGIS: 24 h por origen redondeado / destino / modo.
+model CacheRuta {
+  id        Int      @id @default(autoincrement())
+  llave     String   @unique @db.VarChar(160)
+  modo      ModoRuta
+  /// Respuesta normalizada: {geometria, distanciaMetros, duracionSegundos, indicaciones}
+  respuesta Json
+  expira    DateTime
+
+  fechaCreacion DateTime @default(now())
+
+  @@index([expira])
+  @@map("cache_rutas")
+}

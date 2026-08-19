@@ -1,0 +1,79 @@
+/* ── 08 Detalle de evento ───────────────────────────────────────────────── */
+
+.evCifra {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+/* --- Programación -------------------------------------------------------- */
+
+.programa {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.programa__fila {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.programa__hora {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+
+.programa__texto {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@media (max-width: 620px) {
+  .programa__fila {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* --- Dónde es ------------------------------------------------------------ */
+
+.dondeEs {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  box-shadow: var(--sh-card);
+}
+
+.dondeEs__lugar {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.dondeEs__acceso {
+  margin: 0;
+  font-size: 16px;
+  color: var(--green);
+}
+
+.dondeEs__ruta {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 0 8px;
+}

@@ -1,0 +1,75 @@
+/* Galería: mampostería en columnas CSS con pie sobre velo. */
+
+.galeria {
+  columns: 4;
+  column-gap: 16px;
+}
+
+.galeria__item {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--fill-3);
+  position: relative;
+  color: #fff;
+}
+
+.galeria__item:hover {
+  color: #fff;
+}
+
+.galeria__pie {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.galeria__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 24, 28, 0) 55%, rgba(20, 24, 28, 0.62) 100%);
+}
+
+@media (max-width: 1100px) {
+  .galeria {
+    columns: 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .galeria {
+    columns: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .galeria {
+    columns: 1;
+  }
+}
+/* El crédito de la fotografía: la licencia de uso libre obliga a citarlo. */
+.galeria__credito {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.82;
+}
+
+.galeria__kit {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}

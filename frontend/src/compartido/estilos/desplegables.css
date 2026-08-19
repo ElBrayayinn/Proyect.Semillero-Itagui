@@ -1,0 +1,100 @@
+/* Menús desplegables por hover y foco. Nacieron en la cabecera pero también
+   los usan el menú completo y la ficha del buscador. */
+
+.dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ddc {
+  transition: transform 200ms ease;
+}
+
+.dd:hover .ddc {
+  transform: rotate(180deg);
+}
+
+.ddp {
+  position: absolute;
+  top: 100%;
+  left: -18px;
+  padding-top: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease, transform 220ms var(--ease), visibility 180ms;
+}
+
+.ddp--right {
+  left: auto;
+  right: -18px;
+}
+
+.dd:hover .ddp,
+.dd:focus-within .ddp {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ddp__panel {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 10px;
+  box-shadow: var(--sh-pop);
+}
+
+.ddl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: background 180ms ease;
+}
+
+.ddl:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.ddl--inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ddl__titulo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ddl__nota {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ddp__sep {
+  display: block;
+  height: 1px;
+  background: var(--line);
+  margin: 8px 14px;
+}
+
+.ddl--cta {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ddl--cta:hover {
+  color: var(--blue);
+}
+

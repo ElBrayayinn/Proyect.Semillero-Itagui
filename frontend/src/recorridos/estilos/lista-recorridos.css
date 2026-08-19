@@ -1,0 +1,55 @@
+/* ── 05 Recorridos ──────────────────────────────────────────────────────── */
+
+.recDestacado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--sh-card-lg);
+  color: var(--ink);
+}
+
+.recDestacado:hover {
+  color: var(--ink);
+}
+
+.recDestacado__foto {
+  position: relative;
+  background: var(--fill-4);
+  min-height: 420px;
+}
+
+.recDestacado__pill {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  padding: 8px 15px;
+}
+
+.recDestacado__cuerpo {
+  padding: 56px 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.recDestacado__titulo {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .recDestacado {
+    grid-template-columns: 1fr;
+  }
+  .recDestacado__foto {
+    min-height: 280px;
+  }
+  .recDestacado__cuerpo {
+    padding: 32px 28px 36px;
+  }
+}

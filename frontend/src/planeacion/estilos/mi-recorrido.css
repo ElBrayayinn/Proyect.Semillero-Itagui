@@ -1,0 +1,42 @@
+/* Mi recorrido: paradas guardadas y resumen lateral. */
+
+.miRec {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .miRec {
+    grid-template-columns: 1fr;
+  }
+}
+
+.paradaGuardada {
+  display: grid;
+  grid-template-columns: 44px 180px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--sh-card);
+}
+
+.paradaGuardada__foto {
+  position: relative;
+  height: 100px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--fill-3);
+}
+
+@media (max-width: 860px) {
+  .paradaGuardada {
+    grid-template-columns: 44px 1fr auto;
+  }
+  .paradaGuardada__foto {
+    display: none;
+  }
+}

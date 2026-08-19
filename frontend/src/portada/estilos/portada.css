@@ -1,0 +1,370 @@
+/* ── 01 Portada ─────────────────────────────────────────────────────────── */
+
+/* Hero: el marco tiene 720 px y el titular desborda 52 px por abajo, tal como
+   en el diseño; el margen inferior de la sección compensa ese desborde. */
+.hero {
+  position: relative;
+  padding: 0 var(--gutter);
+}
+
+.hero__marco {
+  position: relative;
+  max-width: var(--shell);
+  margin: 0 auto;
+  height: 720px;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+
+.hero__slide.is-activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero__foto {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--fill-4);
+}
+
+.hero__velo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 24, 28, 0.45) 0%,
+    rgba(20, 24, 28, 0.06) 38%,
+    rgba(20, 24, 28, 0.55) 100%
+  );
+}
+
+.hero__texto {
+  position: absolute;
+  left: 56px;
+  bottom: -52px;
+  max-width: 900px;
+}
+
+.hero__titulo {
+  margin-top: 20px;
+  color: #fff;
+}
+
+.hero__resalte {
+  color: var(--yellow);
+}
+
+.hero__dashes {
+  position: absolute;
+  left: 56px;
+  top: 120px;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.hero__dash {
+  border: 0;
+  padding: 0;
+  width: 22px;
+  height: 3px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 250ms ease, width 250ms ease;
+}
+
+.hero__dash.is-activo {
+  width: 44px;
+  background: var(--yellow);
+}
+
+.hero__flotantes {
+  position: absolute;
+  right: 56px;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  z-index: 3;
+}
+
+.hero__chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  padding: 10px 22px 10px 14px;
+  box-shadow: var(--sh-float);
+}
+
+.hero__chip--nota {
+  gap: 10px;
+  padding: 12px 22px;
+}
+
+.hero__avatares {
+  display: flex;
+}
+
+.hero__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  border: 2px solid #fff;
+}
+
+.hero__avatar + .hero__avatar {
+  margin-left: -12px;
+}
+
+.hero__avatar--mas {
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* El desborde del titular obliga a un colchón antes de la sección siguiente. */
+.hero + .section--loose {
+  padding-top: 190px;
+}
+
+@media (max-width: 900px) {
+  .hero__marco {
+    height: 560px;
+  }
+  .hero__texto {
+    left: 24px;
+    right: 24px;
+    bottom: -40px;
+  }
+  .hero__dashes {
+    left: 24px;
+    top: 96px;
+  }
+  .hero__flotantes {
+    right: 24px;
+    bottom: 24px;
+  }
+  .hero__chip--nota {
+    display: none;
+  }
+  .hero + .section--loose {
+    padding-top: 120px;
+  }
+}
+
+/* ── Cómo recorrer la ciudad ────────────────────────────────────────────── */
+
+.pasos {
+  background: var(--blue);
+  border-radius: var(--r-xl);
+  padding: 80px 72px;
+  color: #fff;
+}
+
+.pasos__titulo {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pasos__bajada {
+  margin: 0 0 64px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 560px;
+}
+
+.pasos__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.pasos__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.pasos__n {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+.pasos__nombre {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.pasos__texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 1000px) {
+  .pasos {
+    padding: 48px 32px;
+  }
+  .pasos__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .pasos__bajada {
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 620px) {
+  .pasos__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Testimonios ────────────────────────────────────────────────────────── */
+
+.resenas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.resenas__col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Los desfases verticales del diseño rompen la lectura en filas. */
+.resenas__col--baja {
+  margin-top: 56px;
+}
+
+.resenas__col--media {
+  margin-top: 20px;
+}
+
+.resena__texto {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.resena__texto.is-medio {
+  margin-bottom: 26px;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+
+.resena__texto.is-grande {
+  margin-bottom: 26px;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.resena__autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resena__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-pill);
+  background: var(--fill-1);
+  flex: 0 0 auto;
+}
+
+.resenas__nota {
+  background: var(--blue);
+  border-radius: var(--r-xl);
+  padding: 34px;
+  color: #fff;
+}
+
+.resenas__notaNum {
+  margin: 0 0 8px;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.resenas__notaTexto {
+  margin: 0;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (max-width: 1000px) {
+  .resenas {
+    grid-template-columns: 1fr;
+  }
+  .resenas__col--baja,
+  .resenas__col--media {
+    margin-top: 0;
+  }
+}
+
+/* ── Aliados ────────────────────────────────────────────────────────────── */
+
+.aliados__label {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.aliados {
+  display: flex;
+  width: max-content;
+}
+
+.aliados__tira {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding-right: 80px;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.aliados__nombre {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+  white-space: nowrap;
+}

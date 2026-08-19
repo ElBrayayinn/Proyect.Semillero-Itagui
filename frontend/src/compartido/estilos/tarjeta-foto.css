@@ -1,0 +1,56 @@
+/* Tarjeta con foto arriba y pie de texto. La comparten la agenda (eventos) y
+   alojamiento (hoteles y restaurantes), por eso vive en `compartido`. */
+
+.tarjetaFoto {
+  display: block;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 14px;
+  box-shadow: var(--sh-card-lg);
+  color: var(--ink);
+}
+
+.tarjetaFoto:hover {
+  color: var(--ink);
+}
+
+.tarjetaFoto__foto {
+  position: relative;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--fill-3);
+  height: 210px;
+}
+
+/* Pastilla superpuesta arriba a la izquierda (fecha, categoría…). */
+.tarjetaFoto__marca {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+}
+
+/* Un evento cancelado se marca en rojo sobre la propia foto: es lo primero
+   que hay que ver, antes que el nombre. */
+.tarjetaFoto__cancelado {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: #b3261e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tarjetaFoto__cuerpo {
+  padding: 20px 12px 12px;
+}
+
+.tarjetaFoto__titulo {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}

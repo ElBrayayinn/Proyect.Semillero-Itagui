@@ -1,0 +1,381 @@
+/**
+ * Solicitudes de registro y PQRS de ejemplo. Reproducen las bandejas de las
+ * vistas "28 Solicitudes" y "31 PQRS", con estados y vencimientos variados para
+ * poder probar los plazos en dias habiles.
+ *
+ * `diasDesdeHoy` desplaza la fecha de radicacion respecto al dia del seed, de
+ * modo que las bandejas siempre tengan casos por vencer sin editar el archivo.
+ */
+
+export const USUARIOS = [
+  {
+    nombreCompleto: 'Administrador del portal',
+    correo: null, // lo toma de ADMIN_CORREO en .env
+    rol: 'ADMIN',
+    dependencia: 'TIC',
+    esAdminInicial: true,
+  },
+  {
+    nombreCompleto: 'Paula Andrea Restrepo',
+    correo: 'paula.restrepo@itagui.gov.co',
+    contrasena: 'Turismo2026*',
+    rol: 'EDITOR',
+    dependencia: 'Turismo',
+  },
+  {
+    nombreCompleto: 'Camilo Estrada Ochoa',
+    correo: 'camilo.estrada@itagui.gov.co',
+    contrasena: 'Turismo2026*',
+    rol: 'EDITOR',
+    dependencia: 'Comunicaciones',
+  },
+  {
+    nombreCompleto: 'Yeison Hurtado Mena',
+    correo: 'yeison.hurtado@itagui.gov.co',
+    contrasena: 'Turismo2026*',
+    rol: 'VERIFICADOR',
+    dependencia: 'Desarrollo Económico',
+  },
+  {
+    nombreCompleto: 'Marta Lucía Ríos',
+    correo: 'marta.rios@itagui.gov.co',
+    contrasena: 'Turismo2026*',
+    rol: 'CONSULTA',
+    dependencia: 'Cultura',
+  },
+]
+
+export const SOLICITUDES = [
+  {
+    nombreSitio: 'Fonda La Cuadra',
+    categoria: 'gastronomia',
+    entradilla:
+      'Fonda tradicional abierta desde 1994. Bandeja paisa, mondongo y sancocho de olla los domingos. Capacidad para 60 personas y terraza sobre la calle 50.',
+    direccion: 'Calle 50 n.º 51-20',
+    comuna: 'Comuna 1 · Centro',
+    telefono: '(604) 372 41 08',
+    correo: 'lacuadra.itagui@gmail.com',
+    horarioTexto: 'Lunes a domingo de 11:00 a. m. a 10:00 p. m.',
+    solicitanteNombre: 'Luz Marina Gómez',
+    solicitanteRol: 'Propietaria',
+    solicitanteDocumento: 'C.C. 43.128.904',
+    rnt: '118420',
+    estado: 'EN_VERIFICACION',
+    asignadoA: 'yeison.hurtado@itagui.gov.co',
+    diasDesdeHoy: -4,
+    listaVerificacion: {
+      direccionEnMunicipio: true,
+      camaraComercio: true,
+      autorizacionImagenes: true,
+      visitaRealizada: false,
+      horarioConfirmado: false,
+    },
+    notaVerificacion: 'Documentación completa. Visita en campo agendada para el jueves.',
+    visitaEnDias: 1,
+    fotos: ['atardecer.png', 'noche.png', 'interior.png'],
+  },
+  {
+    nombreSitio: 'Hostal Camino Verde',
+    categoria: 'alojamiento',
+    entradilla:
+      'Hostal de catorce habitaciones en el barrio San Pío, con terraza y cocina compartida. Orientado a viajeros de paso por el Aburrá Sur.',
+    direccion: 'Carrera 44 n.º 61-30',
+    comuna: 'Comuna 2 · San Pío',
+    telefono: '(604) 448 90 22',
+    correo: 'reservas@caminoverde.co',
+    solicitanteNombre: 'Jorge Andrés Vélez',
+    solicitanteRol: 'Representante legal',
+    solicitanteDocumento: 'C.C. 71.335.902',
+    rnt: '129877',
+    estado: 'NUEVA',
+    diasDesdeHoy: -3,
+    fotos: ['mirador.png', 'valle-amanecer.png', 'ciudad-valle.png'],
+  },
+  {
+    nombreSitio: 'Taller de cerámica La Aldea',
+    categoria: 'cultura',
+    entradilla:
+      'Taller abierto al público donde se puede ver el proceso completo de la cerámica utilitaria y participar en sesiones de torno.',
+    direccion: 'Calle 63 n.º 45-12',
+    comuna: 'Comuna 2 · San Pío',
+    telefono: '(604) 372 55 71',
+    correo: 'laaldea.ceramica@gmail.com',
+    solicitanteNombre: 'Ana María Zapata',
+    solicitanteRol: 'Maestra ceramista',
+    solicitanteDocumento: 'C.C. 39.442.118',
+    estado: 'NUEVA',
+    diasDesdeHoy: -1,
+    fotos: ['interior.png', 'patrimonio.png', 'parque.png'],
+  },
+  {
+    nombreSitio: 'Mirador El Ajizal',
+    categoria: 'naturaleza',
+    entradilla:
+      'Actualización de ficha: la junta de acción comunal adecuó el sendero con señalización y un punto de descanso a mitad de camino.',
+    direccion: 'Vereda El Ajizal, El Manzanillo',
+    comuna: 'Corregimiento El Manzanillo',
+    telefono: '(604) 388 12 04',
+    correo: 'jac.ajizal@gmail.com',
+    solicitanteNombre: 'Junta de Acción Comunal El Ajizal',
+    solicitanteRol: 'Organización comunitaria',
+    estado: 'EN_VERIFICACION',
+    asignadoA: 'yeison.hurtado@itagui.gov.co',
+    diasDesdeHoy: -2,
+    listaVerificacion: {
+      direccionEnMunicipio: true,
+      camaraComercio: false,
+      autorizacionImagenes: true,
+      visitaRealizada: false,
+      horarioConfirmado: true,
+    },
+    fotos: ['bosque.png', 'quebrada.png', 'mirador.png'],
+  },
+  {
+    nombreSitio: 'Panadería El Trigal',
+    categoria: 'gastronomia',
+    entradilla:
+      'Panadería de barrio con horno de leña y producción propia de pandequeso, buñuelo y pan de bono.',
+    direccion: 'Carrera 48 n.º 39 sur-14',
+    comuna: 'Comuna 3 · Santa María',
+    telefono: '(604) 372 77 90',
+    correo: 'eltrigal.itagui@gmail.com',
+    solicitanteNombre: 'Hernán Restrepo',
+    solicitanteRol: 'Propietario',
+    solicitanteDocumento: 'C.C. 8.302.774',
+    estado: 'APROBADA',
+    asignadoA: 'yeison.hurtado@itagui.gov.co',
+    diasDesdeHoy: -12,
+    resolucionEnDias: -3,
+    listaVerificacion: {
+      direccionEnMunicipio: true,
+      camaraComercio: true,
+      autorizacionImagenes: true,
+      visitaRealizada: true,
+      horarioConfirmado: true,
+    },
+    notaVerificacion: 'Visita realizada el 2 de agosto. Cumple con todos los requisitos.',
+    fotos: ['mercado.png', 'atardecer.png', 'interior.png'],
+  },
+  {
+    nombreSitio: 'Bar Nocturno 51',
+    categoria: 'gastronomia',
+    entradilla:
+      'Bar con música en vivo los fines de semana sobre la carrera 51, con capacidad para 120 personas.',
+    direccion: 'Carrera 51 n.º 47-80',
+    comuna: 'Comuna 1 · Centro',
+    telefono: '(604) 448 33 12',
+    correo: 'inversiones51@outlook.com',
+    solicitanteNombre: 'Inversiones 51 S. A. S.',
+    solicitanteRol: 'Persona jurídica',
+    estado: 'RECHAZADA',
+    asignadoA: 'yeison.hurtado@itagui.gov.co',
+    diasDesdeHoy: -14,
+    resolucionEnDias: -4,
+    motivoRechazo:
+      'El establecimiento no cuenta con concepto de uso de suelo vigente para actividad de esparcimiento nocturno en la dirección declarada.',
+    fotos: ['noche.png', 'calle-centro.png', 'sur-tarde.png'],
+  },
+  {
+    nombreSitio: 'Ruta del café El Manzanillo',
+    categoria: 'naturaleza',
+    entradilla:
+      'Finca cafetera con recorrido guiado por el beneficiadero y cata al final. Aforo de veinte personas por tanda.',
+    direccion: 'Vereda Los Gómez, El Manzanillo',
+    comuna: 'Corregimiento El Manzanillo',
+    telefono: '(604) 388 45 66',
+    correo: 'rutadelcafe.manzanillo@gmail.com',
+    solicitanteNombre: 'Gustavo Adolfo Cardona',
+    solicitanteRol: 'Propietario',
+    solicitanteDocumento: 'C.C. 15.442.089',
+    estado: 'CORRECCION_SOLICITADA',
+    asignadoA: 'yeison.hurtado@itagui.gov.co',
+    diasDesdeHoy: -6,
+    notaVerificacion:
+      'Falta la autorización de uso de imágenes firmada y las fotografías tienen resolución insuficiente.',
+    fotos: ['valle-neblina.png', 'bosque.png', 'mirador.png'],
+  },
+]
+
+export const PQRS = [
+  {
+    tipo: 'PETICION',
+    subtipo: 'INTERES_GENERAL',
+    nombreCompleto: 'Sandra Milena Ocampo',
+    documento: 'C.C. 43.556.201',
+    correo: 'sandra.ocampo@gmail.com',
+    telefono: '311 442 90 18',
+    asunto: 'Solicitud de señalización turística en el corregimiento',
+    descripcion:
+      'Solicito de manera respetuosa que se instale señalización turística en la vía al Alto de Manzanillo, dado el aumento de visitantes los fines de semana y la ausencia de indicaciones desde la entrada del corregimiento.',
+    estado: 'ASIGNADA',
+    asignadoA: 'paula.restrepo@itagui.gov.co',
+    diasDesdeHoy: -6,
+  },
+  {
+    tipo: 'QUEJA',
+    nombreCompleto: 'Ricardo Alberto Mesa',
+    documento: 'C.C. 71.220.554',
+    correo: 'ricardo.mesa@outlook.com',
+    telefono: '300 118 44 02',
+    asunto: 'Baños cerrados en el Parque Ditaires',
+    descripcion:
+      'Los baños públicos de la entrada sur del Parque Ditaires llevan tres fines de semana consecutivos cerrados sin aviso, pese a que el horario publicado indica que están disponibles.',
+    sitioRelacionado: 'parque-ditaires',
+    estado: 'ASIGNADA',
+    asignadoA: 'paula.restrepo@itagui.gov.co',
+    diasDesdeHoy: -8,
+  },
+  {
+    tipo: 'RECLAMO',
+    nombreCompleto: 'Diana Carolina Puerta',
+    documento: 'C.C. 1.017.885.331',
+    correo: 'dcpuerta@gmail.com',
+    asunto: 'Horario equivocado en la ficha del Museo del Artesano',
+    descripcion:
+      'Fui el lunes según el horario del portal y el museo estaba cerrado. La ficha indica que abre de lunes a sábado, pero en la puerta dice que los lunes no hay atención.',
+    sitioRelacionado: 'museo-del-artesano',
+    estado: 'RECIBIDA',
+    diasDesdeHoy: -2,
+  },
+  {
+    tipo: 'SUGERENCIA',
+    nombreCompleto: 'Julián Betancur Arango',
+    correo: 'julian.betancur@gmail.com',
+    asunto: 'Incluir recorrido en bicicleta por la ciclorruta',
+    descripcion:
+      'Sugiero incluir un recorrido oficial en bicicleta que aproveche la ciclorruta de la carrera 52, con puntos de hidratación y parqueaderos para bicicletas señalados en el mapa.',
+    estado: 'RESPONDIDA',
+    asignadoA: 'paula.restrepo@itagui.gov.co',
+    respondidoPor: 'paula.restrepo@itagui.gov.co',
+    respuesta:
+      'Agradecemos su sugerencia. El recorrido «Itagüí en bicicleta» ya está publicado en el portal e incorpora los puntos que menciona.',
+    diasDesdeHoy: -20,
+    respuestaEnDias: -14,
+  },
+  {
+    tipo: 'FELICITACION',
+    nombreCompleto: 'María Eugenia Sepúlveda',
+    correo: 'maru.sepulveda@gmail.com',
+    asunto: 'Excelente atención del guía municipal',
+    descripcion:
+      'Quiero felicitar al equipo de guías del recorrido «Itagüí de puertas abiertas». La explicación fue clara y el trato con el grupo, impecable.',
+    estado: 'CERRADA',
+    asignadoA: 'camilo.estrada@itagui.gov.co',
+    respondidoPor: 'camilo.estrada@itagui.gov.co',
+    respuesta: 'Agradecemos su mensaje. Compartimos el reconocimiento con el equipo de guías.',
+    diasDesdeHoy: -25,
+    respuestaEnDias: -22,
+  },
+  {
+    tipo: 'PETICION',
+    subtipo: 'SOLICITUD_INFORMACION',
+    nombreCompleto: 'Andrés Felipe Gil',
+    documento: 'C.C. 1.036.442.771',
+    correo: 'af.gil@universidad.edu.co',
+    asunto: 'Datos de visitantes del inventario turístico 2025',
+    descripcion:
+      'Para un trabajo de grado sobre turismo urbano solicito las cifras agregadas de visitantes registrados en el inventario turístico municipal durante 2025.',
+    estado: 'ASIGNADA',
+    asignadoA: 'camilo.estrada@itagui.gov.co',
+    diasDesdeHoy: -9,
+  },
+  {
+    tipo: 'PETICION',
+    subtipo: 'CONSULTA_ESPECIALIZADA',
+    nombreCompleto: 'Bufete Álvarez y Asociados',
+    correo: 'contacto@alvarezasociados.co',
+    telefono: '(604) 444 21 30',
+    asunto: 'Concepto sobre requisitos de RNT para fincas de agroturismo',
+    descripcion:
+      'Solicitamos concepto jurídico sobre los requisitos exigibles a las fincas de agroturismo del corregimiento El Manzanillo para su inscripción en el registro nacional de turismo.',
+    estado: 'RECIBIDA',
+    diasDesdeHoy: -5,
+  },
+  {
+    tipo: 'QUEJA',
+    nombreCompleto: 'Luis Fernando Ramírez',
+    documento: 'C.C. 8.114.552',
+    correo: 'lf.ramirez@gmail.com',
+    asunto: 'Ruido del festival hasta la madrugada',
+    descripcion:
+      'El cierre del Festival de las Flores del año pasado se extendió más allá del horario autorizado, con sonido a alto volumen hasta las dos de la mañana en zona residencial.',
+    estado: 'TRASLADADA',
+    asignadoA: 'paula.restrepo@itagui.gov.co',
+    dependenciaTraslado: 'Secretaría de Gobierno — Inspección de Policía',
+    diasDesdeHoy: -11,
+  },
+  {
+    tipo: 'RECLAMO',
+    nombreCompleto: 'Claudia Patricia Muñoz',
+    correo: 'clau.munoz@gmail.com',
+    telefono: '312 004 77 15',
+    asunto: 'Sendero El Ajizal sin mantenimiento',
+    descripcion:
+      'El tramo final del sendero El Ajizal está obstruido por un deslizamiento desde hace dos semanas y no hay señalización que lo advierta.',
+    sitioRelacionado: 'sendero-el-ajizal',
+    estado: 'RECIBIDA',
+    diasDesdeHoy: -1,
+  },
+  {
+    tipo: 'SUGERENCIA',
+    nombreCompleto: 'Grupo Juvenil Comuna 4',
+    correo: 'juvenilcomuna4@gmail.com',
+    asunto: 'Agenda cultural en formato de calendario descargable',
+    descripcion:
+      'Sería útil poder descargar la agenda del mes completa en un archivo de calendario, no solo evento por evento.',
+    estado: 'RECIBIDA',
+    diasDesdeHoy: -3,
+  },
+  {
+    tipo: 'PETICION',
+    subtipo: 'INTERES_GENERAL',
+    nombreCompleto: 'Asociación de Comerciantes de la Calle 50',
+    correo: 'comerciantescalle50@gmail.com',
+    telefono: '(604) 372 88 41',
+    asunto: 'Ampliación del horario del corredor gastronómico',
+    descripcion:
+      'Solicitamos estudiar la ampliación del horario autorizado del corredor gastronómico de la calle 50 los jueves, dada la demanda de los últimos meses.',
+    estado: 'ASIGNADA',
+    asignadoA: 'camilo.estrada@itagui.gov.co',
+    diasDesdeHoy: -13,
+  },
+  {
+    tipo: 'FELICITACION',
+    nombreCompleto: 'Óscar Iván Tabares',
+    correo: 'oitabares@gmail.com',
+    asunto: 'El portal quedó muy claro',
+    descripcion:
+      'Como visitante de Bogotá me resultó muy fácil planear el fin de semana con el planificador de visita. Felicitaciones al equipo.',
+    estado: 'CERRADA',
+    asignadoA: 'camilo.estrada@itagui.gov.co',
+    respondidoPor: 'camilo.estrada@itagui.gov.co',
+    respuesta: 'Gracias por escribirnos. Nos alegra que el planificador le haya sido útil.',
+    diasDesdeHoy: -30,
+    respuestaEnDias: -27,
+  },
+]
+
+/** Resenas ya moderadas, para que las fichas no salgan vacias. */
+export const RESENAS = [
+  { sitio: 'parque-ditaires', calificacion: 5, nombre: 'Verónica A.', comentario: 'Impecable para ir con niños. Sombra por todas partes y baños limpios.', estado: 'APROBADA' },
+  { sitio: 'parque-ditaires', calificacion: 5, nombre: 'Juan Pablo M.', comentario: 'Voy a correr todas las mañanas. La pista está bien mantenida.', estado: 'APROBADA' },
+  { sitio: 'parque-ditaires', calificacion: 4, nombre: 'Liliana R.', comentario: 'Los domingos se llena mucho, pero vale la pena por el mercado campesino.', estado: 'APROBADA' },
+  { sitio: 'alto-de-manzanillo', calificacion: 5, nombre: 'Sebastián O.', comentario: 'La vista al amanecer no tiene comparación. Suban temprano.', estado: 'APROBADA' },
+  { sitio: 'zona-gastronomica-calle-50', calificacion: 5, nombre: 'Marcela T.', comentario: 'La arepa de chócolo del puesto de la esquina es lo mejor del municipio.', estado: 'APROBADA' },
+  { sitio: 'iglesia-nuestra-senora-del-rosario', calificacion: 5, nombre: 'Fabio E.', comentario: 'El retablo está muy bien conservado. Pidan permiso para tomar fotos.', estado: 'APROBADA' },
+  { sitio: 'museo-del-artesano', calificacion: 4, nombre: 'Natalia G.', comentario: 'Pequeño pero muy bien montado. La demostración de torno vale la entrada.', estado: 'APROBADA' },
+  { sitio: 'cafe-de-la-comuna-3', calificacion: 5, nombre: 'Andrés V.', comentario: 'Tuestan ahí mismo. El café de origen es excelente.', estado: 'APROBADA' },
+  { sitio: 'mayorca-mega-plaza', calificacion: 3, nombre: 'Paola S.', comentario: 'Bien surtido, pero el parqueadero se congestiona los sábados.', estado: 'APROBADA' },
+  { sitio: 'sendero-el-ajizal', calificacion: 5, nombre: 'Camilo D.', comentario: 'Bosque muy bonito. Lleven repelente.', estado: 'PENDIENTE' },
+  { sitio: 'hotel-plaza-del-sur', calificacion: 4, nombre: 'Gloria P.', comentario: 'Buena ubicación y desayuno correcto. Las habitaciones del frente son ruidosas.', estado: 'PENDIENTE' },
+  { sitio: 'teatro-municipal', calificacion: 5, nombre: 'Esteban L.', comentario: 'Sala con muy buena acústica para su tamaño.', estado: 'APROBADA' },
+]
+
+/** Suscriptores del boletin semanal. */
+export const SUSCRIPTORES = [
+  'sandra.ocampo@gmail.com',
+  'julian.betancur@gmail.com',
+  'maru.sepulveda@gmail.com',
+  'oitabares@gmail.com',
+  'af.gil@universidad.edu.co',
+]

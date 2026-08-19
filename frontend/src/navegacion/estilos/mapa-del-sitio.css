@@ -1,0 +1,52 @@
+/* Mapa del sitio: cuatro columnas de enlaces agrupados. */
+
+.mapaSitio {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.mapaSitio__col {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  box-shadow: var(--sh-card);
+}
+
+.mapaSitio__grupo {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.mapaSitio__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mapaSitio__lista a {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.mapaSitio__lista a:hover {
+  color: var(--blue);
+}
+
+@media (max-width: 1000px) {
+  .mapaSitio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .mapaSitio {
+    grid-template-columns: 1fr;
+  }
+}

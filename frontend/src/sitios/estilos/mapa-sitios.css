@@ -1,0 +1,237 @@
+/* ── 04 Mapa interactivo ────────────────────────────────────────────────── */
+
+.mapaPage {
+  padding: 112px 24px 40px;
+}
+
+.mapaPage__inner {
+  max-width: 1720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 404px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 1080px) {
+  .mapaPage__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Panel de resultados ------------------------------------------------- */
+
+.mapaPanel {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 28px;
+  height: 840px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sh-card-lg);
+}
+
+@media (max-width: 1080px) {
+  .mapaPanel {
+    height: auto;
+    max-height: 620px;
+  }
+}
+
+.mapaPanel__titulo {
+  margin: 0 0 6px;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+.mapaPanel__buscador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+  padding: 0 18px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+.mapaPanel__buscador input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.mapaPanel__rotulo {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mapaPanel__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1;
+  margin: 0 -8px;
+  padding: 0 8px;
+}
+
+/* Es un botón, no un enlace: elegir un sitio mueve la chincheta del plano, no
+   navega. A la ficha se llega desde el globo. */
+.mapaItem {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink);
+  transition: background 180ms ease;
+}
+
+.mapaItem:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.mapaItem.is-activo {
+  background: var(--blue);
+  color: #fff;
+}
+
+.mapaItem.is-activo:hover {
+  background: var(--blue-dark);
+  color: #fff;
+}
+
+.mapaItem__miniatura {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-sm);
+  background: var(--fill-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.mapaItem.is-activo .mapaItem__miniatura {
+  background: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mapaItem__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mapaItem__nombre {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.mapaItem__meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mapaItem__estado {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mapaItem__estado.is-abierto {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.mapaItem.is-activo .mapaItem__meta,
+.mapaItem.is-activo .mapaItem__estado {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Controles sobre el plano -------------------------------------------- */
+
+.plano__capas {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plano__capa {
+  border: 0;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.plano__capa.is-activo {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(20, 24, 28, 0.08);
+}
+
+.convenciones {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 24px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.convencion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.convencion__punto {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-pill);
+}
+
+.plano__escala {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  background: #fff;
+  border-radius: var(--r-pill);
+  padding: 12px 22px;
+  font-size: 14px;
+  color: var(--muted);
+  box-shadow: 0 2px 8px rgba(20, 24, 28, 0.08);
+}
+
+@media (max-width: 700px) {
+  .plano__escala,
+  .plano__capas {
+    display: none;
+  }
+}
