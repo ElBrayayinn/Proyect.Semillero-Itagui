@@ -232,12 +232,16 @@ export const CONFIGURACION = [
     publica: true,
     descripcion: 'Capa base del mapa y encuadre inicial sobre el municipio.',
     valor: {
-      /// Cartografía municipal servida por el IGAC. Se declara aquí para que
-      /// cambiar de capa base no obligue a tocar el frontend.
-      capaBase:
-        'https://mapas.igac.gov.co/server/rest/services/mapabase/mapabase_web/MapServer/tile/{z}/{y}/{x}',
-      atribucion: 'Cartografía base: IGAC · Alcaldía de Itagüí',
-      /// Respaldo si la capa del IGAC no responde.
+      /// La capa del IGAC (mapabase_web) devuelve 404: la carpeta no existe en
+      /// su servidor (confirmado, ver RECOMENDACION-MAPAS.md). Se reemplaza por
+      /// las teselas de CARTO que ya usa Turismo-Arcgis: livianas, sin cuota de
+      /// ArcGIS, y consistentes con la ruta trazada por el mismo proveedor de
+      /// rutas. Se declara aquí para que cambiar de capa base no obligue a
+      /// tocar el frontend.
+      capaBase: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+      atribucion:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      /// Respaldo si CARTO no responde.
       capaRespaldo: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       atribucionRespaldo: '© OpenStreetMap',
       centro: { lat: 6.1719, lng: -75.6115 },

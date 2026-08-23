@@ -2,10 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 
 import Icon from '@/compartido/ui/Icon.jsx'
-import Plano, { ControlesZoom, VIAS_MAPA, MANZANAS_MAPA } from '@/compartido/ui/Plano.jsx'
+import Mapa, { ControlesZoom, MarcadorSitio, MarcadorDestino, EncuadrarPuntos } from '@/compartido/ui/Mapa.jsx'
 import useConsulta from '@/compartido/datos/useConsulta.js'
 import useSeo, { seoDePagina } from '@/compartido/datos/useSeo.js'
-import { encuadreDe, proyectar } from '@/compartido/datos/proyeccion.js'
 import { Bloque } from '@/estados/ui/Esqueleto.jsx'
 import ErrorCarga from '@/estados/ui/ErrorCarga.jsx'
 import { sitiosDelMapa, listarCategorias, normalizar, TODAS } from '../datos/sitios.js'
@@ -14,9 +13,9 @@ import '../estilos/mapa-sitios.css'
 /**
  * 04 Mapa de sitios.
  *
- * El plano sigue siendo el lienzo esquemático del diseño, pero las chinchetas
- * ya no son adorno: cada una es un sitio publicado, colocado por su latitud y
- * longitud reales. La proyección la hace `@/compartido/datos/proyeccion.js`.
+ * Mapa real (Leaflet + teselas de CARTO, ver `@/compartido/ui/Mapa.jsx`):
+ * tiles reales, zoom/pan reales, pines por latitud y longitud reales. Antes
+ * era un lienzo esquemático dibujado a mano (ver RECOMENDACION-MAPAS.md).
  */
 export default function MapaSitios() {
   const [parametros, setParametros] = useSearchParams()
@@ -52,11 +51,6 @@ export default function MapaSitios() {
         (!termino || normalizar(`${s.nombre} ${s.comuna}`).includes(termino)),
     )
   }, [todos, categoria, consulta])
-
-  // El encuadre se calcula sobre la capa entera, no sobre lo filtrado: si se
-  // recalculara con cada filtro, las chinchetas saltarían de sitio al cambiar
-  // de categoría y el plano dejaría de ser un mapa para volverse un gráfico.
-  const encuadre = useMemo(() => encuadreDe(todos), [todos])
 
   /// Al cambiar el filtro el sitio elegido puede haber desaparecido del mapa.
   useEffect(() => {
@@ -161,41 +155,31 @@ export default function MapaSitios() {
           </div>
         </aside>
 
-        <Plano alto={840} vias={VIAS_MAPA} manzanas={MANZANAS_MAPA}>
-          {sitios.map((s) => {
-            const posicion = proyectar(s, encuadre)
-            if (!posicion) return null
+        <Mapa
+          alto={840}
+          centro={cartografia?.centro ?? { lat: 6.1719, lng: -75.6115 }}
+          zoom={cartografia?.zoom ?? 14}
+          cartografia={cartografia}
+        >
+          {/* Encuadra los resultados visibles: con un mapa real (a diferencia
+              del plano esquemático) recomponer la vista al filtrar es un
+              acompañamiento de cámara, no un salto discontinuo. */}
+          <EncuadrarPuntos puntos={sitios} />
 
-            /// El elegido se dibuja como chincheta con globo; el resto, como punto.
-            if (s.slug === elegido) {
-              return (
-                <div className="plano__pin" style={posicion} key={s.slug}>
-                  <span className="plano__globo">
-                    <Link to={`/sitios/${s.slug}`} className="plano__globoTitulo">
-                      {s.nombre}
-                    </Link>
-                    <span className="plano__globoNota">{s.comuna}</span>
-                  </span>
-                  <span className="plano__pinPunto" style={{ background: s.color }}>
-                    <Icon name="pin" size={22} stroke={2} />
-                  </span>
-                </div>
-              )
-            }
-
-            return (
-              <button
-                key={s.slug}
-                type="button"
-                className="plano__marca"
-                style={{ ...posicion, borderColor: s.color, color: s.color }}
-                aria-label={`${s.nombre}, ${s.comuna}`}
-                onClick={() => setElegido(s.slug)}
-              >
-                <Icon name={s.icono} size={14} stroke={2} />
-              </button>
-            )
-          })}
+          {sitios.map((s) =>
+            s.slug === elegido ? (
+              <MarcadorDestino key={s.slug} punto={s}>
+                <span className="plano__globo">
+                  <Link to={`/sitios/${s.slug}`} className="plano__globoTitulo">
+                    {s.nombre}
+                  </Link>
+                  <span className="plano__globoNota">{s.comuna}</span>
+                </span>
+              </MarcadorDestino>
+            ) : (
+              <MarcadorSitio key={s.slug} sitio={s} onClick={() => setElegido(s.slug)} />
+            ),
+          )}
 
           <ControlesZoom conUbicacion />
 
@@ -214,13 +198,7 @@ export default function MapaSitios() {
               </div>
             </div>
           ) : null}
-
-          {/* La atribución de la cartografía no es decorativa: la licencia del
-              IGAC obliga a mostrarla junto al plano. */}
-          {cartografia?.atribucion ? (
-            <div className="plano__escala">{cartografia.atribucion}</div>
-          ) : null}
-        </Plano>
+        </Mapa>
       </section>
     </div>
   )

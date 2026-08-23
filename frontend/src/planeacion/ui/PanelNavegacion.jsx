@@ -1,4 +1,5 @@
 import Icon from '@/compartido/ui/Icon.jsx'
+import Mapa, { MarcadorUsuario, MarcadorDestino, TrazadoRuta, EncuadrarPuntos } from '@/compartido/ui/Mapa.jsx'
 import { Barra, Girador } from '@/estados/ui/Esqueleto.jsx'
 import useNavegacion, { ESTADOS } from '../datos/NavegacionContexto.jsx'
 import '../estilos/navegacion-viva.css'
@@ -11,7 +12,7 @@ import '../estilos/navegacion-viva.css'
  * perder el trayecto que lleva andado.
  */
 export default function PanelNavegacion() {
-  const { estado, activa, destino, ruta, progreso, ofreceRecalcular, error, recalcular, terminar } =
+  const { estado, activa, destino, ruta, posicion, progreso, ofreceRecalcular, error, recalcular, terminar } =
     useNavegacion()
 
   if (!activa) return null
@@ -23,6 +24,18 @@ export default function PanelNavegacion() {
           <Llegada destino={destino} alCerrar={terminar} />
         ) : (
           <>
+            {/* Antes esto era solo texto: "faltan 850 m" sin nada que lo
+                muestre. El trazado (o la línea aproximada) y el punto del
+                visitante ahora se ven, no solo se calculan. */}
+            {ruta?.geometria?.length && posicion ? (
+              <Mapa alto={170} centro={posicion} zoom={16} className="navViva__mapa">
+                <EncuadrarPuntos puntos={[posicion, destino?.ubicacion].filter(Boolean)} />
+                <TrazadoRuta geometria={ruta.geometria} aproximada={ruta.rutaAproximada} />
+                <MarcadorUsuario posicion={posicion} />
+                <MarcadorDestino punto={destino?.ubicacion} />
+              </Mapa>
+            ) : null}
+
             <div className="navViva__cabecera">
               <span className="navViva__icono">
                 <Icon name="navigation" size={20} stroke={1.8} />

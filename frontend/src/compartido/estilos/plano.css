@@ -1,26 +1,11 @@
-/* Plano esquemático: marco, vías, manzanas, pines y controles. */
+/* Marco del mapa (ver Mapa.jsx), pines y controles. Las reglas de vías y
+   manzanas del antiguo lienzo esquemático se retiraron junto con Plano.jsx. */
 
 .plano {
   position: relative;
   border-radius: var(--r-xl);
   overflow: hidden;
   background: #edeeea;
-}
-
-.plano__tinte {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(140deg, rgba(0, 120, 220, 0.06), rgba(0, 159, 71, 0.05));
-}
-
-.plano__via {
-  position: absolute;
-  background: #fff;
-}
-
-.plano__manzana {
-  position: absolute;
-  border-radius: 20px;
 }
 
 .plano__pin {

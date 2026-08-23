@@ -5,7 +5,7 @@ import HeroFoto from '@/compartido/ui/HeroFoto.jsx'
 import ImageSlot from '@/compartido/ui/ImageSlot.jsx'
 import Icon from '@/compartido/ui/Icon.jsx'
 import Estrellas from '@/compartido/ui/Estrellas.jsx'
-import Plano, { ControlesZoom } from '@/compartido/ui/Plano.jsx'
+import Mapa, { ControlesZoom, MarcadorDestino } from '@/compartido/ui/Mapa.jsx'
 import SubnavFicha from '@/compartido/ui/SubnavFicha.jsx'
 import useConsulta from '@/compartido/datos/useConsulta.js'
 import comoParrafos from '@/compartido/datos/texto.js'
@@ -163,12 +163,8 @@ export default function FichaSitio() {
             <h2 className="t-h3 detalle__h2 detalle__h2--sep" id="como-llegar" data-seccion tabIndex={-1}>
               Cómo llegar
             </h2>
-            <Plano alto={420}>
-              <div className="plano__pin" style={{ left: '48%', top: '44%' }}>
-                <span className="plano__pinPunto">
-                  <Icon name="pin" size={22} stroke={2} />
-                </span>
-              </div>
+            <Mapa alto={420} centro={sitio.ubicacion} zoom={16}>
+              <MarcadorDestino punto={sitio.ubicacion} />
               <div className="plano__tarjeta">
                 <p style={{ marginBottom: 4, fontSize: 16, fontWeight: 600, letterSpacing: '-.02em' }}>
                   {sitio.direccion ?? sitio.comuna}
@@ -176,7 +172,7 @@ export default function FichaSitio() {
                 <p className="t-small">{sitio.comuna}</p>
               </div>
               <ControlesZoom />
-            </Plano>
+            </Mapa>
 
             {sitio.horarios?.length ? (
               <>
