@@ -19,9 +19,82 @@
   gap: 14px;
 }
 
+/* El mapa embebido sumó ~170px a esta tarjeta fija abajo. En un viewport bajo
+   (celular en horizontal, o el teclado abierto) eso puede empujar el botón de
+   cerrar fuera de pantalla; con esto, se vuelve la tarjeta la que se
+   desplaza, no la página entera. */
+@media (max-height: 700px) {
+  .navViva__caja {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+}
+
 .navViva__mapa {
   margin: -18px -20px 0;
   border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+/* Botón para ampliar el mapa embebido a pantalla completa (esquina superior
+   derecha, ver comentario junto al JSX sobre por qué no comparte esquina con
+   la atribución de las teselas). */
+.navViva__expandir {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* Botón para recentrar en la posición del visitante. Mismo lugar en el mapa
+   embebido y en el ampliado: abajo a la izquierda, lejos de la atribución. */
+.navViva__recentrar {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+}
+
+/* --- Mapa a pantalla completa --------------------------------------------- */
+
+.navViva__mapaFull {
+  position: fixed;
+  inset: 0;
+  /* Por encima de .navViva (z-index: 80): tapa la tarjeta entera mientras
+     está abierto. */
+  z-index: 200;
+  background: var(--surface);
+  animation: navVivaMapaFullEntrada 180ms ease;
+}
+
+.navViva__mapaFull__mapa {
+  height: 100%;
+  border-radius: 0;
+}
+
+/* A pantalla completa hay más margen: se respeta el notch/isla del celular
+   en vez de un margen fijo que a veces queda debajo de la barra del sistema. */
+.navViva__mapaFull__mapa .navViva__recentrar {
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  left: max(18px, env(safe-area-inset-left, 0px));
+}
+
+.navViva__mapaFull__cerrar {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+}
+
+@keyframes navVivaMapaFullEntrada {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navViva__mapaFull {
+    animation: none;
+  }
 }
 
 .navViva__cabecera,
@@ -89,7 +162,7 @@
 }
 
 .navViva__aviso--alerta {
-  color: #b3261e;
+  color: var(--danger);
 }
 
 .navViva__desvio {

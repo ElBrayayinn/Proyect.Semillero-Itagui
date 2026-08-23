@@ -43,7 +43,12 @@ export default function TileSitio({ sitio, etiqueta, titulo, conIr = false, span
       <div className="tile__velo" />
       <div className="tile__pie">
         <div>
-          <span className="pill tile__pill">{etiqueta ?? sitio.categoria?.nombre}</span>
+          <span
+            className="pill tile__pill"
+            style={sitio.categoria?.color ? { background: sitio.categoria.color, color: '#fff' } : undefined}
+          >
+            {etiqueta ?? sitio.categoria?.nombre}
+          </span>
           <p className="tile__nombre">{titulo ?? sitio.nombre}</p>
           <p className="tile__meta">
             {sitio.comuna}

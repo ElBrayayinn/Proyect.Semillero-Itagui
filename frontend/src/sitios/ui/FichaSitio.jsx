@@ -111,6 +111,7 @@ export default function FichaSitio() {
         placeholder={`Foto: ${nombre}`}
         alto={640}
         etiquetas={[sitio.categoria?.nombre, sitio.comuna].filter(Boolean)}
+        colorPrincipal={sitio.categoria?.color}
         titulo={nombre}
       />
 

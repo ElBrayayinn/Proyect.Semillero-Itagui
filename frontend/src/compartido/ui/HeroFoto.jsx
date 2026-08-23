@@ -16,6 +16,7 @@ export default function HeroFoto({
   titulo,
   subtitulo,
   tamano = 'md',
+  colorPrincipal,
 }) {
   return (
     <section className="heroFoto" style={{ '--hero-alto': `${alto}px` }}>
@@ -27,7 +28,11 @@ export default function HeroFoto({
           {etiquetas.length ? (
             <span className="heroFoto__etiquetas">
               {etiquetas.map((e, i) => (
-                <span key={e} className={i === 0 ? 'pill' : 'pill heroFoto__pillSuave'}>
+                <span
+                  key={e}
+                  className={i === 0 ? 'pill' : 'pill heroFoto__pillSuave'}
+                  style={i === 0 && colorPrincipal ? { background: colorPrincipal, color: '#fff' } : undefined}
+                >
                   {e}
                 </span>
               ))}

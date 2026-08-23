@@ -185,6 +185,28 @@ export function EncuadrarPuntos({ puntos }) {
 }
 
 /**
+ * Botón para volver a centrar el mapa en una posición dada sin perder las
+ * demás capas (trazado, marcadores). A diferencia de `EncuadrarPuntos`, que
+ * solo encuadra una vez al llegar datos nuevos, este responde a un toque del
+ * visitante después de que arrastró o alejó el mapa a mano.
+ */
+export function BotonRecentrar({ posicion, zoom, className = '' }) {
+  const map = useMap()
+  if (!posicion) return null
+  return (
+    <button
+      type="button"
+      className={`plano__btn ${className}`.trim()}
+      aria-label="Centrar en mi ubicación"
+      style={{ color: 'var(--blue)' }}
+      onClick={() => map.flyTo([posicion.lat, posicion.lng], zoom ?? map.getZoom())}
+    >
+      <Icon name="navigation" size={20} />
+    </button>
+  )
+}
+
+/**
  * Controles de zoom y ubicación — ahora conectados de verdad al mapa (antes
  * eran botones sin `onClick`). Misma clase CSS que ya existía (`.plano__zoom`,
  * `.plano__btn`): el cambio es funcional, no visual.

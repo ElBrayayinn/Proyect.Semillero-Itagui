@@ -1,5 +1,7 @@
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import Icon from '@/compartido/ui/Icon.jsx'
-import Mapa, { MarcadorUsuario, MarcadorDestino, TrazadoRuta, EncuadrarPuntos } from '@/compartido/ui/Mapa.jsx'
+import Mapa, { MarcadorUsuario, MarcadorDestino, TrazadoRuta, EncuadrarPuntos, BotonRecentrar } from '@/compartido/ui/Mapa.jsx'
 import { Barra, Girador } from '@/estados/ui/Esqueleto.jsx'
 import useNavegacion, { ESTADOS } from '../datos/NavegacionContexto.jsx'
 import '../estilos/navegacion-viva.css'
@@ -14,8 +16,21 @@ import '../estilos/navegacion-viva.css'
 export default function PanelNavegacion() {
   const { estado, activa, destino, ruta, posicion, progreso, ofreceRecalcular, error, recalcular, terminar } =
     useNavegacion()
+  const [expandido, setExpandido] = useState(false)
 
   if (!activa) return null
+
+  // El trazado y los marcadores se ven igual en la vista embebida que en la
+  // ampliada: se arman una sola vez para no repetir el JSX en los dos <Mapa>.
+  const capasMapa = (
+    <>
+      <EncuadrarPuntos puntos={[posicion, destino?.ubicacion].filter(Boolean)} />
+      <TrazadoRuta geometria={ruta?.geometria} aproximada={ruta?.rutaAproximada} />
+      <MarcadorUsuario posicion={posicion} />
+      <MarcadorDestino punto={destino?.ubicacion} />
+      <BotonRecentrar posicion={posicion} zoom={16} className="navViva__recentrar" />
+    </>
+  )
 
   return (
     <aside className="navViva" role="region" aria-label="Navegación en curso">
@@ -28,12 +43,47 @@ export default function PanelNavegacion() {
                 muestre. El trazado (o la línea aproximada) y el punto del
                 visitante ahora se ven, no solo se calculan. */}
             {ruta?.geometria?.length && posicion ? (
-              <Mapa alto={170} centro={posicion} zoom={16} className="navViva__mapa">
-                <EncuadrarPuntos puntos={[posicion, destino?.ubicacion].filter(Boolean)} />
-                <TrazadoRuta geometria={ruta.geometria} aproximada={ruta.rutaAproximada} />
-                <MarcadorUsuario posicion={posicion} />
-                <MarcadorDestino punto={destino?.ubicacion} />
-              </Mapa>
+              expandido ? (
+                // Portal a document.body: `.navViva` tiene `transform`, que
+                // vuelve a la tarjeta el «containing block» de cualquier hijo
+                // `position: fixed» — sin el portal, esto no cubriría la
+                // pantalla real, solo el recuadro flotante de la tarjeta.
+                createPortal(
+                  <div
+                    className="navViva__mapaFull"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`Mapa de la ruta a ${destino?.nombre ?? 'el destino'}`}
+                  >
+                    <Mapa alto="100%" centro={posicion} zoom={16} className="navViva__mapaFull__mapa">
+                      {capasMapa}
+                    </Mapa>
+                    <button
+                      type="button"
+                      className="plano__btn navViva__mapaFull__cerrar"
+                      aria-label="Cerrar el mapa a pantalla completa"
+                      onClick={() => setExpandido(false)}
+                    >
+                      <Icon name="close" size={20} stroke={2} />
+                    </button>
+                  </div>,
+                  document.body,
+                )
+              ) : (
+                <Mapa alto={170} centro={posicion} zoom={16} className="navViva__mapa">
+                  {capasMapa}
+                  {/* Arriba a la derecha porque la atribución de las teselas
+                      (obligatoria por licencia) ya ocupa la esquina inferior. */}
+                  <button
+                    type="button"
+                    className="plano__btn navViva__expandir"
+                    aria-label="Ampliar el mapa a pantalla completa"
+                    onClick={() => setExpandido(true)}
+                  >
+                    <Icon name="arrowUpRight" size={20} stroke={2} />
+                  </button>
+                </Mapa>
+              )
             ) : null}
 
             <div className="navViva__cabecera">

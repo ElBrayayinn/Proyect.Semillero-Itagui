@@ -98,7 +98,9 @@
 }
 
 .chip.is-activo {
-  background: var(--ink);
+  /* --chip-color: color propio de la categoría, cuando el chip filtra por una
+     (ver Explorador.jsx / MapaSitios.jsx). Sin ese dato, cae al negro de antes. */
+  background: var(--chip-color, var(--ink));
   color: #fff;
   box-shadow: none;
 }

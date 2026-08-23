@@ -20,6 +20,10 @@
   --green-dark: #00873c;
   --yellow: #fab900;
 
+  /* Semántico */
+  --danger: #b3261e;
+  --danger-bg: rgba(179, 38, 30, 0.08);
+
   /* Grises de relleno usados como fondo de fotografía */
   --fill-1: #c6cbcf;
   --fill-2: #aeb6bc;

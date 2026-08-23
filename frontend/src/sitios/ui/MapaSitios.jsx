@@ -21,6 +21,18 @@ export default function MapaSitios() {
   const [parametros, setParametros] = useSearchParams()
   const categoria = parametros.get('categoria') ?? TODAS.slug
 
+  // Los 840px de alto del mapa son la medida pensada para el layout de dos
+  // columnas de escritorio; en una pantalla angosta, apilado bajo el panel de
+  // resultados, esa misma altura vuelve la página un desplazamiento eterno.
+  const [altoMapa, setAltoMapa] = useState(840)
+  useEffect(() => {
+    const medio = window.matchMedia('(max-width: 1080px)')
+    const ajustar = () => setAltoMapa(medio.matches ? 420 : 840)
+    ajustar()
+    medio.addEventListener('change', ajustar)
+    return () => medio.removeEventListener('change', ajustar)
+  }, [])
+
   /// Sin retardo: con la capa ya en memoria, filtrar cuesta menos que esperar.
   const [consulta, setConsulta] = useState('')
   const [elegido, setElegido] = useState(null)
@@ -109,6 +121,7 @@ export default function MapaSitios() {
                 className={`chip chip--plano ${categoria === c.slug ? 'is-activo' : ''}`}
                 aria-pressed={categoria === c.slug}
                 onClick={() => cambiarCategoria(c.slug)}
+                style={c.color ? { '--chip-color': c.color } : undefined}
               >
                 {c.nombre}
               </button>
@@ -156,7 +169,7 @@ export default function MapaSitios() {
         </aside>
 
         <Mapa
-          alto={840}
+          alto={altoMapa}
           centro={cartografia?.centro ?? { lat: 6.1719, lng: -75.6115 }}
           zoom={cartografia?.zoom ?? 14}
           cartografia={cartografia}

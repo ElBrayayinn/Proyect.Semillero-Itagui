@@ -117,6 +117,7 @@ export default function Explorador() {
                 className={`chip ${categoria === c.slug ? 'is-activo' : ''}`}
                 aria-pressed={categoria === c.slug}
                 onClick={() => filtrar('categoria', c.slug)}
+                style={c.color ? { '--chip-color': c.color } : undefined}
               >
                 {c.nombre}
               </button>
