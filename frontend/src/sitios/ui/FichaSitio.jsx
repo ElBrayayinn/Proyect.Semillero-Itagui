@@ -5,7 +5,7 @@ import HeroFoto from '@/compartido/ui/HeroFoto.jsx'
 import ImageSlot from '@/compartido/ui/ImageSlot.jsx'
 import Icon from '@/compartido/ui/Icon.jsx'
 import Estrellas from '@/compartido/ui/Estrellas.jsx'
-import Mapa, { ControlesZoom, MarcadorDestino } from '@/compartido/ui/Mapa.jsx'
+import Mapa, { ControlesZoom, MarcadorDestino, SelectorPunto } from '@/compartido/ui/Mapa.jsx'
 import SubnavFicha from '@/compartido/ui/SubnavFicha.jsx'
 import useConsulta from '@/compartido/datos/useConsulta.js'
 import comoParrafos from '@/compartido/datos/texto.js'
@@ -40,6 +40,7 @@ export default function FichaSitio() {
   const { slug } = useParams()
   const [pidiendoUbicacion, setPidiendoUbicacion] = useState(false)
   const [modo, setModo] = useState('PIE')
+  const [marcandoPunto, setMarcandoPunto] = useState(false)
 
   const { estaGuardado, estaEnRecorrido, alternarGuardado, alternarParada, lleno } = useMiRecorrido()
   const navegacion = useNavegacion()
@@ -103,6 +104,21 @@ export default function FichaSitio() {
     await navegacion.iniciar({ id: sitio.id, nombre, ubicacion: sitio.ubicacion }, modo)
   }
 
+  /// Sin permiso de ubicación (o por elección propia) el visitante marca su
+  /// punto de partida directamente en el mapa de «Cómo llegar»: el motor de
+  /// navegación ya sabía arrancar desde un origen así (`iniciarDesde`), solo
+  /// hacía falta el gesto para capturarlo.
+  const alEmpezarAMarcar = () => {
+    setPidiendoUbicacion(false)
+    setMarcandoPunto(true)
+    document.getElementById('como-llegar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const alElegirPunto = async (punto) => {
+    setMarcandoPunto(false)
+    await navegacion.iniciarDesde(punto, { id: sitio.id, nombre, ubicacion: sitio.ubicacion }, modo)
+  }
+
   return (
     <div className="page">
       <HeroFoto
@@ -163,12 +179,23 @@ export default function FichaSitio() {
             </h2>
             <Mapa alto={420} centro={sitio.ubicacion} zoom={16}>
               <MarcadorDestino punto={sitio.ubicacion} />
-              <div className="plano__tarjeta">
-                <p style={{ marginBottom: 4, fontSize: 16, fontWeight: 600, letterSpacing: '-.02em' }}>
-                  {sitio.direccion ?? sitio.comuna}
-                </p>
-                <p className="t-small">{sitio.comuna}</p>
-              </div>
+              <SelectorPunto activo={marcandoPunto} alElegir={alElegirPunto} />
+              {marcandoPunto ? (
+                <div className="plano__avisoSeleccion">
+                  <Icon name="pin" size={16} stroke={1.8} />
+                  Toca el mapa para marcar tu punto de partida
+                  <button type="button" onClick={() => setMarcandoPunto(false)} aria-label="Cancelar">
+                    <Icon name="close" size={14} stroke={2} />
+                  </button>
+                </div>
+              ) : (
+                <div className="plano__tarjeta">
+                  <p style={{ marginBottom: 4, fontSize: 16, fontWeight: 600, letterSpacing: '-.02em' }}>
+                    {sitio.direccion ?? sitio.comuna}
+                  </p>
+                  <p className="t-small">{sitio.comuna}</p>
+                </div>
+              )}
               <ControlesZoom />
             </Mapa>
 
@@ -378,7 +405,7 @@ export default function FichaSitio() {
           modo={modo}
           alCambiarModo={setModo}
           alAceptar={irAlSitio}
-          alElegirEnMapa={() => setPidiendoUbicacion(false)}
+          alElegirEnMapa={alEmpezarAMarcar}
           alCerrar={() => setPidiendoUbicacion(false)}
         />
       ) : null}

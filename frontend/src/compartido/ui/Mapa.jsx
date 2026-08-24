@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { MapContainer, TileLayer, Marker, Polyline, Popup, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
@@ -204,6 +204,27 @@ export function BotonRecentrar({ posicion, zoom, className = '' }) {
       <Icon name="navigation" size={20} />
     </button>
   )
+}
+
+/**
+ * Captura el próximo clic sobre el mapa como punto de partida — para cuando
+ * el visitante negó el permiso de ubicación (o prefiere marcar otro punto) y
+ * aun así quiere ver el trazado. El cursor de cruz avisa que el mapa está en
+ * modo de selección antes de que toque en cualquier parte.
+ */
+export function SelectorPunto({ activo, alElegir }) {
+  const map = useMapEvents({
+    click(e) {
+      if (!activo) return
+      alElegir({ lat: e.latlng.lat, lng: e.latlng.lng })
+    },
+  })
+
+  useEffect(() => {
+    map.getContainer().style.cursor = activo ? 'crosshair' : ''
+  }, [map, activo])
+
+  return null
 }
 
 /**
