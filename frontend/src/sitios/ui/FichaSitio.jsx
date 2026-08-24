@@ -112,6 +112,7 @@ export default function FichaSitio() {
         alto={640}
         etiquetas={[sitio.categoria?.nombre, sitio.comuna].filter(Boolean)}
         colorPrincipal={sitio.categoria?.color}
+        credito={sitio.imagen?.credito}
         titulo={nombre}
       />
 

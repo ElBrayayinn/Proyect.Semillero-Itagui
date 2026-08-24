@@ -126,6 +126,51 @@ export const IMAGENES = [
   { archivo: 'mercado.png', alt: 'Puestos del mercado campesino de Santa Maria', categoria: 'gastronomia' },
   { archivo: 'patrimonio.png', alt: 'Fachada de la Iglesia Nuestra Senora del Rosario', categoria: 'patrimonio' },
   { archivo: 'interior.png', alt: 'Sala de exposiciones de la Casa de la Cultura', categoria: 'cultura' },
+
+  // --- Fotografías reales (Wikimedia Commons) ------------------------------
+  // A diferencia del resto del banco (ilustraciones genéricas de la Alcaldía),
+  // estas sí son del lugar real y traen su propia licencia: no pueden llevar
+  // el crédito genérico ni marcarse como kit de prensa de libre uso.
+  {
+    archivo: 'https://upload.wikimedia.org/wikipedia/commons/3/37/Parque_Ditaires.jpg',
+    esUrlExterna: true,
+    alt: 'Toboganes del complejo acuático del Parque Ditaires',
+    categoria: 'parques',
+    credito: 'John Jairo Estrada, CC BY-SA 2.0, vía Wikimedia Commons',
+    anio: 2007,
+    esKitPrensa: false,
+    mimeType: 'image/jpeg',
+  },
+  {
+    archivo: 'https://upload.wikimedia.org/wikipedia/commons/0/03/Iglesia_Nuestra_Se%C3%B1ora_del_Rosario-Itagui.JPG',
+    esUrlExterna: true,
+    alt: 'Fachada de la Iglesia Nuestra Señora del Rosario de Itagüí',
+    categoria: 'patrimonio',
+    credito: 'SajoR, CC BY-SA 3.0, vía Wikimedia Commons',
+    anio: 2008,
+    esKitPrensa: false,
+    mimeType: 'image/jpeg',
+  },
+  {
+    archivo: 'https://upload.wikimedia.org/wikipedia/commons/c/cb/El_Obrero_de_Maestro_Octavio_Montoya.JPG',
+    esUrlExterna: true,
+    alt: 'Monumento «El Obrero», de Octavio Montoya, en el Parque Obrero de Itagüí',
+    categoria: 'parques',
+    credito: 'SajoR, CC BY-SA 2.5, vía Wikimedia Commons',
+    anio: 2008,
+    esKitPrensa: false,
+    mimeType: 'image/jpeg',
+  },
+  {
+    archivo: 'https://upload.wikimedia.org/wikipedia/commons/5/55/Estadio_de_Ditaires.JPG',
+    esUrlExterna: true,
+    alt: 'Estadio Metropolitano dentro del complejo Ditaires',
+    categoria: 'deporte',
+    credito: 'Futbolero, CC BY-SA 2.5 CO, vía Wikimedia Commons',
+    anio: 2010,
+    esKitPrensa: false,
+    mimeType: 'image/jpeg',
+  },
 ]
 
 /** Colecciones del panel de multimedia. */

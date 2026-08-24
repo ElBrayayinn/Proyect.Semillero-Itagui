@@ -17,12 +17,16 @@ export default function HeroFoto({
   subtitulo,
   tamano = 'md',
   colorPrincipal,
+  credito,
 }) {
   return (
     <section className="heroFoto" style={{ '--hero-alto': `${alto}px` }}>
       <div className="heroFoto__marco">
         <ImageSlot src={foto} alt={alt} placeholder={placeholder} eager />
         <div className="heroFoto__velo" />
+        {/* El crédito no es decoración: la licencia de uso libre de la foto lo
+            exige (igual que en la galería pública, ver Galeria.jsx). */}
+        {credito ? <span className="heroFoto__credito">{credito}</span> : null}
 
         <div className="heroFoto__texto">
           {etiquetas.length ? (
