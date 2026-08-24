@@ -2,6 +2,24 @@
 /* `.detalle`, `.aside`, `.asideCard`, `.filaDato` y `.servicio` están en
    `styles/compartido.css`: los comparten las vistas 03, 06, 08, 10 y 12. */
 
+/* --- Fotos intercaladas en la descripción larga -------------------------- */
+/* Con 2+ fotos en la galería, `DescripcionConFotos` las intercala entre los
+   párrafos en vez de dejarlas solo en la sección de abajo. */
+
+.descripcionFoto {
+  position: relative;
+  height: 360px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--fill-3);
+}
+
+@media (max-width: 700px) {
+  .descripcionFoto {
+    height: 220px;
+  }
+}
+
 .galeriaFicha {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

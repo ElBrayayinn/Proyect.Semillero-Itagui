@@ -104,6 +104,23 @@ function descartarToken() {
 }
 
 /**
+ * Token para el basemap vectorial de ArcGIS que dibuja el mapa de navegación
+ * en vivo (MapLibre, en el cliente). Reutiliza el mismo token de aplicación
+ * del ruteo —API key u OAuth— en vez de pedir uno aparte: son las mismas
+ * credenciales, y con OAuth cada token de más es una petición de más al
+ * servicio de ArcGIS.
+ *
+ * Con API key no hay vencimiento propio que consultar, así que se informa un
+ * horizonte prudente (un día) para que el cliente lo renueve solo; con OAuth
+ * se informa el vencimiento real del token cacheado.
+ */
+export async function obtenerTokenBasemap() {
+  const token = await obtenerToken()
+  const expiraEn = config.arcgis.apiKey ? Date.now() + 24 * 60 * 60 * 1000 : cacheTokenExpira
+  return { token, expiraEn }
+}
+
+/**
  * Paradas como conjunto de entidades.
  *
  * Se manda asi, y no como la lista corta `x,y;x,y`, para poder nombrar cada

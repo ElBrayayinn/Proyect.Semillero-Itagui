@@ -37,6 +37,10 @@ export default function MapaSitios() {
   const [consulta, setConsulta] = useState('')
   const [elegido, setElegido] = useState(null)
 
+  // Puente desde el Explorador: `TileSitio` enlaza a `/mapa?sitio=<slug>` para
+  // saltar de la tarjeta al pin sin perder de vista cuál era el sitio.
+  const sitioPreseleccionado = parametros.get('sitio')
+
   useSeo(
     useMemo(
       () =>
@@ -68,6 +72,13 @@ export default function MapaSitios() {
   useEffect(() => {
     if (elegido && !sitios.some((s) => s.slug === elegido)) setElegido(null)
   }, [sitios, elegido])
+
+  /// Preselección que llega por URL: solo se aplica una vez, cuando el
+  /// inventario del mapa ya está en memoria y el slug existe de verdad.
+  useEffect(() => {
+    if (!sitioPreseleccionado || !todos.length) return
+    if (todos.some((s) => s.slug === sitioPreseleccionado)) setElegido(sitioPreseleccionado)
+  }, [sitioPreseleccionado, todos])
 
   const cambiarCategoria = (slug) => {
     const siguientes = new URLSearchParams(parametros)
@@ -187,6 +198,10 @@ export default function MapaSitios() {
                     {s.nombre}
                   </Link>
                   <span className="plano__globoNota">{s.comuna}</span>
+                  <Link to={`/sitios/${s.slug}`} className="plano__globoEnlace">
+                    Ver ficha completa
+                    <Icon name="arrowUpRight" size={13} stroke={2} />
+                  </Link>
                 </span>
               </MarcadorDestino>
             ) : (

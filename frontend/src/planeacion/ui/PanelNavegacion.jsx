@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import Icon from '@/compartido/ui/Icon.jsx'
-import Mapa, { MarcadorUsuario, MarcadorDestino, TrazadoRuta, EncuadrarPuntos, BotonRecentrar } from '@/compartido/ui/Mapa.jsx'
+import MapaNavegacionVivo from './MapaNavegacionVivo.jsx'
 import { Barra, Girador } from '@/estados/ui/Esqueleto.jsx'
 import useNavegacion, { ESTADOS } from '../datos/NavegacionContexto.jsx'
 import '../estilos/navegacion-viva.css'
@@ -14,23 +14,23 @@ import '../estilos/navegacion-viva.css'
  * perder el trayecto que lleva andado.
  */
 export default function PanelNavegacion() {
-  const { estado, activa, destino, ruta, posicion, progreso, ofreceRecalcular, error, recalcular, terminar } =
-    useNavegacion()
+  const {
+    estado,
+    activa,
+    destino,
+    ruta,
+    posicion,
+    progreso,
+    instruccion,
+    ofreceRecalcular,
+    vozActiva,
+    setVozActiva,
+    error,
+    terminar,
+  } = useNavegacion()
   const [expandido, setExpandido] = useState(false)
 
   if (!activa) return null
-
-  // El trazado y los marcadores se ven igual en la vista embebida que en la
-  // ampliada: se arman una sola vez para no repetir el JSX en los dos <Mapa>.
-  const capasMapa = (
-    <>
-      <EncuadrarPuntos puntos={[posicion, destino?.ubicacion].filter(Boolean)} />
-      <TrazadoRuta geometria={ruta?.geometria} aproximada={ruta?.rutaAproximada} />
-      <MarcadorUsuario posicion={posicion} />
-      <MarcadorDestino punto={destino?.ubicacion} />
-      <BotonRecentrar posicion={posicion} zoom={16} className="navViva__recentrar" />
-    </>
-  )
 
   return (
     <aside className="navViva" role="region" aria-label="Navegación en curso">
@@ -55,23 +55,21 @@ export default function PanelNavegacion() {
                     aria-modal="true"
                     aria-label={`Mapa de la ruta a ${destino?.nombre ?? 'el destino'}`}
                   >
-                    <Mapa alto="100%" centro={posicion} zoom={16} className="navViva__mapaFull__mapa">
-                      {capasMapa}
-                    </Mapa>
-                    <button
-                      type="button"
-                      className="plano__btn navViva__mapaFull__cerrar"
-                      aria-label="Cerrar el mapa a pantalla completa"
-                      onClick={() => setExpandido(false)}
-                    >
-                      <Icon name="close" size={20} stroke={2} />
-                    </button>
+                    <MapaNavegacionVivo alto="100%" className="navViva__mapaFull__mapa">
+                      <button
+                        type="button"
+                        className="plano__btn navViva__mapaFull__cerrar"
+                        aria-label="Cerrar el mapa a pantalla completa"
+                        onClick={() => setExpandido(false)}
+                      >
+                        <Icon name="close" size={20} stroke={2} />
+                      </button>
+                    </MapaNavegacionVivo>
                   </div>,
                   document.body,
                 )
               ) : (
-                <Mapa alto={170} centro={posicion} zoom={16} className="navViva__mapa">
-                  {capasMapa}
+                <MapaNavegacionVivo alto={170} className="navViva__mapa">
                   {/* Arriba a la derecha porque la atribución de las teselas
                       (obligatoria por licencia) ya ocupa la esquina inferior. */}
                   <button
@@ -82,7 +80,7 @@ export default function PanelNavegacion() {
                   >
                     <Icon name="arrowUpRight" size={20} stroke={2} />
                   </button>
-                </Mapa>
+                </MapaNavegacionVivo>
               )
             ) : null}
 
@@ -91,23 +89,47 @@ export default function PanelNavegacion() {
                 <Icon name="navigation" size={20} stroke={1.8} />
               </span>
               <div className="navViva__texto">
-                <p className="navViva__destino">{destino?.nombre}</p>
-                <p className="t-small">
-                  {estado === ESTADOS.CALCULANDO || estado === ESTADOS.PIDIENDO_PERMISO ? (
-                    <>
-                      <Girador tamano={13} />{' '}
-                      {estado === ESTADOS.PIDIENDO_PERMISO ? 'Leyendo tu ubicación…' : 'Trazando la ruta…'}
-                    </>
-                  ) : progreso ? (
-                    <>
-                      Faltan {formatearMetros(progreso.restanteMetros)}
-                      {progreso.etaMinutos ? ` · ${progreso.etaMinutos} min` : ''}
-                    </>
-                  ) : (
-                    ruta?.duracionTexto
-                  )}
-                </p>
+                {/* Con maniobra activa, esa es la línea que importa mientras se
+                    camina — el nombre del destino pasa a ser el dato de apoyo,
+                    no al revés. */}
+                {instruccion && estado === ESTADOS.EN_MARCHA ? (
+                  <>
+                    <p className="navViva__destino">{instruccion.texto}</p>
+                    <p className="t-small">
+                      {formatearMetros(instruccion.distanciaM)}
+                      {progreso?.etaMinutos ? ` · llegas en ${progreso.etaMinutos} min` : ''}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="navViva__destino">{destino?.nombre}</p>
+                    <p className="t-small">
+                      {estado === ESTADOS.CALCULANDO || estado === ESTADOS.PIDIENDO_PERMISO ? (
+                        <>
+                          <Girador tamano={13} />{' '}
+                          {estado === ESTADOS.PIDIENDO_PERMISO ? 'Leyendo tu ubicación…' : 'Trazando la ruta…'}
+                        </>
+                      ) : progreso ? (
+                        <>
+                          Faltan {formatearMetros(progreso.restanteMetros)}
+                          {progreso.etaMinutos ? ` · ${progreso.etaMinutos} min` : ''}
+                        </>
+                      ) : (
+                        ruta?.duracionTexto
+                      )}
+                    </p>
+                  </>
+                )}
               </div>
+              <button
+                type="button"
+                className="navViva__silencio"
+                onClick={() => setVozActiva(!vozActiva)}
+                aria-label={vozActiva ? 'Silenciar las indicaciones de voz' : 'Activar las indicaciones de voz'}
+                aria-pressed={!vozActiva}
+              >
+                <Icon name={vozActiva ? 'volume' : 'volumeMute'} size={18} stroke={1.8} />
+              </button>
               <button
                 type="button"
                 className="navViva__cerrar"
@@ -136,13 +158,13 @@ export default function PanelNavegacion() {
               </p>
             ) : null}
 
+            {/* El recálculo ya no espera un toque: se dispara solo a los 15 s
+                de desvío sostenido (ver NavegacionContexto.jsx). Esto solo
+                informa que está en curso, no vuelve a pedir confirmación. */}
             {ofreceRecalcular ? (
-              <div className="navViva__desvio">
-                <p className="t-small">Te saliste de la ruta.</p>
-                <button type="button" className="btn btn--green btn--sm" onClick={recalcular}>
-                  Recalcular
-                </button>
-              </div>
+              <p className="navViva__aviso">
+                <Girador tamano={14} /> Te saliste de la ruta, recalculando…
+              </p>
             ) : null}
           </>
         )}

@@ -8,3 +8,99 @@
   font-size: 14px;
   color: var(--muted);
 }
+
+/* --- Entradas grandes por categoría --------------------------------------
+   Capa de «por dónde empezar»: ocho accesos directos, uno por categoría, que
+   van antes del buscador y los chips. Tocar uno aplica el mismo filtro que su
+   chip gemelo — por eso el color es el mismo `--cat-color` que ya trae cada
+   categoría desde `catalogos.js`, sin paleta nueva. */
+
+.entradas {
+  margin-top: 8px;
+}
+
+.entradas__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.entrada {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 18px 20px;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid transparent;
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-card);
+  cursor: pointer;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms ease;
+}
+
+.entrada:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-card-lg);
+}
+
+.entrada:active {
+  transform: translateY(0);
+  box-shadow: var(--sh-card);
+}
+
+.entrada.is-activo {
+  border-color: var(--cat-color, var(--ink));
+  box-shadow: var(--sh-card-lg);
+}
+
+.entrada__icono {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-lg);
+  background: var(--cat-color, var(--ink));
+  color: #fff;
+}
+
+.entrada__nombre {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.entradas__grid .entradas__marcador {
+  height: 84px;
+  border-radius: var(--r-xl);
+}
+
+@media (max-width: 900px) {
+  .entradas__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .entrada {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .entrada__icono {
+    width: 42px;
+    height: 42px;
+  }
+  .entrada__nombre {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada {
+    transition: none;
+  }
+}

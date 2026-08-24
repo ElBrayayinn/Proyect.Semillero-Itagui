@@ -139,11 +139,7 @@ export default function FichaSitio() {
           <div>
             <div id="resumen" data-seccion tabIndex={-1}>
               <p className="detalle__entrada">{sitio.entradilla}</p>
-              {parrafos.map((p, i) => (
-                <p className="t-body" style={{ marginBottom: i === parrafos.length - 1 ? 48 : 20 }} key={i}>
-                  {p}
-                </p>
-              ))}
+              <DescripcionConFotos parrafos={parrafos} fotos={sitio.galeria} nombre={nombre} />
 
               {sitio.serviciosTexto?.length ? (
                 <div className="servicios">
@@ -387,6 +383,63 @@ export default function FichaSitio() {
         />
       ) : null}
     </div>
+  )
+}
+
+/**
+ * Párrafos de la descripción larga, intercalados con fotos de la galería.
+ *
+ * Con dos fotos o más, el relato se lee como un reportaje —párrafo, foto,
+ * párrafo, foto— en vez de dejar todo el texto corrido y las fotos aparte en
+ * otra sección. Con 0 o 1 fotos no hay con qué intercalar y se conserva el
+ * comportamiento de siempre. La portada (`sitio.imagen`) no entra aquí: solo
+ * se usan las de `sitio.galeria`, para no repetirla.
+ */
+function DescripcionConFotos({ parrafos, fotos = [], nombre }) {
+  const puedeIntercalar = fotos.length >= 2 && parrafos.length > 0
+
+  if (!puedeIntercalar) {
+    return parrafos.map((p, i) => (
+      <p className="t-body" style={{ marginBottom: i === parrafos.length - 1 ? 48 : 20 }} key={i}>
+        {p}
+      </p>
+    ))
+  }
+
+  // Una foto tras cada uno de los primeros párrafos, hasta agotar la más
+  // corta de las dos listas; si sobran párrafos siguen corridos, sin más
+  // fotos que intercalar.
+  const intercalables = Math.min(parrafos.length, fotos.length)
+
+  return parrafos.map((p, i) => {
+    const ultimoParrafo = i === parrafos.length - 1
+    const foto = i < intercalables ? fotos[i] : null
+
+    return (
+      <FragmentoDescripcion
+        key={i}
+        parrafo={p}
+        margenParrafo={foto ? 20 : ultimoParrafo ? 48 : 20}
+        foto={foto}
+        margenFoto={ultimoParrafo ? 48 : 28}
+        nombre={nombre}
+      />
+    )
+  })
+}
+
+function FragmentoDescripcion({ parrafo, margenParrafo, foto, margenFoto, nombre }) {
+  return (
+    <>
+      <p className="t-body" style={{ marginBottom: margenParrafo }}>
+        {parrafo}
+      </p>
+      {foto ? (
+        <div className="descripcionFoto" style={{ marginBottom: margenFoto }}>
+          <ImageSlot src={foto.url} alt={foto.alt} placeholder={`Foto de ${nombre}`} />
+        </div>
+      ) : null}
+    </>
   )
 }
 

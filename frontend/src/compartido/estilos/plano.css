@@ -54,6 +54,16 @@
   color: var(--muted);
 }
 
+.plano__globoEnlace {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
 .plano__marca {
   position: absolute;
   width: 34px;

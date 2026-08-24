@@ -1,0 +1,65 @@
+/* MapaNavegacionVivo.jsx — estilos propios de MapLibre que `plano.css` no
+   cubre: la flecha del visitante, el aviso si el basemap no carga y el
+   marcador de tiempo mientras se pide el token. El resto (marco `.plano`,
+   pin del sitio `.plano__pinPunto`, botón `.plano__btn`) reutiliza lo que ya
+   existía para el mapa de Leaflet — es el mismo lenguaje visual, solo cambia
+   el motor que dibuja el mapa. */
+
+/* Flecha de navegación del usuario. Forma cerrada por diseño (ver
+   MapaNavegacionVivo.jsx): ya se descartó un rediseño de punto + cono. */
+.mapaNav__flecha {
+  width: 36px;
+  height: 36px;
+  /* La rotación la fija el componente por `style` inline (transform: rotate). */
+  transition: transform 0.25s ease-out;
+  filter: drop-shadow(0 1px 3px rgba(20, 24, 28, 0.45));
+}
+
+.mapaNav__flechaHalo {
+  fill: var(--blue);
+  opacity: 0.18;
+}
+
+.mapaNav__flechaForma {
+  fill: var(--blue);
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.mapaNav__cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+/* Aviso de diagnóstico cuando el basemap de ArcGIS ni siquiera el respaldo
+   de CARTO lograron cargar (sin red, por ejemplo). */
+.mapaNav__error {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+}
+
+.mapaNav__error button {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}

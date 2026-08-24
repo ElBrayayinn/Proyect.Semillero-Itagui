@@ -137,7 +137,8 @@
   white-space: nowrap;
 }
 
-.navViva__cerrar {
+.navViva__cerrar,
+.navViva__silencio {
   flex: 0 0 auto;
   border: 0;
   background: var(--surface-sunken);
@@ -149,6 +150,10 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+.navViva__silencio {
+  margin-right: 6px;
 }
 
 .navViva__aviso {
@@ -163,15 +168,6 @@
 
 .navViva__aviso--alerta {
   color: var(--danger);
-}
-
-.navViva__desvio {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
 }
 
 /* --- Modal de ubicación -------------------------------------------------- */

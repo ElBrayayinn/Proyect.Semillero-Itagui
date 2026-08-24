@@ -98,6 +98,13 @@ export default function Explorador() {
           </p>
         </div>
 
+        <EntradasCategoria
+          categorias={categorias.datos}
+          cargando={categorias.cargando}
+          activa={categoria}
+          alElegir={(slug) => filtrar('categoria', slug)}
+        />
+
         <div className="filtros">
           <div className="buscador">
             <Icon name="search" size={19} style={{ color: 'var(--muted)', flex: '0 0 auto' }} />
@@ -200,6 +207,44 @@ export default function Explorador() {
           to="/registrar"
         />
       </section>
+    </div>
+  )
+}
+
+/**
+ * Fila de accesos directos por categoría: la capa de «por dónde empezar» que
+ * va antes de la lista filtrable (buscador + chips + mosaico). Toca una
+ * tarjeta y aplica el mismo filtro que su chip gemelo — es otra puerta a lo
+ * mismo, no un filtro aparte, por eso comparte `filtrar('categoria', slug)`
+ * con los chips en vez de llevar su propio estado.
+ */
+function EntradasCategoria({ categorias, cargando, activa, alElegir }) {
+  return (
+    <div className="entradas">
+      <p className="t-kicker" style={{ marginBottom: 16 }}>
+        Explora por categoría
+      </p>
+      <div className="entradas__grid">
+        {cargando
+          ? Array.from({ length: 8 }).map((_, i) => (
+              <span key={i} className="sk entradas__marcador" aria-hidden="true" />
+            ))
+          : (categorias ?? []).map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                className={`entrada ${activa === c.slug ? 'is-activo' : ''}`}
+                aria-pressed={activa === c.slug}
+                onClick={() => alElegir(c.slug)}
+                style={c.color ? { '--cat-color': c.color } : undefined}
+              >
+                <span className="entrada__icono">
+                  <Icon name={c.icono} size={24} stroke={1.7} />
+                </span>
+                <span className="entrada__nombre">{c.nombre}</span>
+              </button>
+            ))}
+      </div>
     </div>
   )
 }
