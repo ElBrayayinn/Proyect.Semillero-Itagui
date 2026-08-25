@@ -326,10 +326,20 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapListo, siguiendo, enSeguimiento, posicion?.lat, posicion?.lng, rumboMovimiento])
 
-  // Encuadre único al recibir una ruta nueva (al iniciar o tras recalcular):
-  // de ahí en adelante la cámara de seguimiento de arriba toma el control.
+  // Encuadre único al recibir la ruta inicial: de ahí en adelante la cámara
+  // de seguimiento de arriba toma el control. Tras un recálculo por desvío
+  // NO se repite mientras el seguimiento sigue activo: `fitBounds` sin
+  // `bearing`/`pitch` explícitos los resetea a 0 (norte arriba, plano), lo
+  // que deshacía el course-up de la navegación justo en el momento
+  // —desviarse— en que el visitante más necesita que la cámara no le pegue
+  // un giro brusco. `ruta.recalculada` es la marca que ya pone el backend
+  // (`rutas.service.js`) para distinguir un recálculo de la ruta con la que
+  // arrancó la navegación. Si el visitante ya había arrastrado el mapa
+  // (`!siguiendo`), el encuadre de la cámara de seguimiento de arriba no va
+  // a actuar, así que aquí sí se reencuadra: es la única forma en que vería
+  // la ruta recalculada.
   useEffect(() => {
-    if (!mapListo || !ruta?.geometria?.length) return
+    if (!mapListo || !ruta?.geometria?.length || (ruta.recalculada && siguiendo)) return
     const map = mapRef.current
     if (!map) return
     let oeste = Infinity
@@ -343,7 +353,7 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
       if (lat > norte) norte = lat
     }
     map.fitBounds([[oeste, sur], [este, norte]], { padding: 60, duration: 500 })
-  }, [mapListo, ruta])
+  }, [mapListo, ruta, siguiendo])
 
   if (!posicion || !tokenListo) {
     return (
@@ -429,7 +439,15 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
               id="ruta-restante-linea"
               type="line"
               layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-              paint={{ 'line-color': '#0078dc', 'line-width': 6, 'line-opacity': 0.9 }}
+              // Punteada y gris cuando el backend degradó a línea recta
+              // (`rutaAproximada`): mismo criterio que `TrazadoRuta` en
+              // Mapa.jsx — una recta sólida sobre las manzanas se leería como
+              // una ruta real que no existe.
+              paint={
+                ruta?.rutaAproximada
+                  ? { 'line-color': '#8a8f98', 'line-width': 5, 'line-opacity': 0.85, 'line-dasharray': [1, 2] }
+                  : { 'line-color': '#0078dc', 'line-width': 6, 'line-opacity': 0.9 }
+              }
             />
           </Source>
         )}
