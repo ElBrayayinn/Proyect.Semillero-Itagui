@@ -98,6 +98,7 @@ export default function ImageSlot({
       src={fuente}
       alt={alt ?? rotulo.replace(/^Foto:\s*/, '')}
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : undefined}
       decoding="async"
       onError={() => setRota(fuente)}
     />

@@ -55,20 +55,22 @@ async function sembrarCategorias() {
 async function sembrarMedia(usuarioId) {
   const mapa = new Map()
   for (const img of IMAGENES) {
+    // Las fotos reales (Wikimedia) traen su propia URL y licencia; el resto
+    // del banco son ilustraciones locales servidas desde `/assets`.
     const datos = {
-      url: `${PREFIJO_MEDIA}/${img.archivo}`,
-      urlMiniatura: `${PREFIJO_MEDIA}/${img.archivo.replace(/\.png$/, '-b.png')}`,
+      url: img.esUrlExterna ? img.archivo : `${PREFIJO_MEDIA}/${img.archivo}`,
+      urlMiniatura: img.esUrlExterna ? img.archivo : `${PREFIJO_MEDIA}/${img.archivo.replace(/\.png$/, '-b.png')}`,
       nombreArchivo: img.archivo,
-      mimeType: 'image/png',
+      mimeType: img.mimeType ?? 'image/png',
       tamanoBytes: 480_000,
       ancho: 1600,
       alto: 1067,
       tipo: 'FOTOGRAFIA',
       textoAlternativo: img.alt,
       categoriaGaleria: img.categoria,
-      credito: 'Archivo de la Alcaldía de Itagüí',
-      anio: 2026,
-      esKitPrensa: true,
+      credito: img.credito ?? 'Archivo de la Alcaldía de Itagüí',
+      anio: img.anio ?? 2026,
+      esKitPrensa: img.esKitPrensa ?? true,
       subidoPorId: usuarioId,
     }
     const existente = await prisma.media.findFirst({ where: { nombreArchivo: img.archivo } })

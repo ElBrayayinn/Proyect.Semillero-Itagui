@@ -56,6 +56,7 @@
   height: 56px;
   flex: 1 1 340px;
   max-width: 420px;
+  border: 1px solid var(--line-soft);
   box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 8px 24px rgba(20, 24, 28, 0.05);
 }
 
@@ -79,7 +80,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 0;
+  border: 1px solid var(--line-soft);
   background: var(--surface);
   color: var(--muted);
   font-size: 15px;
@@ -90,7 +91,8 @@
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 1px 2px rgba(20, 24, 28, 0.04), 0 6px 18px rgba(20, 24, 28, 0.04);
-  transition: background 200ms ease, color 200ms ease;
+  transition: background var(--motion-base) ease, color var(--motion-base) ease,
+    border-color var(--motion-base) ease, box-shadow var(--motion-base) ease;
 }
 
 .chip:hover {
@@ -98,9 +100,12 @@
 }
 
 .chip.is-activo {
-  background: var(--ink);
+  /* --chip-color: color propio de la categoría, cuando el chip filtra por una
+     (ver Explorador.jsx / MapaSitios.jsx). Sin ese dato, cae al negro de antes. */
+  background: var(--chip-color, var(--ink));
   color: #fff;
   box-shadow: none;
+  border-color: transparent;
 }
 
 /* Botón que se comporta como enlace: acciones secundarias dentro de un texto
@@ -142,6 +147,7 @@
   border-radius: var(--r-md);
   font-size: 16px;
   line-height: 1.55;
+  border: 1px solid var(--line-soft);
 }
 
 .avisoDuracion svg,
@@ -157,13 +163,13 @@
 }
 
 .avisoVias {
-  background: rgba(0, 120, 220, 0.08);
+  background: #eaf4fb;
   color: var(--blue-dark, var(--blue));
 }
 
 .avisoFuerte {
-  background: rgba(198, 40, 40, 0.09);
-  color: #b3261e;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
   font-weight: 500;
 }
 
@@ -268,6 +274,7 @@
 .asideCard {
   background: var(--surface);
   border-radius: var(--r-xl);
+  border: 1px solid var(--line-soft);
   padding: 32px;
   box-shadow: 0 2px 8px rgba(20, 24, 28, 0.05), 0 18px 46px rgba(20, 24, 28, 0.08);
 }
@@ -441,14 +448,14 @@
 .campo select,
 .campo textarea {
   width: 100%;
-  border: 1.5px solid var(--line-strong);
+  border: 1px solid var(--line-strong);
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: var(--r-sm);
   padding: 0 18px;
   height: 54px;
   font-size: 16px;
   outline: 0;
-  transition: border-color 180ms ease;
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
 }
 
 .campo textarea {
@@ -462,7 +469,8 @@
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
-  border-color: var(--blue);
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px rgba(7, 91, 154, 0.14);
 }
 
 /* El servidor marca el campo con `aria-invalid`; el borde lo hace visible sin
@@ -566,22 +574,26 @@
 /* --- Botón cuadrado de icono -------------------------------------------- */
 
 .iconoBtn {
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
   background: var(--bg);
   color: var(--muted);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 180ms ease, color 180ms ease;
+  transition: background var(--motion-fast) ease, color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
 .iconoBtn:hover {
   background: var(--surface-sunken);
   color: var(--ink);
+  border-color: var(--line);
 }
 
 .iconoBtn:disabled {

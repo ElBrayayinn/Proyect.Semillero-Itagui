@@ -11,6 +11,7 @@ import { Router } from 'express'
 import asinc from '../../shared/utils/asincrono.js'
 import validar from '../../shared/middleware/validar.js'
 import { rutasResenasDeSitio } from '../resenas/resenas.routes.js'
+import { disponible as arcgisDisponible, obtenerTokenBasemap } from '../rutas/rutas.arcgis.js'
 import * as controlador from './sitios.controller.js'
 import * as esquemas from './sitios.validators.js'
 
@@ -34,6 +35,30 @@ rutasSitios.use('/:slug/resenas', rutasResenasDeSitio)
 /** Capa ligera del mapa: /api/mapa/sitios */
 export const rutasMapa = Router()
 rutasMapa.get('/sitios', asinc(controlador.mapa))
+
+/**
+ * Token del basemap vectorial de ArcGIS: /api/mapa/token
+ *
+ * Lo consume el mapa de navegación en vivo (MapLibre). Sin credenciales de
+ * ArcGIS configuradas se responde 204 y el cliente cae a un basemap vectorial
+ * de respaldo (CARTO) — el mismo criterio de degradación que ya usa el
+ * ruteo cuando ArcGIS no está disponible.
+ */
+rutasMapa.get(
+  '/token',
+  asinc(async (_req, res) => {
+    if (!arcgisDisponible()) return res.status(204).end()
+    try {
+      const { token, expiraEn } = await obtenerTokenBasemap()
+      // Cache corto en el navegador: no hace falta pedirlo en cada montaje del mapa.
+      res.set('Cache-Control', 'private, max-age=300')
+      return res.json({ token, expiraEn })
+    } catch (error) {
+      console.warn('[mapa] No se pudo obtener el token de basemap de ArcGIS:', error.message)
+      return res.status(204).end()
+    }
+  }),
+)
 
 /** Vista «Dónde dormir»: /api/alojamiento */
 export const rutasAlojamiento = Router()

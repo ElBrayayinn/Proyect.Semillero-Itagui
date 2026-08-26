@@ -52,6 +52,74 @@ export const MODOS = {
 /** ¿Hay clave configurada? Sin ella el service degrada sin ni siquiera salir. */
 export const disponible = () => config.arcgis.habilitado
 
+const OAUTH_TOKEN = 'https://www.arcgis.com/sharing/rest/oauth2/token'
+
+/**
+ * Token para autenticar contra ArcGIS.
+ *
+ * Dos formas posibles, igual que en Turismo-Arcgis (de donde sale esta app):
+ * una API key de larga duración pegada en el .env, o un client_id/secret de
+ * aplicación con los que este backend pide su propio token OAuth y lo renueva
+ * solo. Con API key no hace falta pedir nada; se usa directo.
+ */
+let cacheToken = null
+let cacheTokenExpira = 0
+
+async function obtenerToken() {
+  if (config.arcgis.apiKey) return config.arcgis.apiKey
+
+  // Margen de 5 min para no usar un token a punto de vencer.
+  if (cacheToken && Date.now() < cacheTokenExpira - 5 * 60 * 1000) return cacheToken
+
+  const cuerpo = {
+    client_id: config.arcgis.clientId,
+    client_secret: config.arcgis.clientSecret,
+    grant_type: 'client_credentials',
+    expiration: '20160', // 2 semanas, el máximo permitido
+    f: 'json',
+  }
+  // Vincula el token al mismo referer con el que se usará después.
+  if (config.arcgis.referer) cuerpo.referer = config.arcgis.referer
+
+  const respuesta = await fetch(OAUTH_TOKEN, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(cuerpo),
+  })
+  const datos = await respuesta.json().catch(() => ({}))
+  if (!respuesta.ok || datos.error || !datos.access_token) {
+    const detalle = datos.error?.message || datos.error_description || `HTTP ${respuesta.status}`
+    throw new ErrorServicioExterno('ArcGIS', `no se pudo obtener el token OAuth: ${detalle}`)
+  }
+
+  cacheToken = datos.access_token
+  cacheTokenExpira = Date.now() + (Number(datos.expires_in) || 3600) * 1000
+  return cacheToken
+}
+
+/** Invalida el token cacheado para forzar su renovación en el próximo intento. */
+function descartarToken() {
+  cacheToken = null
+  cacheTokenExpira = 0
+}
+
+/**
+ * Token para el basemap vectorial de ArcGIS que dibuja el mapa de navegación
+ * en vivo (MapLibre, en el cliente). Reutiliza el mismo token de aplicación
+ * del ruteo —API key u OAuth— en vez de pedir uno aparte: son las mismas
+ * credenciales, y con OAuth cada token de más es una petición de más al
+ * servicio de ArcGIS.
+ *
+ * Con API key no hay vencimiento propio que consultar, así que se informa un
+ * horizonte prudente (un día) para que el cliente lo renueve solo; con OAuth
+ * se informa el vencimiento real del token cacheado.
+ */
+export async function obtenerTokenBasemap() {
+  const token = await obtenerToken()
+  const expiraEn = config.arcgis.apiKey ? Date.now() + 24 * 60 * 60 * 1000 : cacheTokenExpira
+  return { token, expiraEn }
+}
+
 /**
  * Paradas como conjunto de entidades.
  *
@@ -76,12 +144,17 @@ const aParadas = (puntos) =>
  * ArcGIS responde 200 con un objeto `error` dentro cuando algo falla, asi que
  * no basta con mirar el codigo HTTP.
  */
-async function pedir(url, parametros) {
+async function pedir(url, parametros, reintentar = true) {
   const cuerpo = new URLSearchParams({
     f: 'json',
-    token: config.arcgis.apiKey,
+    token: await obtenerToken(),
     ...parametros,
   })
+
+  const cabeceras = { 'Content-Type': 'application/x-www-form-urlencoded' }
+  // Referer obligatorio cuando el token es OAuth: el servicio lo compara
+  // contra el registrado en las credenciales. Node no lo manda solo.
+  if (config.arcgis.referer && !config.arcgis.apiKey) cabeceras.Referer = config.arcgis.referer
 
   const control = new AbortController()
   const reloj = setTimeout(() => control.abort(), TIEMPO_MAXIMO_MS)
@@ -89,7 +162,7 @@ async function pedir(url, parametros) {
   try {
     const respuesta = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: cabeceras,
       body: cuerpo,
       signal: control.signal,
     })
@@ -100,10 +173,14 @@ async function pedir(url, parametros) {
 
     const datos = await respuesta.json()
     if (datos.error) {
-      throw new ErrorServicioExterno(
-        'ArcGIS',
-        `rechazó la consulta: ${datos.error.message ?? 'sin detalle'}`,
-      )
+      // Token vencido o revocado: con OAuth se descarta y se reintenta una
+      // vez con uno nuevo, en vez de fallarle al visitante de una.
+      const mensajeError = String(datos.error.message ?? '')
+      if (reintentar && !config.arcgis.apiKey && /token/i.test(mensajeError)) {
+        descartarToken()
+        return pedir(url, parametros, false)
+      }
+      throw new ErrorServicioExterno('ArcGIS', `rechazó la consulta: ${mensajeError || 'sin detalle'}`)
     }
 
     return datos

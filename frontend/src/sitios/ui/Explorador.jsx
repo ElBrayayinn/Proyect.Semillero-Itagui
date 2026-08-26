@@ -87,18 +87,25 @@ export default function Explorador() {
   return (
     <div className="page">
       <section className="shell page-head">
-        <p className="t-eyebrow" style={{ marginBottom: 14 }}>
+        <p className="t-eyebrow explorador__eyebrow">
           Explorador
         </p>
         <div className="cabecera">
           <h1 className="t-h1">Todos los sitios de Itagüí</h1>
-          <p className="t-sub" style={{ lineHeight: 1.65, marginBottom: 10 }}>
+          <p className="t-sub explorador__sub">
             Lugares verificados por la Secretaría de Turismo: parques, patrimonio, cocina de barrio,
             miradores y comercio. Filtra por categoría o busca por nombre.
           </p>
         </div>
 
-        <div className="filtros">
+        <EntradasCategoria
+          categorias={categorias.datos}
+          cargando={categorias.cargando}
+          activa={categoria}
+          alElegir={(slug) => filtrar('categoria', slug)}
+        />
+
+        <div className="filtros explorador__filtros">
           <div className="buscador">
             <Icon name="search" size={19} style={{ color: 'var(--muted)', flex: '0 0 auto' }} />
             <input
@@ -117,6 +124,7 @@ export default function Explorador() {
                 className={`chip ${categoria === c.slug ? 'is-activo' : ''}`}
                 aria-pressed={categoria === c.slug}
                 onClick={() => filtrar('categoria', c.slug)}
+                style={c.color ? { '--chip-color': c.color } : undefined}
               >
                 {c.nombre}
               </button>
@@ -142,7 +150,7 @@ export default function Explorador() {
         </p>
       </section>
 
-      <section className="shell" aria-busy={resultado.cargando} style={{ paddingTop: 32 }}>
+      <section className="shell explorador__resultados" aria-busy={resultado.cargando}>
         {resultado.cargando ? (
           <EsqueletoMosaico cantidad={8} />
         ) : sitios.length ? (
@@ -199,6 +207,44 @@ export default function Explorador() {
           to="/registrar"
         />
       </section>
+    </div>
+  )
+}
+
+/**
+ * Fila de accesos directos por categoría: la capa de «por dónde empezar» que
+ * va antes de la lista filtrable (buscador + chips + mosaico). Toca una
+ * tarjeta y aplica el mismo filtro que su chip gemelo — es otra puerta a lo
+ * mismo, no un filtro aparte, por eso comparte `filtrar('categoria', slug)`
+ * con los chips en vez de llevar su propio estado.
+ */
+function EntradasCategoria({ categorias, cargando, activa, alElegir }) {
+  return (
+    <div className="entradas">
+      <p className="t-kicker" style={{ marginBottom: 16 }}>
+        Explora por categoría
+      </p>
+      <div className="entradas__grid">
+        {cargando
+          ? Array.from({ length: 8 }).map((_, i) => (
+              <span key={i} className="sk entradas__marcador" aria-hidden="true" />
+            ))
+          : (categorias ?? []).map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                className={`entrada ${activa === c.slug ? 'is-activo' : ''}`}
+                aria-pressed={activa === c.slug}
+                onClick={() => alElegir(c.slug)}
+                style={c.color ? { '--cat-color': c.color } : undefined}
+              >
+                <span className="entrada__icono">
+                  <Icon name={c.icono} size={24} stroke={1.7} />
+                </span>
+                <span className="entrada__nombre">{c.nombre}</span>
+              </button>
+            ))}
+      </div>
     </div>
   )
 }

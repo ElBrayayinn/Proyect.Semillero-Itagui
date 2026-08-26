@@ -50,6 +50,13 @@ const esquema = z.object({
   CORREO_MOVILIDAD: z.string().email().default('movilidad@itagui.gov.co'),
 
   ARCGIS_API_KEY: z.string().optional(),
+  /// Alternativa a la API key: OAuth de aplicación (client_credentials). Se usa
+  /// cuando la cuenta de ArcGIS no tiene privilegio para generar API keys.
+  ARCGIS_CLIENT_ID: z.string().optional(),
+  ARCGIS_CLIENT_SECRET: z.string().optional(),
+  /// El servicio compara el header Referer contra el registrado en las
+  /// credenciales; Node no lo manda solo, hay que fijarlo a mano.
+  ARCGIS_REFERER: z.string().optional(),
   ARCGIS_URL_RUTAS: z
     .string()
     .default('https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World'),
@@ -177,10 +184,13 @@ export const config = {
 
   arcgis: {
     apiKey: env.ARCGIS_API_KEY,
+    clientId: env.ARCGIS_CLIENT_ID,
+    clientSecret: env.ARCGIS_CLIENT_SECRET,
+    referer: env.ARCGIS_REFERER,
     urlRutas: env.ARCGIS_URL_RUTAS,
     urlMatriz: env.ARCGIS_URL_MATRIZ,
     cacheHoras: env.ARCGIS_CACHE_HORAS,
-    habilitado: Boolean(env.ARCGIS_API_KEY),
+    habilitado: Boolean(env.ARCGIS_API_KEY) || Boolean(env.ARCGIS_CLIENT_ID && env.ARCGIS_CLIENT_SECRET),
   },
 
   /// Limites de subida, en bytes.

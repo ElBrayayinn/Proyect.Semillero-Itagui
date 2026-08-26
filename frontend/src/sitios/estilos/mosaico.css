@@ -20,6 +20,7 @@
   display: block;
   background: var(--fill-4);
   color: #fff;
+  isolation: isolate;
 }
 
 .tile:hover {
@@ -119,16 +120,51 @@
   margin-bottom: 12px;
 }
 
+/* Salto al mapa: siempre visible (no depende de :hover, que en táctil no
+   existe) y con tamaño de toque de 40px, igual que `.tile__ir`. */
+.tile__mapa {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: rgba(20, 24, 28, 0.45);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.tile__mapa:hover {
+  background: rgba(20, 24, 28, 0.65);
+}
+
+.tile__mapa:active {
+  transform: scale(0.96);
+}
+
 .tile__ir {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-pill);
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--ink);
+}
+
+/* La acción secundaria sigue disponible en touch; `.ha` global solo la
+   anima en hover y no debe ocultar información en pantallas táctiles. */
+.tile .tile__ir {
+  opacity: 1;
+  transform: none;
 }
 
 .tile--grande .tile__ir {
@@ -152,5 +188,27 @@
   .mosaico > * {
     grid-column: span 1 !important;
     grid-row: span 1 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mosaico {
+    grid-auto-rows: 196px;
+    gap: 12px;
+  }
+
+  .tile__pie,
+  .tile--media .tile__pie,
+  .tile--grande .tile__pie {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .tile__nombre,
+  .tile--media .tile__nombre,
+  .tile--alta .tile__nombre,
+  .tile--grande .tile__nombre {
+    font-size: 21px;
   }
 }

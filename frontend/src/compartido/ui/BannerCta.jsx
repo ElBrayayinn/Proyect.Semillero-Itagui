@@ -12,7 +12,7 @@ export default function BannerCta({ titulo, texto, accion, to, alto = false }) {
         <h2 className="cta__titulo">{titulo}</h2>
         <p className="cta__texto">{texto}</p>
       </div>
-      <Link to={to} className="btn btn--green btn--lg" style={{ flex: '0 0 auto' }}>
+      <Link to={to} className="btn btn--green btn--lg cta__accion">
         {accion}
       </Link>
     </div>

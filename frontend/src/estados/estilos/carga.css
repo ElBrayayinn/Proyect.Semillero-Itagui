@@ -1,18 +1,34 @@
 /* Pantalla de carga: barra de progreso y esqueletos del mosaico. */
 
 .carga {
-  min-height: 70vh;
+  min-height: min(70vh, 560px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 20px;
   text-align: center;
+  padding-top: var(--sp-7);
+  padding-bottom: var(--sp-7);
+}
+
+.carga__eyebrow {
+  margin-bottom: var(--sp-3);
+}
+
+.carga__titulo {
+  max-width: 16ch;
+}
+
+.carga__spinner {
+  display: inline-flex;
+  color: var(--color-info);
 }
 
 .carga__barra {
   width: min(420px, 80vw);
-  height: 6px;
+  height: 8px;
+  border: 1px solid var(--line-soft);
   border-radius: var(--r-pill);
   background: var(--surface-sunken);
   overflow: hidden;
@@ -32,8 +48,42 @@
   margin-top: 56px;
 }
 
+.carga__esqueletos {
+  padding-bottom: var(--sp-6);
+}
+
+.carga__kicker {
+  margin-bottom: var(--sp-2);
+}
+
+.esqueletos__item {
+  border-radius: var(--r-lg);
+}
+
+.esqueletos__item--hero {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.esqueletos__item--wide {
+  grid-column: span 2;
+}
+
 @media (max-width: 900px) {
   .esqueletos {
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+    gap: 12px;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carga {
+    min-height: 52vh;
+  }
+
+  .esqueletos {
+    grid-auto-rows: 132px;
   }
 }

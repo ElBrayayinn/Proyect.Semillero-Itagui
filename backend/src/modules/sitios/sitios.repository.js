@@ -32,7 +32,7 @@ export const SELECCION_TARJETA = {
   /// Pesa poco y las tarjetas de «dormir y comer» muestran precio y cocina.
   atributos: true,
   categoria: { select: { slug: true, nombre: true, icono: true, color: true } },
-  imagenPortada: { select: { url: true, urlMiniatura: true, textoAlternativo: true } },
+  imagenPortada: { select: { url: true, urlMiniatura: true, textoAlternativo: true, credito: true } },
 }
 
 /** Traduce los filtros del portal a una consulta de Prisma. */
@@ -112,7 +112,7 @@ export const porSlug = (slug) =>
     where: { slug, ...PUBLICADO },
     include: {
       categoria: { select: { slug: true, nombre: true, icono: true, color: true } },
-      imagenPortada: { select: { url: true, urlMiniatura: true, textoAlternativo: true } },
+      imagenPortada: { select: { url: true, urlMiniatura: true, textoAlternativo: true, credito: true } },
       galeria: {
         orderBy: { orden: 'asc' },
         select: {
