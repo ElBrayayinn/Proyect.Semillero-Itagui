@@ -21,6 +21,7 @@
   padding: 16px;
   border-radius: var(--r-xl);
   background: var(--surface);
+  border: 1px solid var(--line-soft);
   box-shadow: var(--sh-card);
 }
 
@@ -35,8 +36,48 @@
 @media (max-width: 860px) {
   .paradaGuardada {
     grid-template-columns: 44px 1fr auto;
+    grid-template-areas:
+      "orden texto accion"
+      "orden foto accion";
+    align-items: start;
+    row-gap: 10px;
   }
   .paradaGuardada__foto {
-    display: none;
+    display: block;
+    grid-area: foto;
+    width: 76px;
+    height: 56px;
+  }
+  .paradaGuardada > .reordenar {
+    grid-area: orden;
+  }
+  .paradaGuardada > div:not(.paradaGuardada__foto) {
+    grid-area: texto;
+    min-width: 0;
+  }
+  .paradaGuardada > .iconoBtn {
+    grid-area: accion;
+  }
+}
+
+@media (max-width: 480px) {
+  .miRec {
+    gap: 24px;
+  }
+
+  .paradaGuardada {
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--r-lg);
+  }
+
+  .paradaGuardada__foto {
+    width: 68px;
+    height: 52px;
+  }
+
+  .resultado__titulo {
+    font-size: 18px;
+    line-height: 1.2;
   }
 }
