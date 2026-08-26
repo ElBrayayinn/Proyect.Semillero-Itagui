@@ -165,6 +165,14 @@ None - no external service configuration required by this plan's code changes. H
 - **Blocker for full field verification:** MySQL must be reachable for the backend to serve routes before the human field test (walking/vehicle/manual-follow) can be meaningfully executed on a real device
 - Phase 02 (aviso de ruta aproximada) and Phase 03 (validacion de campo) are unaffected by this plan's changes but Phase 03's validation will inherit the same MySQL-availability requirement
 
+## Self-Check: PASSED
+
+- FOUND: frontend/src/planeacion/ui/MapaNavegacionVivo.jsx
+- FOUND: .planning/phases/01-estabilidad-de-c-mara-y-gps/01-01-SUMMARY.md
+- FOUND commit: 1f36587 (Task 1)
+- FOUND commit: 06e028d (Task 2)
+- FOUND commit: 5b79e0a (SUMMARY.md)
+
 ---
 *Phase: 01-estabilidad-de-c-mara-y-gps*
 *Completed: 2026-08-26*
