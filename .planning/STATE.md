@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 current_phase: 01
 current_phase_name: Estabilidad de Cámara y GPS
-status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-08-26T01:27:56.115Z"
+status: verifying
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-08-26T01:39:06.598Z"
 last_activity: 2026-08-25
 last_activity_desc: Phase 01 execution started
-state_head: 917ba8952f49152656a05a5f4a2d7dd5f1ae533d
+state_head: 0bddaecb0f7bf61cff78821d7cdc6a6cacb1c5e6
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-08-25)
 
 Phase: 01 (Estabilidad de Cámara y GPS) — EXECUTING
 Plan: 2 of 2
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-08-25 — Phase 01 execution started
 
 Progress: [░░░░░░░░░░] 0%
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01 P01 | 25 min | 3 tasks | 1 files |
+| Phase 01 P02 | 5 min | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - Milestone kickoff: Diferir clave ArcGIS de producción y suite de tests unitarios — fuera del plazo de un día
 - Roadmap: Fases agrupadas por capa técnica (cámara/GPS → aviso de ruta aproximada → validación de campo), no por feature vertical, dado el timeline urgente y granularidad "coarse"
 - [Phase 01]: Camara: factor de suavizado de rumbo y duracion de easeTo condicionados por velocidad estimada (0.5/300ms vehiculo >=15km/h, 0.35/600ms caminando) sin cambiar el default de suavizarRumbo
+- [Phase 01]: [Phase 01 P02]: NavegacionContexto separa senalPerdida (GPS en marcha) de error (permiso/arranque); watchPosition ya no sobreescribe estado/tramos/posicion al fallar
+- [Phase 01]: [Phase 01 P02]: MapaNavegacionVivo congela el calculo de rumbo cuando posicion.precision > 30m (ruido GPS indoor), sin perder la referencia de ultima muestra
 
 ### Pending Todos
 
@@ -96,6 +99,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-08-26T01:27:56.063Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-08-26T01:39:06.555Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None

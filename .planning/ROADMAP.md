@@ -30,7 +30,7 @@ Sprint de estabilización de un día para la demo en vivo de mañana. La navegac
   4. Si se deniega el permiso de ubicación, aparece un mensaje claro indicando qué hacer (no un error crudo del navegador)
   5. Con señal GPS débil, indoor, o el usuario detenido, el rumbo se congela/suaviza en vez de rotar sin sentido; si la señal se pierde durante la navegación, se muestra un aviso claro en vez de dejar el mapa en un estado inconsistente
 
-**Plans**: 1/2 plans executed
+**Plans**: 2/2 plans executed
 Plans:
 **Wave 1**
 
@@ -38,7 +38,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Distinción entre permiso denegado y pérdida de señal en marcha, congelado de rumbo con GPS de baja precisión (GPS-01, GPS-02, GPS-03)
+- [x] 01-02-PLAN.md — Distinción entre permiso denegado y pérdida de señal en marcha, congelado de rumbo con GPS de baja precisión (GPS-01, GPS-02, GPS-03)
 
 ### Phase 2: Aviso de Ruta Aproximada en Todos los Mapas
 
@@ -72,6 +72,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Estabilidad de Cámara y GPS | 1/2 | In Progress|  |
+| 1. Estabilidad de Cámara y GPS | 2/2 | In Progress|  |
 | 2. Aviso de Ruta Aproximada en Todos los Mapas | 0/TBD | Not started | - |
 | 3. Validación de Campo Pre-Demo | 0/TBD | Not started | - |

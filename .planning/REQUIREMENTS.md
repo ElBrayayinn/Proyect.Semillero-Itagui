@@ -15,9 +15,9 @@ Requisitos para la demo en vivo del 2026-08-26. Cada uno se mapea a fases del ro
 
 ### Confiabilidad de GPS
 
-- [ ] **GPS-01**: Si el usuario deniega el permiso de ubicación, se muestra un mensaje claro explicando qué hacer (no un error crudo del navegador)
-- [ ] **GPS-02**: Si la señal GPS es débil, indoor o el usuario está detenido, el rumbo no salta erráticamente (se congela/suaviza en vez de rotar sin sentido)
-- [ ] **GPS-03**: Si se pierde la señal GPS durante la navegación, el usuario ve un aviso claro en vez de que el mapa quede en un estado inconsistente
+- [x] **GPS-01**: Si el usuario deniega el permiso de ubicación, se muestra un mensaje claro explicando qué hacer (no un error crudo del navegador)
+- [x] **GPS-02**: Si la señal GPS es débil, indoor o el usuario está detenido, el rumbo no salta erráticamente (se congela/suaviza en vez de rotar sin sentido)
+- [x] **GPS-03**: Si se pierde la señal GPS durante la navegación, el usuario ve un aviso claro en vez de que el mapa quede en un estado inconsistente
 
 ### Aviso de Ruta Aproximada
 
@@ -66,9 +66,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NAV-01 | Phase 1 | Complete |
 | NAV-02 | Phase 1 | Complete |
 | NAV-03 | Phase 1 | Complete |
-| GPS-01 | Phase 1 | Pending |
-| GPS-02 | Phase 1 | Pending |
-| GPS-03 | Phase 1 | Pending |
+| GPS-01 | Phase 1 | Complete |
+| GPS-02 | Phase 1 | Complete |
+| GPS-03 | Phase 1 | Complete |
 | RUTA-01 | Phase 2 | Pending |
 | RUTA-02 | Phase 2 | Pending |
 | VALID-01 | Phase 3 | Pending |
