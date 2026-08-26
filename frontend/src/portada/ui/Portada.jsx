@@ -53,8 +53,8 @@ export default function Portada() {
       <Carrusel anuncios={datos?.anuncios} valoracion={datos?.valoracion} cargando={contenido.cargando} />
 
       {/* ── Presentación de la ciudad ──────────────────────────────────── */}
-      <section className="shell section--loose">
-        <div className="intro">
+      <section className="shell section--loose portada__introSection">
+        <div className="intro portada__intro">
           {contenido.cargando ? (
             <>
               <Bloque alto={90} radio={14} />
@@ -65,7 +65,7 @@ export default function Portada() {
               <h2 className="t-h2 t-h2--lg">{datos.presentacion?.titulo}</h2>
               <div>
                 {(datos.presentacion?.parrafos ?? []).map((p, i) => (
-                  <p key={i} className={i === 0 ? 't-lead' : 't-body'} style={{ marginBottom: 18 }}>
+                  <p key={i} className={`${i === 0 ? 't-lead' : 't-body'} portada__parrafo`}>
                     {p}
                   </p>
                 ))}
@@ -74,7 +74,7 @@ export default function Portada() {
           )}
         </div>
 
-        <div className="grid grid--4" style={{ marginTop: 72 }}>
+        <div className="grid grid--4 portada__cifras">
           {contenido.cargando
             ? Array.from({ length: 4 }, (_, i) => <Bloque key={i} alto={120} radio={18} />)
             : datos.cifras.map((c) => (
@@ -134,7 +134,7 @@ export default function Portada() {
       <section className="shell section" aria-busy={recorridos.cargando}>
         <div className="section-head">
           <div>
-            <h2 className="t-h2" style={{ marginBottom: 10 }}>
+              <h2 className="t-h2 portada__subtitulo">
               Recorridos recomendados
             </h2>
             <p className="t-sub">Itinerarios curados por la Secretaría de Turismo.</p>
@@ -144,7 +144,7 @@ export default function Portada() {
             <Icon name="arrowRight" size={17} stroke={1.8} />
           </Link>
         </div>
-        <div className="stack" style={{ gap: 24 }}>
+        <div className="stack portada__lista">
           {recorridos.cargando
             ? Array.from({ length: 3 }, (_, i) => <Bloque key={i} alto={260} radio={24} />)
             : (recorridos.datos ?? []).map((r) => <FilaRecorrido key={r.slug} recorrido={r} />)}
@@ -175,7 +175,7 @@ export default function Portada() {
       {/* ── Testimonios ────────────────────────────────────────────────── */}
       {datos?.testimonios?.length ? (
         <section className="shell section">
-          <h2 className="t-h2" style={{ marginBottom: 40 }}>
+        <h2 className="t-h2 portada__subtitulo portada__subtitulo--separado">
             Lo que dicen quienes vinieron
           </h2>
           <div className="resenas">
@@ -208,7 +208,7 @@ export default function Portada() {
 
       {/* ── Aliados ────────────────────────────────────────────────────── */}
       {datos?.aliados?.length ? (
-        <section className="section--tight" style={{ overflow: 'hidden' }}>
+        <section className="section--tight portada__aliados">
           <p className="aliados__label">Con el respaldo de</p>
           <div className="aliados mq">
             {[0, 1].map((copia) => (
