@@ -3,7 +3,7 @@
 .navViva {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   width: min(560px, calc(100vw - 32px));
   z-index: 80;
@@ -13,6 +13,7 @@
   background: var(--surface);
   border-radius: var(--r-lg);
   box-shadow: var(--sh-dock);
+  border: 1px solid var(--line-soft);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -112,12 +113,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 120, 220, 0.1);
+  background: #eaf4fb;
   color: var(--blue);
 }
 
 .navViva__icono--verde {
-  background: rgba(0, 159, 71, 0.12);
+  background: #e4f3e9;
   color: var(--green);
 }
 
@@ -143,8 +144,8 @@
   border: 0;
   background: var(--surface-sunken);
   color: var(--muted);
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--r-pill);
   display: flex;
   align-items: center;
@@ -259,6 +260,16 @@
 
 @media (max-width: 620px) {
   .navViva {
-    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 24px);
+  }
+
+  .navViva__caja {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .navViva__mapa {
+    margin: -14px -16px 0;
   }
 }
