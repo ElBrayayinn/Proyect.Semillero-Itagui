@@ -9,16 +9,16 @@ export default function Carga() {
   return (
     <div className="page">
       <section className="shell page-head">
-        <p className="t-eyebrow" style={{ marginBottom: 14 }}>
+        <p className="t-eyebrow carga__eyebrow">
           Estado
         </p>
-        <h1 className="t-h1" style={{ maxWidth: '16ch' }}>
+        <h1 className="t-h1 carga__titulo">
           Cargando contenido
         </h1>
       </section>
 
-      <section className="shell carga">
-        <span className="spin" style={{ color: 'var(--blue)', display: 'inline-flex' }}>
+      <section className="shell carga" role="status" aria-live="polite" aria-busy="true">
+        <span className="spin carga__spinner">
           <Icon name="refresh" size={40} stroke={1.6} />
         </span>
         <p className="t-sub">Buscando los sitios abiertos ahora…</p>
@@ -27,16 +27,16 @@ export default function Carga() {
         </div>
       </section>
 
-      <section className="shell" style={{ paddingBottom: 40 }}>
-        <p className="t-kicker" style={{ marginBottom: 8 }}>
+      <section className="shell carga__esqueletos" aria-hidden="true">
+        <p className="t-kicker carga__kicker">
           Esqueleto del mosaico
         </p>
         <div className="esqueletos">
-          <div className="sk" style={{ gridColumn: 'span 2', gridRow: 'span 2', borderRadius: 24 }} />
-          <div className="sk" style={{ gridColumn: 'span 2', borderRadius: 24 }} />
-          <div className="sk" style={{ borderRadius: 24 }} />
-          <div className="sk" style={{ borderRadius: 24 }} />
-          <div className="sk" style={{ gridColumn: 'span 2', borderRadius: 24 }} />
+          <div className="sk esqueletos__item esqueletos__item--hero" />
+          <div className="sk esqueletos__item esqueletos__item--wide" />
+          <div className="sk esqueletos__item" />
+          <div className="sk esqueletos__item" />
+          <div className="sk esqueletos__item esqueletos__item--wide" />
         </div>
       </section>
     </div>

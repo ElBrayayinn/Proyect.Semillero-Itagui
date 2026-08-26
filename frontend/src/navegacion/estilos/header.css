@@ -1,4 +1,4 @@
-/* HeaderPrincipal — 88 px fijos, sticky en todas las vistas. */
+/* HeaderPrincipal — altura compacta y fija, sticky en todas las vistas. */
 
 .hdr {
   --hfg: #ffffff;
@@ -77,11 +77,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   color: var(--hsub);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  transition: color 200ms ease;
+  transition: color var(--motion-base) ease;
 }
 
 .hdr__link:hover,
@@ -118,6 +119,7 @@
 }
 
 .hdr__cta {
+  min-height: 44px;
   height: 46px;
   padding: 0 24px;
   font-size: 15px;
@@ -134,6 +136,11 @@
   color: var(--hfg);
   border-radius: var(--r-pill);
   cursor: pointer;
+  transition: background var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+
+.hdr__hamburguesa:hover {
+  background: rgba(107, 119, 131, 0.12);
 }
 
 /* --- Menú móvil ---------------------------------------------------------- */
@@ -171,7 +178,7 @@
     bottom: 0;
     overflow-y: auto;
     background: var(--surface);
-    padding: 12px var(--gutter) 48px;
+    padding: 12px var(--gutter) calc(48px + env(safe-area-inset-bottom));
   }
 
   .hdr__movilGrupo {
@@ -193,6 +200,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
+    min-height: 44px;
     padding: 10px 0;
     color: var(--ink);
     font-size: 17px;
@@ -212,5 +220,10 @@
     gap: 8px;
     color: var(--blue);
     font-size: 16px;
+  }
+
+  .hdr__movilCta {
+    min-height: 54px;
+    margin-top: 24px;
   }
 }
