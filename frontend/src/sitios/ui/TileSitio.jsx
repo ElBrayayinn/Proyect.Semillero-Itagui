@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import ImageSlot from '@/compartido/ui/ImageSlot.jsx'
 import Icon from '@/compartido/ui/Icon.jsx'
 import { nombrePlano } from '../datos/sitios.js'
@@ -25,6 +25,16 @@ export default function TileSitio({ sitio, etiqueta, titulo, conIr = false, span
   const variante = varianteDe(s)
   const nombre = nombrePlano(sitio)
   const abierto = sitio.apertura?.abiertoAhora
+  const navigate = useNavigate()
+
+  /** Salta al mapa sin arrastrar el clic hasta el enlace de la ficha (la
+   * tarjeta entera es un `<Link>`): sin esto el navegador seguiría los dos
+   * destinos a la vez. */
+  const irAlMapa = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    navigate(`/mapa?sitio=${encodeURIComponent(sitio.slug)}`)
+  }
 
   return (
     <Link
@@ -40,10 +50,24 @@ export default function TileSitio({ sitio, etiqueta, titulo, conIr = false, span
             un requisito de accesibilidad de la ficha, no un adorno. */}
         <ImageSlot src={sitio.imagen?.url} alt={sitio.imagen?.alt} placeholder={`Foto: ${nombre}`} />
       </div>
+      <button
+        type="button"
+        className="tile__mapa"
+        aria-label={`Ver ${nombre} en el mapa`}
+        title="Ver en el mapa"
+        onClick={irAlMapa}
+      >
+        <Icon name="map" size={17} stroke={1.8} />
+      </button>
       <div className="tile__velo" />
       <div className="tile__pie">
         <div>
-          <span className="pill tile__pill">{etiqueta ?? sitio.categoria?.nombre}</span>
+          <span
+            className="pill tile__pill"
+            style={sitio.categoria?.color ? { background: sitio.categoria.color, color: '#fff' } : undefined}
+          >
+            {etiqueta ?? sitio.categoria?.nombre}
+          </span>
           <p className="tile__nombre">{titulo ?? sitio.nombre}</p>
           <p className="tile__meta">
             {sitio.comuna}

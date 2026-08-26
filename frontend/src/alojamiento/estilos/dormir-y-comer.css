@@ -73,3 +73,27 @@
     padding: 22px 8px 8px;
   }
 }
+
+.hotel {
+  border: 1px solid var(--line-soft);
+}
+
+@media (max-width: 600px) {
+  .hotel {
+    padding: 14px;
+  }
+
+  .hotel__foto {
+    height: 220px;
+  }
+
+  .hotel__cuerpo {
+    padding: 20px 4px 4px;
+  }
+
+  .hotel__precio {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

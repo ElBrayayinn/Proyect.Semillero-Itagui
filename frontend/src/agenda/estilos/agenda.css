@@ -331,3 +331,45 @@
     padding: 36px 28px;
   }
 }
+
+.calendario__celda {
+  border: 1px solid var(--line-soft);
+}
+
+@media (max-width: 560px) {
+  .agenda__barra {
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .agenda__mes {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .agenda__mesTexto {
+    min-width: 0;
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .evFila {
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .evFila__accion {
+    grid-column: 2;
+  }
+
+  .boletin {
+    gap: 24px;
+    padding: 24px 20px;
+  }
+
+  .boletin__form .btn {
+    width: 100%;
+  }
+}

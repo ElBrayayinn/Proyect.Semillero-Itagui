@@ -1,26 +1,11 @@
-/* Plano esquemático: marco, vías, manzanas, pines y controles. */
+/* Marco del mapa (ver Mapa.jsx), pines y controles. Las reglas de vías y
+   manzanas del antiguo lienzo esquemático se retiraron junto con Plano.jsx. */
 
 .plano {
   position: relative;
   border-radius: var(--r-xl);
   overflow: hidden;
   background: #edeeea;
-}
-
-.plano__tinte {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(140deg, rgba(0, 120, 220, 0.06), rgba(0, 159, 71, 0.05));
-}
-
-.plano__via {
-  position: absolute;
-  background: #fff;
-}
-
-.plano__manzana {
-  position: absolute;
-  border-radius: 20px;
 }
 
 .plano__pin {
@@ -67,6 +52,16 @@
   display: block;
   font-size: 13px;
   color: var(--muted);
+}
+
+.plano__globoEnlace {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
 }
 
 .plano__marca {
@@ -125,4 +120,73 @@
   border-radius: var(--r-md);
   padding: 16px 20px;
   box-shadow: 0 2px 8px rgba(20, 24, 28, 0.06), 0 14px 34px rgba(20, 24, 28, 0.1);
+}
+
+/* Aviso de «modo selección» sobre el mapa de Cómo llegar: mismo cursor de
+   cruz que puso `SelectorPunto`, pero visible sin depender solo de él. */
+.plano__avisoSeleccion {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--r-pill);
+  padding: 10px 8px 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(20, 24, 28, 0.25);
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.plano__avisoSeleccion button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.plano {
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--sh-card);
+}
+
+.plano__globo {
+  max-width: min(280px, calc(100vw - 48px));
+  white-space: normal;
+}
+
+.plano__avisoSeleccion {
+  max-width: calc(100% - 32px);
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .plano__zoom {
+    right: 12px;
+    top: 12px;
+  }
+
+  .plano__tarjeta {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .plano__avisoSeleccion {
+    top: 12px;
+    width: calc(100% - 24px);
+    padding-left: 14px;
+  }
 }

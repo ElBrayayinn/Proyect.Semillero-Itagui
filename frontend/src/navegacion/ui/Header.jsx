@@ -117,6 +117,7 @@ export default function Header({ sobreFoto = false }) {
             className="hdr__hamburguesa"
             aria-label={movilAbierto ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={movilAbierto}
+            aria-controls="menu-movil"
             onClick={() => setMovilAbierto((v) => !v)}
           >
             <Icon name={movilAbierto ? 'close' : 'menu'} size={22} />
@@ -125,7 +126,7 @@ export default function Header({ sobreFoto = false }) {
       </div>
 
       {movilAbierto ? (
-        <div className="hdr__movil">
+        <div className="hdr__movil" id="menu-movil">
           {menu.map((grupo) => (
             <section key={grupo.label} className="hdr__movilGrupo">
               <p className="hdr__movilTitulo">{grupo.label}</p>
@@ -155,8 +156,7 @@ export default function Header({ sobreFoto = false }) {
 
           <Link
             to="/planea"
-            className="btn btn--green btn--block"
-            style={{ marginTop: 24, height: 54 }}
+            className="btn btn--green btn--block hdr__movilCta"
             onClick={() => setMovilAbierto(false)}
           >
             Planea tu visita

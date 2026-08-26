@@ -5,7 +5,7 @@ import HeroFoto from '@/compartido/ui/HeroFoto.jsx'
 import ImageSlot from '@/compartido/ui/ImageSlot.jsx'
 import Icon from '@/compartido/ui/Icon.jsx'
 import Estrellas from '@/compartido/ui/Estrellas.jsx'
-import Plano, { ControlesZoom } from '@/compartido/ui/Plano.jsx'
+import Mapa, { ControlesZoom, MarcadorDestino, SelectorPunto } from '@/compartido/ui/Mapa.jsx'
 import SubnavFicha from '@/compartido/ui/SubnavFicha.jsx'
 import useConsulta from '@/compartido/datos/useConsulta.js'
 import comoParrafos from '@/compartido/datos/texto.js'
@@ -40,6 +40,7 @@ export default function FichaSitio() {
   const { slug } = useParams()
   const [pidiendoUbicacion, setPidiendoUbicacion] = useState(false)
   const [modo, setModo] = useState('PIE')
+  const [marcandoPunto, setMarcandoPunto] = useState(false)
 
   const { estaGuardado, estaEnRecorrido, alternarGuardado, alternarParada, lleno } = useMiRecorrido()
   const navegacion = useNavegacion()
@@ -103,6 +104,21 @@ export default function FichaSitio() {
     await navegacion.iniciar({ id: sitio.id, nombre, ubicacion: sitio.ubicacion }, modo)
   }
 
+  /// Sin permiso de ubicación (o por elección propia) el visitante marca su
+  /// punto de partida directamente en el mapa de «Cómo llegar»: el motor de
+  /// navegación ya sabía arrancar desde un origen así (`iniciarDesde`), solo
+  /// hacía falta el gesto para capturarlo.
+  const alEmpezarAMarcar = () => {
+    setPidiendoUbicacion(false)
+    setMarcandoPunto(true)
+    document.getElementById('como-llegar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const alElegirPunto = async (punto) => {
+    setMarcandoPunto(false)
+    await navegacion.iniciarDesde(punto, { id: sitio.id, nombre, ubicacion: sitio.ubicacion }, modo)
+  }
+
   return (
     <div className="page">
       <HeroFoto
@@ -111,10 +127,12 @@ export default function FichaSitio() {
         placeholder={`Foto: ${nombre}`}
         alto={640}
         etiquetas={[sitio.categoria?.nombre, sitio.comuna].filter(Boolean)}
+        colorPrincipal={sitio.categoria?.color}
+        credito={sitio.imagen?.credito}
         titulo={nombre}
       />
 
-      <section className="shell" style={{ paddingTop: 28 }}>
+      <section className="shell ficha__subnavWrap">
         <SubnavFicha
           secciones={SECCIONES}
           migas={migas}
@@ -132,16 +150,12 @@ export default function FichaSitio() {
         />
       </section>
 
-      <section className="shell section--tight">
+      <section className="shell section--tight ficha__cuerpo">
         <div className="detalle">
           <div>
             <div id="resumen" data-seccion tabIndex={-1}>
               <p className="detalle__entrada">{sitio.entradilla}</p>
-              {parrafos.map((p, i) => (
-                <p className="t-body" style={{ marginBottom: i === parrafos.length - 1 ? 48 : 20 }} key={i}>
-                  {p}
-                </p>
-              ))}
+              <DescripcionConFotos parrafos={parrafos} fotos={sitio.galeria} nombre={nombre} />
 
               {sitio.serviciosTexto?.length ? (
                 <div className="servicios">
@@ -163,20 +177,27 @@ export default function FichaSitio() {
             <h2 className="t-h3 detalle__h2 detalle__h2--sep" id="como-llegar" data-seccion tabIndex={-1}>
               Cómo llegar
             </h2>
-            <Plano alto={420}>
-              <div className="plano__pin" style={{ left: '48%', top: '44%' }}>
-                <span className="plano__pinPunto">
-                  <Icon name="pin" size={22} stroke={2} />
-                </span>
-              </div>
-              <div className="plano__tarjeta">
-                <p style={{ marginBottom: 4, fontSize: 16, fontWeight: 600, letterSpacing: '-.02em' }}>
-                  {sitio.direccion ?? sitio.comuna}
-                </p>
-                <p className="t-small">{sitio.comuna}</p>
-              </div>
+            <Mapa alto={420} centro={sitio.ubicacion} zoom={16}>
+              <MarcadorDestino punto={sitio.ubicacion} />
+              <SelectorPunto activo={marcandoPunto} alElegir={alElegirPunto} />
+              {marcandoPunto ? (
+                <div className="plano__avisoSeleccion">
+                  <Icon name="pin" size={16} stroke={1.8} />
+                  Toca el mapa para marcar tu punto de partida
+                  <button type="button" onClick={() => setMarcandoPunto(false)} aria-label="Cancelar">
+                    <Icon name="close" size={14} stroke={2} />
+                  </button>
+                </div>
+              ) : (
+                <div className="plano__tarjeta">
+                  <p style={{ marginBottom: 4, fontSize: 16, fontWeight: 600, letterSpacing: '-.02em' }}>
+                    {sitio.direccion ?? sitio.comuna}
+                  </p>
+                  <p className="t-small">{sitio.comuna}</p>
+                </div>
+              )}
               <ControlesZoom />
-            </Plano>
+            </Mapa>
 
             {sitio.horarios?.length ? (
               <>
@@ -286,8 +307,7 @@ export default function FichaSitio() {
 
               <button
                 type="button"
-                className="btn btn--green btn--block"
-                style={{ height: 56, fontSize: 17 }}
+                className="btn btn--green btn--block ficha__cta"
                 onClick={() => setPidiendoUbicacion(true)}
                 disabled={!sitio.ubicacion}
               >
@@ -384,11 +404,68 @@ export default function FichaSitio() {
           modo={modo}
           alCambiarModo={setModo}
           alAceptar={irAlSitio}
-          alElegirEnMapa={() => setPidiendoUbicacion(false)}
+          alElegirEnMapa={alEmpezarAMarcar}
           alCerrar={() => setPidiendoUbicacion(false)}
         />
       ) : null}
     </div>
+  )
+}
+
+/**
+ * Párrafos de la descripción larga, intercalados con fotos de la galería.
+ *
+ * Con dos fotos o más, el relato se lee como un reportaje —párrafo, foto,
+ * párrafo, foto— en vez de dejar todo el texto corrido y las fotos aparte en
+ * otra sección. Con 0 o 1 fotos no hay con qué intercalar y se conserva el
+ * comportamiento de siempre. La portada (`sitio.imagen`) no entra aquí: solo
+ * se usan las de `sitio.galeria`, para no repetirla.
+ */
+function DescripcionConFotos({ parrafos, fotos = [], nombre }) {
+  const puedeIntercalar = fotos.length >= 2 && parrafos.length > 0
+
+  if (!puedeIntercalar) {
+    return parrafos.map((p, i) => (
+      <p className="t-body" style={{ marginBottom: i === parrafos.length - 1 ? 48 : 20 }} key={i}>
+        {p}
+      </p>
+    ))
+  }
+
+  // Una foto tras cada uno de los primeros párrafos, hasta agotar la más
+  // corta de las dos listas; si sobran párrafos siguen corridos, sin más
+  // fotos que intercalar.
+  const intercalables = Math.min(parrafos.length, fotos.length)
+
+  return parrafos.map((p, i) => {
+    const ultimoParrafo = i === parrafos.length - 1
+    const foto = i < intercalables ? fotos[i] : null
+
+    return (
+      <FragmentoDescripcion
+        key={i}
+        parrafo={p}
+        margenParrafo={foto ? 20 : ultimoParrafo ? 48 : 20}
+        foto={foto}
+        margenFoto={ultimoParrafo ? 48 : 28}
+        nombre={nombre}
+      />
+    )
+  })
+}
+
+function FragmentoDescripcion({ parrafo, margenParrafo, foto, margenFoto, nombre }) {
+  return (
+    <>
+      <p className="t-body" style={{ marginBottom: margenParrafo }}>
+        {parrafo}
+      </p>
+      {foto ? (
+        <div className="descripcionFoto" style={{ marginBottom: margenFoto }}>
+          <ImageSlot src={foto.url} alt={foto.alt} placeholder={`Foto de ${nombre}`} />
+        </div>
+      ) : null}
+    </>
   )
 }
 

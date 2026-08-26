@@ -16,18 +16,27 @@ export default function HeroFoto({
   titulo,
   subtitulo,
   tamano = 'md',
+  colorPrincipal,
+  credito,
 }) {
   return (
     <section className="heroFoto" style={{ '--hero-alto': `${alto}px` }}>
       <div className="heroFoto__marco">
         <ImageSlot src={foto} alt={alt} placeholder={placeholder} eager />
         <div className="heroFoto__velo" />
+        {/* El crédito no es decoración: la licencia de uso libre de la foto lo
+            exige (igual que en la galería pública, ver Galeria.jsx). */}
+        {credito ? <span className="heroFoto__credito">{credito}</span> : null}
 
         <div className="heroFoto__texto">
           {etiquetas.length ? (
             <span className="heroFoto__etiquetas">
               {etiquetas.map((e, i) => (
-                <span key={e} className={i === 0 ? 'pill' : 'pill heroFoto__pillSuave'}>
+                <span
+                  key={e}
+                  className={i === 0 ? 'pill' : 'pill heroFoto__pillSuave'}
+                  style={i === 0 && colorPrincipal ? { background: colorPrincipal, color: '#fff' } : undefined}
+                >
                   {e}
                 </span>
               ))}

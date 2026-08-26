@@ -118,5 +118,12 @@
   .subnav__enlaces {
     overflow-x: auto;
     flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .subnav__enlace {
+    flex: 0 0 auto;
+    min-height: 44px;
   }
 }

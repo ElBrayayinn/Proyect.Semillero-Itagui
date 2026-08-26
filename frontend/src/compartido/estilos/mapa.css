@@ -1,0 +1,73 @@
+/* Mapa.jsx — estilos que plano.css no cubría porque no existían con el plano
+   decorativo: el mapa de Leaflet en sí y el punto del usuario en vivo. */
+
+.plano .leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #edeeea;
+  font-family: inherit;
+}
+
+.plano {
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--sh-card-lg);
+}
+
+/* La atribución es obligatoria por licencia (CARTO/OSM); se conserva legible
+   pero discreta, en línea con el resto de la interfaz. */
+.plano .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.plano .leaflet-control-attribution a {
+  color: var(--muted);
+}
+
+/* El globo del sitio elegido reutiliza `.plano__globo` (ver plano.css) como
+   contenido; aquí solo se desnuda el marco por defecto de Leaflet. */
+.plano__globoPopup .leaflet-popup-content-wrapper {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.plano__globoPopup .leaflet-popup-content {
+  margin: 0;
+}
+
+.plano__globoPopup .leaflet-popup-tip {
+  background: #fff;
+}
+
+/* Punto de ubicación en vivo del visitante (navegación GPS). */
+.mapaUsuario__punto {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 120, 220, 0.5);
+}
+
+.mapaUsuario__punto::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: rgba(0, 120, 220, 0.25);
+  animation: mapaUsuarioPulso 2s ease-out infinite;
+}
+
+@keyframes mapaUsuarioPulso {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapaUsuario__punto::after { animation: none; }
+}
