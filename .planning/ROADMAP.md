@@ -26,7 +26,10 @@ Sprint de estabilización de un día para la demo en vivo de mañana. La navegac
   3. El usuario puede arrastrar el mapa para desactivar el seguimiento de cámara y volver a centrarlo con un toque explícito
   4. Si se deniega el permiso de ubicación, aparece un mensaje claro indicando qué hacer (no un error crudo del navegador)
   5. Con señal GPS débil, indoor, o el usuario detenido, el rumbo se congela/suaviza en vez de rotar sin sentido; si la señal se pierde durante la navegación, se muestra un aviso claro en vez de dejar el mapa en un estado inconsistente
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Estabilidad de bearing/pitch de cámara a pie y en vehículo, verificación de wraparound 0/360° y ciclo de seguimiento manual (NAV-01, NAV-02, NAV-03)
+- [ ] 01-02-PLAN.md — Distinción entre permiso denegado y pérdida de señal en marcha, congelado de rumbo con GPS de baja precisión (GPS-01, GPS-02, GPS-03)
 
 ### Phase 2: Aviso de Ruta Aproximada en Todos los Mapas
 **Goal**: Cuando el backend marca una ruta como aproximada, cualquier mapa que la dibuje lo comunica visualmente, con el mismo criterio en toda la aplicación
