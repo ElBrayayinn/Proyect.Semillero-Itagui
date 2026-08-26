@@ -281,7 +281,15 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
       ultimaMuestraRef.current = actual
       ultimaMuestraTiempoRef.current = ahora
     } else {
-      if (metros !== null && metros > 3) ultimaMuestraRef.current = actual
+      // Se actualizan posición Y tiempo juntas: dejar el tiempo atrás
+      // corrompería la próxima velocidad calculada cuando la precisión se
+      // recupere (el intervalo se mediría desde antes de esta lectura
+      // degradada, inflando `segundosTranscurridos` y subestimando la
+      // velocidad real justo cuando más importa distinguir vehículo/peatón).
+      if (metros !== null && metros > 3) {
+        ultimaMuestraRef.current = actual
+        ultimaMuestraTiempoRef.current = Date.now()
+      }
       setEnMovimiento(false)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
