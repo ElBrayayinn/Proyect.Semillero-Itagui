@@ -1,0 +1,109 @@
+/* ── 09 Responsive guardrails ──────────────────────────────────────────── */
+
+/* Layout compartido para que las vistas puedan encogerse sin introducir
+   overflow horizontal. El mapa conserva sus capas y controles sin cambios
+   de lógica. */
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+}
+
+.shell,
+.hero,
+.heroFoto,
+.grid,
+.intro,
+.cabecera,
+.detalle,
+.planea,
+.miRec,
+.boletin,
+.hotel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.grid > *,
+.intro > *,
+.cabecera > *,
+.detalle > *,
+.planea > *,
+.miRec > *,
+.boletin > *,
+.hotel > * {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+table {
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .section-head {
+    gap: 10px;
+  }
+
+  .section-head__titulo {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+
+  .section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .card-pad {
+    padding: 20px;
+  }
+
+  .formAcciones {
+    align-items: stretch;
+  }
+
+  .formAcciones .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .btn--lg {
+    min-height: 48px;
+    padding-inline: 18px;
+  }
+
+  .section-foot {
+    align-items: stretch;
+  }
+
+  .section-foot .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

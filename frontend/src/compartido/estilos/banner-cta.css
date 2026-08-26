@@ -9,6 +9,10 @@
   color: #fff;
 }
 
+.cta__accion {
+  flex: 0 0 auto;
+}
+
 .cta--alto {
   padding: 96px 72px;
   align-items: flex-end;
@@ -52,5 +56,27 @@
     align-items: flex-start;
     gap: 32px;
     padding: 48px 32px;
+  }
+
+  .cta__accion {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta,
+  .cta--alto {
+    gap: 24px;
+    padding: 36px 20px;
+  }
+
+  .cta__titulo,
+  .cta--alto .cta__titulo {
+    font-size: clamp(30px, 9vw, 40px);
+  }
+
+  .cta__texto,
+  .cta--alto .cta__texto {
+    font-size: 16px;
   }
 }

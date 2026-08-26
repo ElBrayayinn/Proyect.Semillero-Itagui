@@ -51,6 +51,7 @@
   line-height: 1.4;
   padding: 8px 10px;
   border-radius: var(--r-sm);
+  border: 1px solid rgba(180, 35, 24, 0.18);
 }
 
 .mapaNav__error button {
@@ -62,4 +63,6 @@
   line-height: 1;
   cursor: pointer;
   padding: 0 2px;
+  min-width: 44px;
+  min-height: 44px;
 }

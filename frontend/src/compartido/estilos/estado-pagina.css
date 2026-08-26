@@ -23,12 +23,12 @@
 }
 
 .estado__icono--verde {
-  background: rgba(0, 159, 71, 0.12);
+  background: #e4f3e9;
   color: var(--green);
 }
 
 .estado__icono--azul {
-  background: rgba(0, 120, 220, 0.1);
+  background: #eaf4fb;
   color: var(--blue);
 }
 
@@ -69,6 +69,7 @@
   gap: 14px;
   border-radius: var(--r-md);
   background: var(--bg);
+  border: 1px solid var(--line-soft);
 }
 
 .estado__textoCompacto {

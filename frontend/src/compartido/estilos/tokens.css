@@ -1,71 +1,100 @@
 /* ==========================================================================
-   Tokens — extraídos literalmente de `Turismo Itagui.dc.html`
-   Todos los valores de color, sombra, radio y tipografía provienen del diseño.
+   Tokens compartidos
+
+   La interfaz usa una paleta territorial, superficies claras y una escala
+   corta de espaciado. Los alias antiguos se conservan para que las vistas
+   existentes puedan adoptar el sistema gradualmente.
    ========================================================================== */
 
 :root {
-  /* Superficies */
-  --bg: #fafaf8;
-  --surface: #ffffff;
-  --surface-sunken: #f1f1ec;
+  /* Color semántico: la UI no depende de colores de categoría para comunicar
+     estados o acciones. */
+  --color-bg: #f7faf8;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #edf3ef;
+  --color-ink: #16211b;
+  --color-muted: #4b5c55;
+  --color-primary: #0b6b3a;
+  --color-primary-strong: #07522c;
+  --color-info: #075b9a;
+  --color-info-strong: #064779;
+  --color-warning: #9a5b00;
+  --color-warning-bg: #fff4d6;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-border: #d6e2da;
+  --color-border-strong: #b9ccbf;
+  --color-focus: #075b9a;
 
-  /* Tinta */
-  --ink: #14181c;
-  --muted: #6b7783;
+  /* Alias de compatibilidad con las vistas actuales. */
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --surface-sunken: var(--color-surface-sunken);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --blue: var(--color-info);
+  --blue-dark: var(--color-info-strong);
+  --green: var(--color-primary);
+  --green-dark: var(--color-primary-strong);
+  --yellow: #f2b441;
+  --danger: var(--color-danger);
+  --danger-bg: var(--color-danger-bg);
 
-  /* Marca */
-  --blue: #0078dc;
-  --blue-dark: #005fb0;
-  --green: #009f47;
-  --green-dark: #00873c;
-  --yellow: #fab900;
+  /* Grises de relleno usados como fondo de fotografía. */
+  --fill-1: #c6d1ca;
+  --fill-2: #aebdb4;
+  --fill-3: #99aaa0;
+  --fill-4: #899b90;
 
-  /* Semántico */
-  --danger: #b3261e;
-  --danger-bg: rgba(179, 38, 30, 0.08);
+  /* Líneas: los bordes separan superficies sin convertir cada bloque en una
+     tarjeta pesada. */
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --line-soft: #e8f0eb;
 
-  /* Grises de relleno usados como fondo de fotografía */
-  --fill-1: #c6cbcf;
-  --fill-2: #aeb6bc;
-  --fill-3: #9aa3aa;
-  --fill-4: #8e979f;
+  /* Sombras cortas y suaves para conservar jerarquía en mobile. */
+  --sh-header: 0 1px 2px rgba(22, 33, 27, 0.04), 0 8px 24px rgba(22, 33, 27, 0.06);
+  --sh-card: 0 1px 2px rgba(22, 33, 27, 0.04), 0 8px 24px rgba(22, 33, 27, 0.06);
+  --sh-card-lg: 0 1px 2px rgba(22, 33, 27, 0.04), 0 14px 32px rgba(22, 33, 27, 0.07);
+  --sh-pop: 0 2px 8px rgba(22, 33, 27, 0.06), 0 20px 48px rgba(22, 33, 27, 0.14);
+  --sh-float: 0 2px 8px rgba(22, 33, 27, 0.06), 0 18px 44px rgba(22, 33, 27, 0.16);
+  --sh-dock: 0 2px 8px rgba(22, 33, 27, 0.06), 0 16px 40px rgba(22, 33, 27, 0.12);
 
-  /* Líneas */
-  --line: rgba(20, 24, 28, 0.07);
-  --line-strong: rgba(20, 24, 28, 0.1);
-  --line-soft: rgba(20, 24, 28, 0.04);
+  /* Escala de espaciado: múltiplos de 4 px para mantener ritmo visual. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
 
-  /* Sombras */
-  --sh-header: 0 1px 2px rgba(20, 24, 28, 0.04), 0 8px 28px rgba(20, 24, 28, 0.07);
-  --sh-card: 0 1px 2px rgba(20, 24, 28, 0.04), 0 10px 30px rgba(20, 24, 28, 0.05);
-  --sh-card-lg: 0 1px 2px rgba(20, 24, 28, 0.04), 0 12px 34px rgba(20, 24, 28, 0.05);
-  --sh-pop: 0 2px 8px rgba(20, 24, 28, 0.06), 0 20px 48px rgba(20, 24, 28, 0.16);
-  --sh-float: 0 2px 8px rgba(20, 24, 28, 0.06), 0 18px 44px rgba(20, 24, 28, 0.18);
-  --sh-dock: 0 2px 8px rgba(20, 24, 28, 0.06), 0 16px 40px rgba(20, 24, 28, 0.14);
-
-  /* Radios */
+  /* Radios moderados, con la píldora reservada para acciones y filtros. */
   --r-pill: 999px;
-  --r-xl: 24px;
-  --r-lg: 18px;
-  --r-md: 16px;
-  --r-sm: 12px;
-  --r-xs: 11px;
+  --r-xl: 20px;
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --r-xs: 6px;
 
-  /* Medidas */
+  /* Medidas de layout. */
   --shell: 1360px;
-  --gutter: 40px;
-  --header-h: 88px;
+  --gutter: 32px;
+  --header-h: 80px;
 
-  /* Tipografía */
-  --font: "General Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Sistema tipográfico estable: no depende de una fuente remota. */
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Curvas */
+  /* Movimiento breve y fácil de desactivar con prefers-reduced-motion. */
+  --motion-fast: 160ms;
+  --motion-base: 220ms;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (max-width: 900px) {
   :root {
-    --gutter: 20px;
-    --header-h: 72px;
+    --gutter: 16px;
+    --header-h: 64px;
   }
 }

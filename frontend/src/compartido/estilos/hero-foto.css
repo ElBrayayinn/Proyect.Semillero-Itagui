@@ -10,6 +10,7 @@
   border-radius: var(--r-xl);
   overflow: hidden;
   background: var(--fill-4);
+  box-shadow: var(--sh-card-lg);
 }
 
 .heroFoto__velo {
@@ -106,5 +107,45 @@
     left: 22px;
     right: 22px;
     bottom: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroFoto {
+    padding-inline: 0;
+  }
+
+  .heroFoto__marco {
+    min-height: 400px;
+    height: min(var(--hero-alto, 640px), 500px);
+    border-radius: 0 0 var(--r-xl) var(--r-xl);
+  }
+
+  .heroFoto__texto {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 24px;
+  }
+
+  .heroFoto__etiquetas {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .heroFoto__titulo--md,
+  .heroFoto__titulo--sm,
+  .heroFoto__titulo--xs {
+    font-size: clamp(36px, 11vw, 58px);
+    line-height: 0.98;
+  }
+
+  .heroFoto__subtitulo {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .heroFoto__credito {
+    right: var(--gutter);
+    bottom: 10px;
   }
 }

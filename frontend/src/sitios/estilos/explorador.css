@@ -9,6 +9,23 @@
   color: var(--muted);
 }
 
+.explorador__eyebrow {
+  margin-bottom: var(--sp-3);
+}
+
+.explorador__sub {
+  line-height: 1.6;
+  margin-bottom: var(--sp-2);
+}
+
+.explorador__filtros {
+  margin-top: var(--sp-7);
+}
+
+.explorador__resultados {
+  padding-top: var(--sp-6);
+}
+
 /* --- Entradas grandes por categoría --------------------------------------
    Capa de «por dónde empezar»: ocho accesos directos, uno por categoría, que
    van antes del buscador y los chips. Tocar uno aplica el mismo filtro que su
@@ -29,7 +46,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 48px;
+  min-height: 64px;
   padding: 18px 20px;
   text-align: left;
   background: var(--surface);
@@ -83,6 +100,15 @@
   .entradas__grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .explorador__filtros {
+    align-items: stretch;
+  }
+
+  .explorador__filtros .buscador {
+    max-width: none;
+    flex-basis: 100%;
+  }
 }
 
 @media (max-width: 420px) {
@@ -96,6 +122,10 @@
   }
   .entrada__nombre {
     font-size: 15px;
+  }
+
+  .explorador__resultados {
+    padding-top: var(--sp-5);
   }
 }
 

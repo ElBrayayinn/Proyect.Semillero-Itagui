@@ -87,12 +87,12 @@ export default function Explorador() {
   return (
     <div className="page">
       <section className="shell page-head">
-        <p className="t-eyebrow" style={{ marginBottom: 14 }}>
+        <p className="t-eyebrow explorador__eyebrow">
           Explorador
         </p>
         <div className="cabecera">
           <h1 className="t-h1">Todos los sitios de Itagüí</h1>
-          <p className="t-sub" style={{ lineHeight: 1.65, marginBottom: 10 }}>
+          <p className="t-sub explorador__sub">
             Lugares verificados por la Secretaría de Turismo: parques, patrimonio, cocina de barrio,
             miradores y comercio. Filtra por categoría o busca por nombre.
           </p>
@@ -105,7 +105,7 @@ export default function Explorador() {
           alElegir={(slug) => filtrar('categoria', slug)}
         />
 
-        <div className="filtros">
+        <div className="filtros explorador__filtros">
           <div className="buscador">
             <Icon name="search" size={19} style={{ color: 'var(--muted)', flex: '0 0 auto' }} />
             <input
@@ -150,7 +150,7 @@ export default function Explorador() {
         </p>
       </section>
 
-      <section className="shell" aria-busy={resultado.cargando} style={{ paddingTop: 32 }}>
+      <section className="shell explorador__resultados" aria-busy={resultado.cargando}>
         {resultado.cargando ? (
           <EsqueletoMosaico cantidad={8} />
         ) : sitios.length ? (

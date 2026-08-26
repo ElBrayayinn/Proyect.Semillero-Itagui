@@ -8,6 +8,11 @@
   font-family: inherit;
 }
 
+.plano {
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--sh-card-lg);
+}
+
 /* La atribución es obligatoria por licencia (CARTO/OSM); se conserva legible
    pero discreta, en línea con el resto de la interfaz. */
 .plano .leaflet-control-attribution {

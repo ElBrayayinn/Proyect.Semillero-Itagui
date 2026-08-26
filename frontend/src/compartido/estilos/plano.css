@@ -156,3 +156,37 @@
   cursor: pointer;
   margin-left: 4px;
 }
+
+.plano {
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--sh-card);
+}
+
+.plano__globo {
+  max-width: min(280px, calc(100vw - 48px));
+  white-space: normal;
+}
+
+.plano__avisoSeleccion {
+  max-width: calc(100% - 32px);
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  .plano__zoom {
+    right: 12px;
+    top: 12px;
+  }
+
+  .plano__tarjeta {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .plano__avisoSeleccion {
+    top: 12px;
+    width: calc(100% - 24px);
+    padding-left: 14px;
+  }
+}

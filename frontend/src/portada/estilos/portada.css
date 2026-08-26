@@ -75,17 +75,38 @@
 .hero__dash {
   border: 0;
   padding: 0;
-  width: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--motion-fast) ease;
+}
+
+.hero__dash::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
   height: 3px;
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
-  transition: background 250ms ease, width 250ms ease;
+  transition: background var(--motion-fast) ease, transform var(--motion-fast) ease;
 }
 
 .hero__dash.is-activo {
-  width: 44px;
+  background: transparent;
+}
+
+.hero__dash.is-activo::after {
   background: var(--yellow);
+  transform: scaleX(1);
+}
+
+.hero__dash:not(.is-activo)::after {
+  transform: scaleX(0.5);
 }
 
 .hero__flotantes {
@@ -144,6 +165,32 @@
   padding-top: 190px;
 }
 
+/* --- Ritmo editorial de la portada ------------------------------------- */
+
+.portada__parrafo {
+  margin-bottom: var(--sp-4);
+}
+
+.portada__cifras {
+  margin-top: var(--sp-8);
+}
+
+.portada__lista {
+  gap: var(--sp-5);
+}
+
+.portada__subtitulo {
+  margin-bottom: var(--sp-3);
+}
+
+.portada__subtitulo--separado {
+  margin-bottom: var(--sp-7);
+}
+
+.portada__aliados {
+  overflow: hidden;
+}
+
 @media (max-width: 900px) {
   .hero__marco {
     height: 560px;
@@ -166,6 +213,60 @@
   }
   .hero + .section--loose {
     padding-top: 120px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-inline: 0;
+  }
+
+  .hero__marco {
+    height: 500px;
+    border-radius: 0 0 var(--r-xl) var(--r-xl);
+  }
+
+  .hero__texto {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: -28px;
+  }
+
+  .hero__dashes {
+    left: var(--gutter);
+    top: 84px;
+  }
+
+  .hero__flotantes {
+    right: var(--gutter);
+    bottom: 20px;
+  }
+
+  .hero__titulo {
+    font-size: clamp(42px, 12vw, 60px);
+    line-height: 0.97;
+  }
+
+  .hero + .section--loose {
+    padding-top: 96px;
+  }
+
+  .portada__introSection {
+    padding-top: var(--sp-8);
+  }
+
+  .portada__cifras {
+    margin-top: var(--sp-7);
+  }
+
+  .pasos {
+    padding: 36px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__dash::after {
+    transition: none;
   }
 }
 

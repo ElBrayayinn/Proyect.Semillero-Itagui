@@ -49,7 +49,7 @@ export default function ErrorCarga({
   }
 
   return (
-    <section className="shell estado">
+    <section className="shell estado" role="alert" aria-live="assertive">
       <span className="estado__icono estado__icono--azul">
         <Icon name={noExiste ? 'search' : 'refresh'} size={40} stroke={1.6} />
       </span>

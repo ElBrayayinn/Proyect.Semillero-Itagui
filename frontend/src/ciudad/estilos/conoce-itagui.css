@@ -60,3 +60,17 @@
 }
 
 /* `.utilIcono` vive en `styles/compartido.css`. */
+
+.comuna {
+  border: 1px solid var(--line-soft);
+}
+
+@media (max-width: 600px) {
+  .hito__foto {
+    height: 180px;
+  }
+
+  .comuna {
+    padding: 16px;
+  }
+}
