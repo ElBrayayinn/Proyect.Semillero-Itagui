@@ -254,6 +254,22 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
   const [rumboMovimiento, setRumboMovimiento] = useState(null)
   const [enMovimiento, setEnMovimiento] = useState(false)
 
+  // El contexto de navegación se reutiliza entre sitios (el panel sobrevive
+  // a un `terminar()` → `iniciar()` sin desmontar este mapa): sin este
+  // reinicio, la primera lectura del viaje nuevo se compararía contra la
+  // última posición conocida del viaje ANTERIOR, generando una muestra de
+  // rumbo/velocidad falsa por un tick. `CALCULANDO` es el estado que marca
+  // el arranque de cada viaje, tanto el primero como cualquier reutilización.
+  useEffect(() => {
+    if (estado !== ESTADOS.CALCULANDO) return
+    ultimaMuestraRef.current = null
+    ultimaMuestraTiempoRef.current = null
+    rumboMovRef.current = null
+    velocidadRef.current = 0
+    setRumboMovimiento(null)
+    setEnMovimiento(false)
+  }, [estado])
+
   useEffect(() => {
     if (!posicion) return
     const actual = { lat: posicion.lat, lng: posicion.lng }
