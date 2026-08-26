@@ -286,6 +286,8 @@ export function ProveedorNavegacion({ children }) {
     async (origen, sitio, modoElegido = 'PIE') => {
       setEstado(ESTADOS.CALCULANDO)
       setError(null)
+      setSenalPerdida(false)
+      setOfreceRecalcular(false)
       setModo(modoElegido)
       setDestino(sitio)
       recorrido.current = 0
@@ -357,6 +359,10 @@ export function ProveedorNavegacion({ children }) {
     // `ofreceRecalcular` se queda en true mientras dura la petición: es la
     // bandera con la que la UI distingue "te saliste" de "recalculando".
     setOfreceRecalcular(true)
+    // Limpia cualquier fallo de un recálculo anterior: si este nuevo intento
+    // tiene éxito, ese error ya no aplica y no debe seguir bloqueando el
+    // panel por el resto del viaje.
+    setError(null)
     ultimoRecalculo.current = Date.now()
     desdeCuandoDesviado.current = null
     hablar('Recalculando la ruta.')
