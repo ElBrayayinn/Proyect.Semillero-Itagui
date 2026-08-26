@@ -119,7 +119,12 @@ function rumboEntre(a, b) {
   return ((Math.atan2(y, x) / A_RADIANES) + 360) % 360
 }
 
-/** Mezcla circular de dos rumbos (0–360), para suavizar el ruido del GPS o la brújula. */
+/**
+ * Mezcla circular de dos rumbos (0–360), para suavizar el ruido del GPS o la
+ * brújula. El promedio se hace por componentes coseno/seno (vector unitario),
+ * no aritméticamente sobre los grados: así cruzar el límite norte (0/360°)
+ * no produce un salto visual (p. ej. 359° y 1° promedian a 0°, no a 180°).
+ */
 function suavizarRumbo(anterior, nuevo, factor = 0.35) {
   if (anterior == null) return nuevo
   const ar = anterior * A_RADIANES
