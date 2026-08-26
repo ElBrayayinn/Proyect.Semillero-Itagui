@@ -9,9 +9,9 @@ Este milestone convierte el frontend existente en una experiencia más clara, pr
 **Phase Numbering:**
 - Integer phases (1–4): trabajo planificado de este milestone
 
-- [ ] **Phase 1: Fundación visual y UI-SPEC** — Sistema visual, componentes y accesibilidad base consistentes
-- [ ] **Phase 2: Descubrimiento y detalle mobile-first** — Inicio, explorador y ficha de sitio priorizan contenido y acción
-- [ ] **Phase 3: Planeación y capas visuales del mapa** — Planea, recorridos, agenda y contenedores de mapa son legibles sin tocar el engine
+- [x] **Phase 1: Fundación visual y UI-SPEC** — Sistema visual, componentes y accesibilidad base consistentes
+- [x] **Phase 2: Descubrimiento y detalle mobile-first** — Inicio, explorador y ficha de sitio priorizan contenido y acción
+- [x] **Phase 3: Planeación y capas visuales del mapa** — Planea, recorridos, agenda y contenedores de mapa son legibles sin tocar el engine
 - [ ] **Phase 4: Pulido responsive y verificación** — Se eliminan desbordes, se valida accesibilidad y se demuestra que la lógica protegida no cambió
 
 ## Phase Details
@@ -69,10 +69,14 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundación visual y UI-SPEC | 2/2 | Executed | - |
-| 2. Descubrimiento y detalle mobile-first | 0/3 | Planned | - |
-| 3. Planeación y capas visuales del mapa | 0/2 | Planned | - |
-| 4. Pulido responsive y verificación | 0/2 | Planned | - |
+| 1. Fundación visual y UI-SPEC | 2/2 | Executed | 2026-08-25 |
+| 2. Descubrimiento y detalle mobile-first | 3/3 | Executed | 2026-08-25 |
+| 3. Planeación y capas visuales del mapa | 2/2 | Executed | 2026-08-25 |
+| 4. Pulido responsive y verificación | 2/2 | Human UAT needed | - |
+
+La implementación y verificación automatizada del milestone están completas.
+La fase 4 permanece abierta únicamente para confirmar visualmente los
+checkpoints responsive de `04-UAT.md` en el navegador.
 
 ## Protected Scope
 
