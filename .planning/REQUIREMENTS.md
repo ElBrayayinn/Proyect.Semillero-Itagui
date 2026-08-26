@@ -9,9 +9,9 @@ Requisitos para la demo en vivo del 2026-08-26. Cada uno se mapea a fases del ro
 
 ### Cámara de Navegación
 
-- [ ] **NAV-01**: La cámara mantiene bearing y pitch estables durante navegación a pie, sin saltos ni resets al recalcular ruta
-- [ ] **NAV-02**: La cámara mantiene bearing y pitch estables durante navegación en vehículo (mayor velocidad, GPS potencialmente más ruidoso)
-- [ ] **NAV-03**: El usuario puede desactivar el seguimiento de cámara arrastrando el mapa y volver a activarlo/centrar con un toque explícito
+- [x] **NAV-01**: La cámara mantiene bearing y pitch estables durante navegación a pie, sin saltos ni resets al recalcular ruta
+- [x] **NAV-02**: La cámara mantiene bearing y pitch estables durante navegación en vehículo (mayor velocidad, GPS potencialmente más ruidoso)
+- [x] **NAV-03**: El usuario puede desactivar el seguimiento de cámara arrastrando el mapa y volver a activarlo/centrar con un toque explícito
 
 ### Confiabilidad de GPS
 
@@ -63,9 +63,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NAV-01 | Phase 1 | Pending |
-| NAV-02 | Phase 1 | Pending |
-| NAV-03 | Phase 1 | Pending |
+| NAV-01 | Phase 1 | Complete |
+| NAV-02 | Phase 1 | Complete |
+| NAV-03 | Phase 1 | Complete |
 | GPS-01 | Phase 1 | Pending |
 | GPS-02 | Phase 1 | Pending |
 | GPS-03 | Phase 1 | Pending |
@@ -75,6 +75,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VALID-02 | Phase 3 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 10 total
 - Mapped to phases: 10 (Phase 1: 6, Phase 2: 2, Phase 3: 2)
 - Unmapped: 0 ✓
