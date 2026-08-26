@@ -38,6 +38,13 @@ const ZOOM_NAVEGACION = 17
 // Inclinación de la cámara al navegar (grados): el mismo toque 3D de Waze/Google.
 const PITCH_NAVEGACION = 50
 
+// Por encima de esta velocidad (km/h) se asume vehículo, no caminata: un
+// peatón rápido no pasa de ~7 km/h. En vehículo el GPS llega más ruidoso y
+// más espaciado en distancia, así que la cámara necesita responder distinto
+// (suavizado menos agresivo, duración de easeTo más corta) para no ir a la
+// zaga de un giro real ni oscilar entre lecturas.
+const VELOCIDAD_VEHICULO_KMH = 15
+
 // Respaldo si ArcGIS no está disponible (sin credenciales, o el token vence
 // mal): un basemap vectorial sin token, igual que el que usa el ruteo cuando
 // ArcGIS no responde.
@@ -227,7 +234,12 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
   // del GPS quieto, no un giro real; se deja la muestra vieja como referencia
   // para que la distancia se acumule hasta que sí valga la pena recalcular.
   const ultimaMuestraRef = useRef(null)
+  const ultimaMuestraTiempoRef = useRef(null)
   const rumboMovRef = useRef(null)
+  // Velocidad estimada del visitante (m/s), en ref (no state) porque solo
+  // sirve para elegir constantes de cámara en el próximo easeTo: no debe
+  // disparar un render por sí sola.
+  const velocidadRef = useRef(0)
   const [rumboMovimiento, setRumboMovimiento] = useState(null)
   const [enMovimiento, setEnMovimiento] = useState(false)
 
@@ -237,14 +249,20 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
     const anterior = ultimaMuestraRef.current
     if (!anterior) {
       ultimaMuestraRef.current = actual
+      ultimaMuestraTiempoRef.current = Date.now()
       return
     }
     const metros = metrosEntre(anterior, actual)
     if (metros !== null && metros > 3) {
-      rumboMovRef.current = suavizarRumbo(rumboMovRef.current, rumboEntre(anterior, actual))
+      const ahora = Date.now()
+      const segundosTranscurridos = (ahora - (ultimaMuestraTiempoRef.current ?? ahora)) / 1000
+      if (segundosTranscurridos > 0) velocidadRef.current = metros / segundosTranscurridos
+      const factorSuavizado = velocidadRef.current * 3.6 >= VELOCIDAD_VEHICULO_KMH ? 0.5 : 0.35
+      rumboMovRef.current = suavizarRumbo(rumboMovRef.current, rumboEntre(anterior, actual), factorSuavizado)
       setRumboMovimiento(Math.round(rumboMovRef.current))
       setEnMovimiento(true)
       ultimaMuestraRef.current = actual
+      ultimaMuestraTiempoRef.current = ahora
     } else {
       setEnMovimiento(false)
     }
@@ -312,12 +330,16 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
     if (!map) return
 
     if (enSeguimiento) {
+      // En vehículo el GPS llega más espaciado en distancia: una duración
+      // más corta hace que la cámara alcance la posición real más rápido en
+      // vez de quedarse visiblemente atrás.
+      const duracionCamara = velocidadRef.current * 3.6 >= VELOCIDAD_VEHICULO_KMH ? 300 : 600
       map.easeTo({
         center: [posicion.lng, posicion.lat],
         bearing: rumboMovimiento ?? map.getBearing(),
         pitch: PITCH_NAVEGACION,
         zoom: Math.max(map.getZoom(), ZOOM_NAVEGACION),
-        duration: 600,
+        duration: duracionCamara,
       })
     } else {
       // Llegada: la marcha terminó, se aplana la cámara sobre el destino.
