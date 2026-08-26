@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import Icon from '@/compartido/ui/Icon.jsx'
 import MapaNavegacionVivo from './MapaNavegacionVivo.jsx'
 import { Barra, Girador } from '@/estados/ui/Esqueleto.jsx'
-import useNavegacion, { ESTADOS } from '../datos/NavegacionContexto.jsx'
+import useNavegacion, { ESTADOS, MENSAJE_SENAL_PERDIDA } from '../datos/NavegacionContexto.jsx'
 import '../estilos/navegacion-viva.css'
 
 /**
@@ -26,6 +26,7 @@ export default function PanelNavegacion() {
     vozActiva,
     setVozActiva,
     error,
+    senalPerdida,
     terminar,
   } = useNavegacion()
   const [expandido, setExpandido] = useState(false)
@@ -155,6 +156,17 @@ export default function PanelNavegacion() {
               <p className="navViva__aviso navViva__aviso--alerta">
                 <Icon name="alert" size={15} stroke={1.8} />
                 {error}
+              </p>
+            ) : null}
+
+            {/* Distinto del banner de `error` de arriba: esto es señal perdida
+                CON LA NAVEGACIÓN YA EN MARCHA, no un fallo al pedir permiso.
+                Solo tiene sentido mientras se está navegando -- en otros
+                estados (calculando, llegada) no hay nada que "perder". */}
+            {senalPerdida && estado === ESTADOS.EN_MARCHA ? (
+              <p className="navViva__aviso navViva__aviso--alerta">
+                <Icon name="alert" size={15} stroke={1.8} />
+                {MENSAJE_SENAL_PERDIDA}
               </p>
             ) : null}
 

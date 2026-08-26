@@ -57,6 +57,15 @@ const MENSAJES_GEO = {
   3: 'La ubicación tardó demasiado. Inténtalo otra vez o elige el punto en el mapa.',
 }
 
+/**
+ * Mensaje para cuando la señal se pierde CON LA NAVEGACIÓN YA EN MARCHA —caso
+ * distinto de `MENSAJES_GEO`, que es solo para el permiso/arranque. Aquí el
+ * visitante ya había aceptado y avanzado: no tiene sentido tratarlo como si
+ * nunca hubiera dado permiso, ni vaciar lo que ya se calculó.
+ */
+export const MENSAJE_SENAL_PERDIDA =
+  'Perdimos tu señal de GPS. Sigues viendo tu última posición conocida; te avisamos apenas se recupere.'
+
 export function ProveedorNavegacion({ children }) {
   const [estado, setEstado] = useState(ESTADOS.INACTIVA)
   const [destino, setDestino] = useState(null)
@@ -64,6 +73,11 @@ export function ProveedorNavegacion({ children }) {
   const [posicion, setPosicion] = useState(null)
   const [modo, setModo] = useState('PIE')
   const [error, setError] = useState(null)
+  // Distinto de `error`: `error` es un fallo de permiso/arranque (bloqueante,
+  // antes de tener ruta). `senalPerdida` es el GPS fallando DURANTE una
+  // navegación que ya iba en marcha -- el mapa sigue mostrando la última
+  // posición conocida, no se resetea nada, solo se avisa.
+  const [senalPerdida, setSenalPerdida] = useState(false)
   const [ofreceRecalcular, setOfreceRecalcular] = useState(false)
   const [tramos, setTramos] = useState({ recorrido: [], restante: [] })
   const [instruccion, setInstruccion] = useState(null)
@@ -141,6 +155,7 @@ export function ProveedorNavegacion({ children }) {
     setDestino(null)
     setPosicion(null)
     setError(null)
+    setSenalPerdida(false)
     setOfreceRecalcular(false)
     setTramos({ recorrido: [], restante: [] })
     setInstruccion(null)
@@ -164,6 +179,10 @@ export function ProveedorNavegacion({ children }) {
 
   const atender = useCallback(
     (lectura, sitio, trazado, indicaciones) => {
+      // Lectura válida: si veníamos de un aviso de señal perdida, se retira
+      // antes de procesar nada más -- la señal ya se recuperó.
+      setSenalPerdida(false)
+
       const punto = { lat: lectura.coords.latitude, lng: lectura.coords.longitude }
       setPosicion({ ...punto, precision: lectura.coords.accuracy })
 
@@ -245,7 +264,14 @@ export function ProveedorNavegacion({ children }) {
       detenerVigilancia()
       vigilante.current = navigator.geolocation.watchPosition(
         (lectura) => atender(lectura, sitio, trazado, indicaciones),
-        (fallo) => setError(MENSAJES_GEO[fallo.code] ?? 'No pudimos seguir tu ubicación.'),
+        // Un fallo aquí ocurre CON LA NAVEGACIÓN YA EN MARCHA -- no es lo
+        // mismo que negar el permiso al empezar (eso lo maneja `iniciar`,
+        // más abajo, con `setError`). Da igual el código del fallo (permiso
+        // revocado a medio camino, señal débil, timeout transitorio): en los
+        // tres casos el mapa debe seguir mostrando la última posición
+        // conocida, sin resetear `estado`, `tramos` ni `posicion`. Solo se
+        // avisa con `senalPerdida`.
+        () => setSenalPerdida(true),
         { enableHighAccuracy: true, maximumAge: 5000, timeout: 20_000 },
       )
     },
@@ -395,6 +421,7 @@ export function ProveedorNavegacion({ children }) {
       posicion,
       modo,
       error,
+      senalPerdida,
       progreso,
       ofreceRecalcular,
       // Trazado partido en lo ya andado y lo que falta, listo en [lat, lng]
@@ -417,6 +444,7 @@ export function ProveedorNavegacion({ children }) {
       posicion,
       modo,
       error,
+      senalPerdida,
       progreso,
       ofreceRecalcular,
       tramos,
