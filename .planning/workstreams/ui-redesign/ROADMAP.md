@@ -26,7 +26,7 @@ Este milestone convierte el frontend existente en una experiencia más clara, pr
   3. Los recorridos de teclado y foco visible funcionan en las acciones principales; los objetivos táctiles son cómodos y el contraste de texto/controles es verificable.
   4. Las animaciones respetan `prefers-reduced-motion` y los avisos/estados pueden entenderse sin depender únicamente de color o movimiento.
   5. Existe un `UI-SPEC.md` que documenta decisiones de composición, tokens, componentes, imágenes y guardas del mapa para las fases siguientes.
-**Plans**: TBD
+**Plans**: 01-01, 01-02
 
 ### Phase 2: Descubrimiento y detalle mobile-first
 **Goal**: Hacer que una persona pueda entender el portal, encontrar un sitio y decidir visitarlo con menos fricción en el primer viewport móvil.
@@ -38,7 +38,7 @@ Este milestone convierte el frontend existente en una experiencia más clara, pr
   3. Ficha de sitio muestra imagen, nombre, categoría, ubicación, horarios y CTA principal con una jerarquía escaneable y acciones accesibles en móvil.
   4. Las variantes de imagen existentes se recortan según contexto, tienen fallback y textos alternativos adecuados sin cargar assets innecesariamente pesados.
   5. Las pantallas de esta fase funcionan en 320, 375, 768 y 1280 px sin overflow horizontal ni pérdida de contexto.
-**Plans**: TBD
+**Plans**: 02-01, 02-02, 02-03
 
 ### Phase 3: Planeación y capas visuales del mapa
 **Goal**: Presentar planeación, recorridos, agenda y estados de mapa con una composición mobile-first que acompañe al motor existente sin cambiar su comportamiento.
@@ -49,7 +49,7 @@ Este milestone convierte el frontend existente en una experiencia más clara, pr
   2. Los mapas quedan integrados en contenedores, paneles, hojas inferiores o controles externos claros, conservando datos, cámara, GPS, rutas y eventos existentes.
   3. Los estados de carga, sin resultados, GPS degradado, ruta aproximada, error y navegación activa tienen una presentación consistente y no obstruyen la información esencial.
   4. Los controles de mapa/navegación tienen nombre accesible, estado visible y tamaño táctil suficiente, sin modificar los archivos de lógica protegidos.
-**Plans**: TBD
+**Plans**: 03-01, 03-02
 
 ### Phase 4: Pulido responsive y verificación
 **Goal**: Cerrar inconsistencias visuales y demostrar que la experiencia final funciona en los breakpoints objetivo sin regresiones de lógica.
@@ -60,7 +60,7 @@ Este milestone convierte el frontend existente en una experiencia más clara, pr
   2. Cada fase de UI tiene validación visual en móvil y escritorio, y el build/lint o comando de validación disponible queda ejecutado y documentado.
   3. La revisión de diff demuestra que no se modificaron `frontend/src/compartido/ui/Mapa.jsx`, `frontend/src/planeacion/ui/MapaNavegacionVivo.jsx`, `frontend/src/planeacion/datos/NavegacionContexto.jsx`, `frontend/src/planeacion/datos/navegacion-viva.js`, `frontend/src/sitios/ui/MapaSitios.jsx` ni `backend/src/modules/rutas/*`.
   4. La rama contiene únicamente cambios de UI/UX, estilos, assets/documentación y pruebas de presentación dentro del alcance aprobado.
-**Plans**: TBD
+**Plans**: 04-01, 04-02
 
 ## Progress
 
@@ -69,10 +69,10 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundación visual y UI-SPEC | 0/TBD | Not started | - |
-| 2. Descubrimiento y detalle mobile-first | 0/TBD | Not started | - |
-| 3. Planeación y capas visuales del mapa | 0/TBD | Not started | - |
-| 4. Pulido responsive y verificación | 0/TBD | Not started | - |
+| 1. Fundación visual y UI-SPEC | 2/2 | Executed | - |
+| 2. Descubrimiento y detalle mobile-first | 0/3 | Planned | - |
+| 3. Planeación y capas visuales del mapa | 0/2 | Planned | - |
+| 4. Pulido responsive y verificación | 0/2 | Planned | - |
 
 ## Protected Scope
 
