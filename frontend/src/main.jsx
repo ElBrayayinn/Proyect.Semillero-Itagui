@@ -13,6 +13,7 @@ import '@/compartido/estilos/primitivas.css'
 /// Va después de las primitivas: redefine el aspecto de algunos controles que
 /// aquellas dejan con el del navegador.
 import '@/compartido/estilos/controles.css'
+import '@/compartido/estilos/responsive.css'
 
 /**
  * Los contextos envuelven al router y no a una vista: lo que guardan

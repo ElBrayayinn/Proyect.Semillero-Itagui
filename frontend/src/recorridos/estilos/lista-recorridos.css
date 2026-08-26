@@ -53,3 +53,17 @@
     padding: 32px 28px 36px;
   }
 }
+
+.recDestacado {
+  border: 1px solid var(--line-soft);
+}
+
+@media (max-width: 700px) {
+  .recDestacado__foto {
+    min-height: 240px;
+  }
+
+  .recDestacado__cuerpo {
+    padding: 24px;
+  }
+}
