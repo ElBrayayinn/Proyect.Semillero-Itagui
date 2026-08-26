@@ -356,10 +356,19 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
     if (!map) return
 
     if (enSeguimiento) {
+      // Precisión degradada (GPS indoor/débil): el rumbo ya se congela más
+      // arriba, pero el centro de la cámara igual seguía cada lectura ruidosa
+      // -- el visitante veía el mapa "temblar" aunque la flecha no girara.
+      // Una duración larga y suave absorbe ese ruido en vez de perseguirlo.
+      const degradada = posicion.precision > PRECISION_DEGRADADA_M
       // En vehículo el GPS llega más espaciado en distancia: una duración
       // más corta hace que la cámara alcance la posición real más rápido en
       // vez de quedarse visiblemente atrás.
-      const duracionCamara = velocidadRef.current * 3.6 >= VELOCIDAD_VEHICULO_KMH ? 300 : 600
+      const duracionCamara = degradada
+        ? 1500
+        : velocidadRef.current * 3.6 >= VELOCIDAD_VEHICULO_KMH
+          ? 300
+          : 600
       map.easeTo({
         center: [posicion.lng, posicion.lat],
         bearing: rumboMovimiento ?? map.getBearing(),
