@@ -149,3 +149,63 @@
   text-align: right;
   font-weight: 600;
 }
+
+/* --- Composición mobile-first ------------------------------------------ */
+
+.ficha__subnavWrap {
+  padding-top: var(--sp-5);
+}
+
+.ficha__cuerpo {
+  scroll-margin-top: calc(var(--header-h) + 72px);
+}
+
+.ficha__cta {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.galeriaFicha__celda {
+  border: 1px solid var(--line-soft);
+}
+
+.asideCard__acciones .btn {
+  min-height: 48px;
+  height: auto;
+  padding-block: 10px;
+}
+
+@media (max-width: 700px) {
+  .ficha__subnavWrap {
+    padding-top: var(--sp-3);
+  }
+
+  .ficha__cuerpo {
+    padding-top: var(--sp-7);
+  }
+
+  .descripcionFoto {
+    height: min(60vw, 260px);
+    min-height: 180px;
+  }
+
+  .asideCard {
+    padding: 22px 20px;
+  }
+
+  .detalle__entrada {
+    font-size: 19px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 420px) {
+  .galeriaFicha {
+    gap: 10px;
+    grid-auto-rows: 118px;
+  }
+
+  .asideCard__acciones {
+    grid-template-columns: 1fr;
+  }
+}

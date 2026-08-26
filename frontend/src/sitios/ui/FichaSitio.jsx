@@ -132,7 +132,7 @@ export default function FichaSitio() {
         titulo={nombre}
       />
 
-      <section className="shell" style={{ paddingTop: 28 }}>
+      <section className="shell ficha__subnavWrap">
         <SubnavFicha
           secciones={SECCIONES}
           migas={migas}
@@ -150,7 +150,7 @@ export default function FichaSitio() {
         />
       </section>
 
-      <section className="shell section--tight">
+      <section className="shell section--tight ficha__cuerpo">
         <div className="detalle">
           <div>
             <div id="resumen" data-seccion tabIndex={-1}>
@@ -307,8 +307,7 @@ export default function FichaSitio() {
 
               <button
                 type="button"
-                className="btn btn--green btn--block"
-                style={{ height: 56, fontSize: 17 }}
+                className="btn btn--green btn--block ficha__cta"
                 onClick={() => setPidiendoUbicacion(true)}
                 disabled={!sitio.ubicacion}
               >
