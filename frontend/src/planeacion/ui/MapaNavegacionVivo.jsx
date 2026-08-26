@@ -45,6 +45,12 @@ const PITCH_NAVEGACION = 50
 // zaga de un giro real ni oscilar entre lecturas.
 const VELOCIDAD_VEHICULO_KMH = 15
 
+// Por encima de esta precisión (metros de `coords.accuracy`) el GPS está muy
+// degradado -- típico de estar bajo techo/indoor. Una lectura así puede saltar
+// varios metros en direcciones aleatorias sin que el visitante se haya movido
+// realmente, y ese ruido no debe girar la flecha de navegación.
+const PRECISION_DEGRADADA_M = 30
+
 // Respaldo si ArcGIS no está disponible (sin credenciales, o el token vence
 // mal): un basemap vectorial sin token, igual que el que usa el ruteo cuando
 // ArcGIS no responde.
@@ -258,7 +264,13 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
       return
     }
     const metros = metrosEntre(anterior, actual)
-    if (metros !== null && metros > 3) {
+    // Precisión degradada (GPS indoor/débil): la referencia de posición SÍ se
+    // actualiza más abajo (para no perderla cuando la señal mejore), pero el
+    // cálculo y aplicación del rumbo se salta -- el "desplazamiento" que
+    // reportó esta lectura es probablemente ruido del propio GPS, no un giro
+    // real del visitante.
+    const precisionConfiable = !(posicion.precision > PRECISION_DEGRADADA_M)
+    if (metros !== null && metros > 3 && precisionConfiable) {
       const ahora = Date.now()
       const segundosTranscurridos = (ahora - (ultimaMuestraTiempoRef.current ?? ahora)) / 1000
       if (segundosTranscurridos > 0) velocidadRef.current = metros / segundosTranscurridos
@@ -269,6 +281,7 @@ export default function MapaNavegacionVivo({ alto = 170, className = '', childre
       ultimaMuestraRef.current = actual
       ultimaMuestraTiempoRef.current = ahora
     } else {
+      if (metros !== null && metros > 3) ultimaMuestraRef.current = actual
       setEnMovimiento(false)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
